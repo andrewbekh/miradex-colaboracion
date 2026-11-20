@@ -77,7 +77,7 @@ export interface Landing {
   projects: {
     title: string; lead: string; items?: Feature[]; cols?: 2 | 3 | 4;
     gallery: { src: string; caption: string }[];
-    reference?: { eyebrow: string; title: string; text: string; stats: { value: string; label: string }[]; link: { label: string; href: string } };
+    reference?: { eyebrow: string; title: string; text: string; image?: { src: string; alt: string }; stats: { value: string; label: string }[]; link: { label: string; href: string } };
   };
   other?: { title: string; lead: string };
   faq: { q: string; a: string }[];

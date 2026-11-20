@@ -86,7 +86,7 @@ for (const k of order) if (sectionKeys.includes(k)) tone[k] = n++ % 2 === 0 ? 't
             <div class="gap-bottom"><TpsStats /></div>
             {L.projects.items && <div class="gap-bottom"><FeatureGrid items={L.projects.items} cols={L.projects.cols} /></div>}
             {L.projects.reference && (
-              <article class="ref gap-bottom">
+              <article class:list={['ref gap-bottom', { 'ref--photo': L.projects.reference.image }]}>
                 <div class="ref__copy">
                   <p class="eyebrow ref__eyebrow">{L.projects.reference.eyebrow}</p>
                   <h3 class="ref__title">{L.projects.reference.title}</h3>
@@ -96,6 +96,7 @@ for (const k of order) if (sectionKeys.includes(k)) tone[k] = n++ % 2 === 0 ? 't
                 <dl class="ref__stats">
                   {L.projects.reference.stats.map((st) => <div><dt>{st.value}</dt><dd>{st.label}</dd></div>)}
                 </dl>
+                {L.projects.reference.image && <img class="ref__img" src={L.projects.reference.image.src} alt={L.projects.reference.image.alt} loading="lazy" />}
               </article>
             )}
             <ProjectGallery />
@@ -118,7 +119,7 @@ for (const k of order) if (sectionKeys.includes(k)) tone[k] = n++ % 2 === 0 ? 't
   .range { display: grid; gap: var(--sp-5); }
   .range__title { font-size: var(--fs-h3); }
   /* reference model card (Business MIRADEX): copy on the left, numbers on the right, above the gallery */
-  .ref { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--sp-6); align-items: center; padding: var(--sp-7); border-radius: var(--radius-md); background: var(--bg-accent); color: var(--text-on-accent); }
+  .ref { --ref-pad: var(--sp-7); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--sp-6); align-items: center; padding: var(--ref-pad); overflow: hidden; border-radius: var(--radius-md); background: var(--bg-accent); color: var(--text-on-accent); }
   .ref__copy { display: grid; gap: var(--sp-3); justify-items: start; }
   .ref__eyebrow { color: var(--c-mint); }
   .ref__title { font-size: var(--fs-h2); }
@@ -129,6 +130,15 @@ for (const k of order) if (sectionKeys.includes(k)) tone[k] = n++ % 2 === 0 ? 't
   .ref__stats dd { margin-top: 6px; font-size: var(--fs-micro); color: var(--text-on-accent-muted); }
   .ref__link { margin-top: var(--sp-2); display: inline-flex; align-items: center; gap: 6px; color: var(--c-white); font-weight: var(--fw-medium); }
   .ref__link:hover { color: var(--c-mint); }
-  @media (max-width: 1023px) { .ref { grid-template-columns: 1fr; padding: var(--sp-6); } }
-  @media (max-width: 767px) { .ref { padding: var(--sp-5); } .ref__stats { grid-template-columns: 1fr; } }
+  /* with a photo: copy and numbers in the left half, the photo flush with the card's right half, like the format banners on the hub */
+  .ref--photo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; column-gap: var(--sp-7); }
+  .ref--photo .ref__copy { grid-column: 1; grid-row: 1; }
+  .ref--photo .ref__stats { grid-column: 1; grid-row: 2; align-self: end; }
+  .ref__img { grid-column: 2; grid-row: 1 / span 2; width: calc(100% + var(--ref-pad)); height: calc(100% + 2 * var(--ref-pad)); max-width: none; min-height: 360px; margin-block: calc(-1 * var(--ref-pad)); object-fit: cover; }
+  @media (max-width: 1023px) {
+    .ref { --ref-pad: var(--sp-6); grid-template-columns: 1fr; }
+    .ref--photo .ref__copy, .ref--photo .ref__stats { grid-column: auto; grid-row: auto; }
+    .ref__img { order: -1; grid-column: auto; grid-row: auto; width: calc(100% + 2 * var(--ref-pad)); height: auto; min-height: 0; aspect-ratio: 4 / 3; margin: calc(-1 * var(--ref-pad)) calc(-1 * var(--ref-pad)) 0; }
+  }
+  @media (max-width: 767px) { .ref { --ref-pad: var(--sp-5); } .ref__stats { grid-template-columns: 1fr; } }
 </style>

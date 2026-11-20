@@ -142,6 +142,8 @@ export const negocio: Landing = {
       eyebrow: 'Модель для примера',
       title: 'MIRADEX Bulgaria',
       text: 'Бизнес MIRADEX в Испании повторяет логику MIRADEX Bulgaria, но с большим потенциалом испанского рынка.',
+      // the Bulgarian showroom, shown only here where the block is about Bulgaria (Nikita 16.11: not to be presented as a showroom in Spain)
+      image: { src: '/img/photos/showroom-bulgaria.jpg', alt: 'Шоурум MIRADEX в Болгарии' },
       stats: [{ value: 'XX', label: 'лет на рынке' }, { value: 'XXX', label: 'реализованных проектов' }, { value: 'XX', label: 'партнёров и шоурумов' }],
       link: { label: 'miradex.bg', href: 'https://miradex.bg/' },
     },

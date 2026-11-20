@@ -70,7 +70,7 @@ export const scenarios: Scenario[] = [
     includes: ['Собственный сайт и систему продаж', 'Команду продаж', 'Маркетинг и рекламу', 'Шоурум и демонстрационные стенды', 'Монтажную инфраструктуру', 'Собственную партнёрскую сеть'],
     audience: ['Предприниматели', 'Компании, открывающие новое направление', 'Крупные дилеры и дистрибьюторы'],
     href: '/colaboracion/negocio-miradex',
-    image: '/img/photos/atlas-modern-house.jpg',
+    image: '/img/photos/villa-palms.jpg',
   },
 ];
 

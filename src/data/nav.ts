@@ -17,7 +17,7 @@ export const productLines: { id: string; title: string; text: string; images: { 
     id: 'vallas',
     title: 'Металлические ограждения',
     text: 'Жалюзи, ромб, ранчо и штакетник. Более 10 моделей, индивидуальные размеры и свыше 25 цветовых решений.',
-    images: [{ src: '/img/photos/atlas-wood-house.jpg', alt: 'Металлическое ограждение Atlas у частного дома' }],
+    images: [{ src: '/img/photos/terra-pro-white.jpg', alt: 'Металлическое ограждение Terra Pro, белый RAL 9002' }],
   },
   {
     id: 'revestimientos',
