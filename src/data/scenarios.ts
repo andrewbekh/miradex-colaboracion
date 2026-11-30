@@ -58,7 +58,7 @@ export const scenarios: Scenario[] = [
     description: 'Рекомендуйте MIRADEX своим клиентам и получайте вознаграждение за состоявшиеся продажи. Консультации, расчёты и сопровождение заказов мы берём на себя.',
     audience: ['Архитекторы и дизайнеры', 'Риелторы и агентства недвижимости', 'Ландшафтные и смежные компании'],
     href: '/colaboracion/recomendar',
-    image: '/img/photos/desk-drawings.jpg',
+    image: '/img/photos/architect-drawings.jpg',  // stock photo from miradex.bg, the licence covers the Spanish site (Nikita 30.11)
   },
   {
     id: 'negocio', tone: 'sky', num: '05',

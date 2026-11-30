@@ -59,23 +59,16 @@ export const finalPoints = ['Ответим в течение 24 часов', '�
 
 /** Realized projects: the gallery block of miradex.bg (big photo, «model | colour», thumbnails), without category tabs
  *  and without links. Photos are from miradex.bg until the Spanish selection is ready (docs/TODO.md). */
+// Vita's «B2B Проекты» folder (Drive, 30.11) first: real projects, partly retouched. Captions are placeholders
+// («Модель | Цвет») until Vita sends the model and colour of each photo; then four of the miradex.bg photos.
+const vita = (n: number, model = 'Модель', color = 'Цвет') => ({ src: `/img/photos/project-b2b-${String(n).padStart(2, '0')}.jpg`, model, color });
 export const projectGallery = [
+  vita(1), vita(5), vita(4), vita(6), vita(11, 'Tisa'), vita(2), vita(3), vita(7, 'Piramida', 'Графит RAL 7024'),
+  vita(8), vita(9, 'Atlas'), vita(10, 'Atlas'), vita(12, 'Gamma'),
   { src: '/img/photos/romb-pro-house.jpg', model: 'Romb Pro', color: 'Антрацит RAL 7016' },
-  { src: '/img/photos/atlas-villas.jpg', model: 'Atlas', color: 'Графит RAL 7024' },
-  { src: '/img/photos/sigma-red-house.jpg', model: 'Sigma', color: 'Оксидно-красный RAL 3009' },
-  { src: '/img/photos/tisa-wood-stone.jpg', model: 'Tisa', color: 'Тёмный орех' },
   { src: '/img/photos/jupiter-facade-house.jpg', model: 'Фасад Jupiter', color: 'Графит RAL 7024' },
+  { src: '/img/photos/sigma-red-house.jpg', model: 'Sigma', color: 'Оксидно-красный RAL 3009' },
   { src: '/img/photos/gate-wood.jpg', model: 'Ворота Romb Grande', color: 'Орех' },
-  { src: '/img/photos/atlas-mountain.jpg', model: 'Atlas', color: 'Антрацит RAL 7016' },
-  { src: '/img/photos/terra-wood.jpg', model: 'Terra', color: 'Золотой дуб' },
-  { src: '/img/photos/simetrica-black.jpg', model: 'Simetrica', color: 'Чёрный RAL 9005' },
-  { src: '/img/photos/piramida-garden.jpg', model: 'Piramida', color: 'Графит RAL 7024' },
-  { src: '/img/photos/atlas-wood-house.jpg', model: 'Atlas', color: 'Тёмный орех' },
-  { src: '/img/photos/romb-mini-street.jpg', model: 'Romb Mini', color: 'Антрацит RAL 7016' },
-  { src: '/img/photos/jupiter-facade-black.jpg', model: 'Фасад Jupiter', color: 'Чёрный RAL 9005' },
-  { src: '/img/photos/simetrica-slats.jpg', model: 'Simetrica', color: 'Графит RAL 7024' },
-  { src: '/img/photos/siding-wood.jpg', model: 'Сайдинг', color: 'Золотой дуб' },
-  { src: '/img/photos/gate-wood-2.jpg', model: 'Ворота Romb Grande', color: 'Орех' },
 ];
 
 /** Cross-section of the coating: numbers match the picture, both sides of the sheet. Labels from the client, 12.11.2026. */
