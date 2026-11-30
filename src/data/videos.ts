@@ -5,8 +5,8 @@ export interface Video { num: number; title: string; duration: string; poster: s
 const v = (num: number, title: string, duration: string, poster: string): Video => ({ num, title, duration, poster: `/img/photos/${poster}.jpg` });
 
 export const videos: Record<number, Video> = {
-  // the finished film on the Miradex España channel (Vita 30.11); title as Vita names it
-  1: { ...v(1, 'MIRADEX, официальный сертифицированный дилер TPS', '4:11', 'atlas-mountain'), youtube: 'TJfqSjIc8ak' },
+  // the finished film on the Miradex España channel (Vita 30.11); title as Vita names it; poster = its YouTube cover
+  1: { ...v(1, 'MIRADEX, официальный сертифицированный дилер TPS', '4:11', 'film-1-cover'), youtube: 'TJfqSjIc8ak' },
   2: v(2, 'Постройте свой бизнес с MIRADEX', '3:00-3:20', 'atlas-villas'),
   3: v(3, 'Строительные и монтажные компании: больше возможностей заработать', '2:50-3:10', 'install-hands'),
   4: v(4, 'Добавьте MIRADEX в свой ассортимент', '3:00-3:15', 'sigma-red-house'),

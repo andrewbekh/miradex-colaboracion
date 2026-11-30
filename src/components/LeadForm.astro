@@ -241,9 +241,10 @@ const forRoles = (...r: string[]) => ({ 'data-for': r.join(' ') });
   .lf__volume input:disabled { opacity: 0.45; }
   .chip { position: relative; cursor: pointer; }
   .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
+  /* chips match the inputs: same height and text size (Andrii 30.11) */
   .chip span {
-    display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-    font-size: var(--fs-micro); font-weight: var(--fw-regular); background: var(--c-white);
+    display: inline-flex; align-items: center; min-height: 46px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+    font-size: 1rem; font-weight: var(--fw-regular); background: var(--c-white);
     transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
   }
   .chip:hover span { border-color: var(--c-blue); }
