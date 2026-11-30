@@ -25,14 +25,14 @@ export const productLines: { id: string; title: string; text: string; images: { 
     text: 'Фасадный сайдинг Saturn, Jupiter и Venus, а также декоративные металлические рейки SENA для фасадов, стен и потолков.',
     images: [
       { src: '/img/photos/siding-grey-building.jpg', alt: 'Фасад здания с металлическим сайдингом', label: 'Фасад', labelMore: ': Saturn, Jupiter, Venus' },
-      { src: '/img/photos/sena-interior.jpg', alt: 'Интерьер с декоративными рейками SENA', label: 'Интерьер', labelMore: ': рейки SENA' },
+      { src: '/img/photos/sena-facade.jpg', alt: 'Декоративные металлические рейки SENA на стене дома', label: 'Рейки SENA' },
     ],
   },
   {
     id: 'sistemas',
     title: 'Системы для ограждений',
     text: 'Столбы, крепёжные элементы, ворота, калитки и сопутствующие конструкции для оформления объекта в едином архитектурном стиле.',
-    images: [{ src: '/img/photos/terra-max-gate.jpg', alt: 'Ограждение и ворота Terra Max' }],
+    images: [{ src: '/img/photos/romb-pro-gate.jpg', alt: 'Ворота и калитка Romb Pro, антрацит RAL 7016' }],
   },
 ];
 

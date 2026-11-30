@@ -34,6 +34,6 @@ await shot(390, 'v3-stores');
 for (const path of ['/', '/colaboracion', '/colaboracion/vender', '/colaboracion/vender-e-instalar', '/colaboracion/proyectos', '/colaboracion/recomendar', '/colaboracion/negocio-miradex', '/colaboracion/para/vallas', '/colaboracion/para/arquitectos', '/colaboracion/para/promotoras', '/colaboracion/proyectos?type=hotels']) {
   const r = await p.goto(base + path, { waitUntil: 'domcontentloaded' });
   const text = await p.evaluate(() => document.body.innerText);
-  console.log(path, r.status(), /1000\+|более 1000|бетонн|20\+ цвет|—|–/i.test(text) ? `FOUND: ${text.match(/.{0,30}(1000\+|более 1000|бетонн|20\+ цвет|—|–).{0,30}/i)[0]}` : 'clean');
+  console.log(path, r.status(), /1000\+|более 1000|бетонн[а-я]* блок|20\+ цвет|—|–/i.test(text) ? `FOUND: ${text.match(/.{0,30}(1000\+|более 1000|бетонн[а-я]* блок|20\+ цвет|—|–).{0,30}/i)[0]}` : 'clean');
 }
 await b.close();

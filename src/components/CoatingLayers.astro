@@ -1,27 +1,35 @@
 ---
 // Coating cross-section next to the warranty seals: why the terms are that long. Numbers match the picture.
+// Title, lead and the note under the picture: Nikita 21-24.11, the same on every page that shows the scheme.
 import { coatingLayers } from '../data/shared';
 ---
 <div class="cl">
-  <img class="cl__img" src="/img/photos/coating-layers.jpg" alt={coatingLayers.title} loading="lazy" />
-  <div class="cl__body">
+  <div class="cl__head">
     <h3 class="cl__title">{coatingLayers.title}</h3>
-    <ol class="cl__list" role="list">
-      {coatingLayers.items.map((l, i) => (
-        <li class="cl__item">
-          <span class="cl__num">{i + 1}</span>
-          <p class="cl__name">{l}</p>
-        </li>
-      ))}
-    </ol>
+    <p class="cl__lead">{coatingLayers.lead}</p>
   </div>
+  <figure class="cl__fig">
+    <img class="cl__img" src="/img/photos/coating-layers.jpg" alt={coatingLayers.title} loading="lazy" />
+    <figcaption class="cl__note">{coatingLayers.note}</figcaption>
+  </figure>
+  <ol class="cl__list" role="list">
+    {coatingLayers.items.map((l, i) => (
+      <li class="cl__item">
+        <span class="cl__num">{i + 1}</span>
+        <p class="cl__name">{l}</p>
+      </li>
+    ))}
+  </ol>
 </div>
 
 <style>
-  .cl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); align-items: center; padding: var(--sp-5); border-radius: var(--radius-md); background: var(--c-white); }
-  .cl__img { width: 100%; height: auto; display: block; }
-  .cl__body { display: grid; gap: var(--sp-4); }
+  .cl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-5) var(--sp-6); align-items: center; padding: var(--sp-5); border-radius: var(--radius-md); background: var(--c-white); }
+  .cl__head { grid-column: 1 / -1; display: grid; gap: var(--sp-2); }
   .cl__title { font-size: var(--fs-h3); }
+  .cl__lead { color: var(--text-muted); max-width: 60ch; }
+  .cl__fig { margin: 0; display: grid; gap: var(--sp-3); }
+  .cl__img { width: 100%; height: auto; display: block; }
+  .cl__note { color: var(--text-muted); font-size: var(--fs-small); line-height: 1.4; }
   .cl__list { display: grid; gap: var(--sp-3); }
   .cl__item { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--sp-3); align-items: center; }
   .cl__num { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--c-blue); color: var(--c-white); font-size: var(--fs-small); font-weight: var(--fw-medium); }

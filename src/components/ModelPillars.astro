@@ -7,8 +7,12 @@ interface Props { items: Pillar[]; compact?: boolean }
 const { items, compact = false } = Astro.props;
 // mint to blue: the last card sits right above the mint businesses block
 const swatches = ['mint', 'sky', 'blue'];
+// compact row: each column as wide as its text is long, so the three texts end on about the same line.
+// Counted from the copy itself, so it holds after the Spanish translation; no column below 70% of the average.
+const avg = items.reduce((s, p) => s + p.text.length, 0) / items.length;
+const cols = items.map((p) => `minmax(0, ${Math.max(p.text.length, avg * 0.7).toFixed(0)}fr)`).join(' ');
 ---
-<ol class:list={['mp', { 'mp--compact': compact }]} role="list">
+<ol class:list={['mp', { 'mp--compact': compact }]} role="list" style={compact ? `--mp-cols: ${cols}` : undefined}>
   {items.map((p, i) => (
     <li class={`mp__item mp__item--${swatches[i % 3]}`}>
       {p.icon && <span class="mp__icon"><Icon name={p.icon} size={30} /></span>}

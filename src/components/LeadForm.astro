@@ -29,7 +29,6 @@ const projectTiming = ui.form.timingOpts;
 const referralClients = ui.form.refClientsOpts;
 const businessPlan = ui.form.planOpts;
 // Working ranges in € per year (as on the TPS partner page); the client confirms them for Spain, see docs/TODO.md
-const volumes = ui.form.volumeOpts;
 const products = ui.form.productsOpts;
 
 /** field visible only for these roles */
@@ -109,13 +108,13 @@ const forRoles = (...r: string[]) => ({ 'data-for': r.join(' ') });
         </div>
       </div>
 
-      <!-- Volume: sellers, installers, not sure -->
+      <!-- Volume: sellers, installers, not sure. Optional: a free amount or «Пока не могу оценить» (Nikita 21.11, no fixed ranges) -->
       <div class="lf__field lf__field--full" {...forRoles('vender', 'instalar', 'no-se')}>
         <label for={id('volume')}>{ui.form.volume}</label>
-        <select id={id('volume')} name="volume">
-          <option value="" selected>{ui.form.choose}</option>
-          {volumes.map((v) => <option>{v}</option>)}
-        </select>
+        <div class="lf__volume">
+          <input id={id('volume')} name="volume" type="text" inputmode="text" placeholder={ui.form.volumePh} data-volume />
+          <label class="chip"><input type="checkbox" name="volume" value={ui.form.volumeUnknown} data-volume-unknown /><span>{ui.form.volumeUnknown}</span></label>
+        </div>
       </div>
 
       <!-- Business MIRADEX: plan and budget (CRM, section 12) -->
@@ -237,6 +236,9 @@ const forRoles = (...r: string[]) => ({ 'data-for': r.join(' ') });
   .lf__more .lf__grid--more { padding-top: 0; }
 
   .lf__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lf__volume { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+  .lf__volume input[type='text'] { flex: 1 1 200px; }
+  .lf__volume input:disabled { opacity: 0.45; }
   .chip { position: relative; cursor: pointer; }
   .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
   .chip span {

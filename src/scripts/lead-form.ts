@@ -92,8 +92,17 @@ document.addEventListener('click', (e) => {
     return;
   }
   const v = (e.target as HTMLElement).closest<HTMLElement>('[data-video]');
-  // placeholder films: say so instead of a dead play button
-  if (v?.classList.contains('video__frame')) {
+  // a finished film: swap the poster for the player
+  if (v?.classList.contains('video__frame') && v.dataset.youtube) {
+    const f = document.createElement('iframe');
+    f.className = 'video__iframe';
+    f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.youtube}?autoplay=1&rel=0`;
+    f.title = v.getAttribute('aria-label') ?? '';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    v.replaceWith(f);
+  } else if (v?.classList.contains('video__frame')) {
+    // placeholder films: say so instead of a dead play button
     v.classList.add('is-soon');
     window.setTimeout(() => v.classList.remove('is-soon'), 2400);
   }
@@ -147,7 +156,13 @@ try {
 document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) => {
   applyRole(form);
   form.addEventListener('change', (e) => {
-    if ((e.target as HTMLElement).matches('[data-scenario-select]')) applyRole(form);
+    const t = e.target as HTMLElement;
+    if (t.matches('[data-scenario-select]')) applyRole(form);
+    // «Пока не могу оценить» turns the amount off: a disabled field is left out of the payload, the chip's value goes instead
+    if (t.matches('[data-volume-unknown]')) {
+      const amount = t.closest('.lf__volume')?.querySelector<HTMLInputElement>('[data-volume]');
+      if (amount) { amount.disabled = (t as HTMLInputElement).checked; if (amount.disabled) amount.value = ''; }
+    }
   });
   const utmInput = form.querySelector<HTMLInputElement>('[data-utm]');
   if (utmInput) utmInput.value = utm;

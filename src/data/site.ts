@@ -10,7 +10,7 @@ export const site = {
   contacts: {
     phone: '+34 900 000 000',            // placeholder: Spanish phone
     whatsapp: null as string | null,     // placeholder: WhatsApp number (34XXXXXXXXX); without it the button links to #whatsapp
-    email: 'hello@miradex.com',          // from miradex.partners; confirm the Spanish B2B address
+    email: 'info@miradex.es',            // Nikita 21.11
   },
   /** Where the lead form posts. null = demo mode (validates, shows success, logs payload). */
   formEndpoint: null as string | null,

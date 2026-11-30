@@ -103,9 +103,9 @@ const v1 = videos[1];
   /* the film at full width in its own 16:9, the three pillars in a row under it: side by side the long pillar texts stretched the film */
   .film { display: grid; gap: var(--grid-gap); }
   .film :global(.video__frame) { aspect-ratio: 16 / 9; }
-  /* a row of three: the cards share their rows (subgrid), so the titles stand on one line whatever the text length */
+  /* a row of three: the cards share their rows (subgrid), so the titles stand on one line; the widths follow the text length (ModelPillars) */
   @media (min-width: 1024px) {
-    .film :global(.mp--compact) { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); }
+    .film :global(.mp--compact) { grid-template-columns: var(--mp-cols, repeat(3, minmax(0, 1fr))); grid-template-rows: repeat(3, auto); }
     .film :global(.mp--compact .mp__item) { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-items: start; }
   }
 
