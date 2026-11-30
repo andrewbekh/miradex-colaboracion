@@ -2,11 +2,12 @@
 import type { ScenarioId } from './scenarios';
 import { faq as common, modelPillars } from './shared';
 
-/** Quiz «Подберите формат», answer 1: a business type routes to the formats that fit it (scenario, business id on that landing);
- *  form = the matching option of the lead form select (businessTypes). */
-export interface HubRoute { icon: string; name: string; form: string; to: [ScenarioId, string][] }
-/** Quiz, answer 2: how the company wants to work, one option per format. */
-export interface HubHow { id: ScenarioId; title: string; text: string }
+/** Quiz «Подобрать формат» (Andrii 30.11: every answer narrows the choice to one format, nothing is added up).
+ *  Answer 1, one business: `to` gives the tab (business id) on each landing it can lead to; form = the lead form option.
+ *  direct: the business leads to one format at once, questions 2 and 3 are skipped. also: at most one «Также может подойти». */
+export interface HubRoute { icon: string; name: string; form: string; to: [ScenarioId, string][]; direct?: ScenarioId; also?: ScenarioId }
+/** Quiz, answers 2 and 3: yes/no style choices that pick between vender, instalar and recomendar. */
+export interface HubChoice { id: string; title: string; text: string }
 
 export const hub = {
   meta: {
@@ -23,41 +24,43 @@ export const hub = {
   quiz: {
     title: 'Не нашли свой бизнес или работаете в нескольких направлениях?',
     open: 'Подобрать формат',
-    lead: 'Ответьте на два вопроса: покажем подходящие форматы. Откройте страницу формата или сразу отправьте заявку с ответами.',
-    q1: 'Чем занимается ваша компания?',
-    q2: 'Как вы хотите работать с MIRADEX?',
-    several: 'можно выбрать несколько',
+    lead: 'Ответьте на пару вопросов, и мы покажем формат, который вам подходит. Откройте его страницу или сразу отправьте заявку с ответами.',
+    q1: 'Чем в основном занимается ваша компания?',
+    q1hint: 'выберите основное направление',
+    q2: 'Хотите сами закупать и продавать продукцию MIRADEX?',
+    q3: 'Кто делает монтаж?',
     routes: [
       { icon: 'fence', name: 'Заборы и ограждения', form: 'Заборы и ограждения', to: [['vender', 'fences'], ['instalar', 'fences']] },
       { icon: 'wrench', name: 'Монтаж и бригады', form: 'Монтаж и установка', to: [['instalar', 'installers'], ['recomendar', 'installers']] },
       { icon: 'door-open', name: 'Ворота и автоматика', form: 'Ворота и автоматика', to: [['vender', 'gates'], ['instalar', 'gates'], ['recomendar', 'related']] },
       { icon: 'layers', name: 'Окна, перголы, фасады', form: 'Окна, перголы, фасады, outdoor', to: [['vender', 'windows'], ['instalar', 'outdoor'], ['recomendar', 'related']] },
       { icon: 'hammer', name: 'Металлообработка', form: 'Металлообработка', to: [['vender', 'metal'], ['instalar', 'metal']] },
-      { icon: 'hard-hat', name: 'Строительство и подряд', form: 'Строительная компания или подрядчик', to: [['proyectos', 'builders'], ['instalar', 'contractors']] },
-      { icon: 'building', name: 'Девелопмент', form: 'Девелопер или крупные проекты', to: [['proyectos', 'developers']] },
-      { icon: 'hotel', name: 'Отели и коммерческие объекты', form: 'Отели и коммерческие объекты', to: [['proyectos', 'hotels']] },
-      { icon: 'briefcase', name: 'Корпоративные закупки', form: 'Корпоративный заказчик', to: [['proyectos', 'corporate']] },
-      { icon: 'pencil-ruler', name: 'Архитектура и дизайн', form: 'Архитектура, дизайн, проектирование', to: [['recomendar', 'architects']] },
-      { icon: 'key-round', name: 'Недвижимость', form: 'Недвижимость', to: [['recomendar', 'realtors']] },
+      { icon: 'hard-hat', name: 'Строительство и подряд', form: 'Строительная компания или подрядчик', to: [['proyectos', 'builders'], ['instalar', 'contractors']], direct: 'proyectos', also: 'instalar' },
+      { icon: 'building', name: 'Девелопмент', form: 'Девелопер или крупные проекты', to: [['proyectos', 'developers']], direct: 'proyectos' },
+      { icon: 'hotel', name: 'Отели и коммерческие объекты', form: 'Отели и коммерческие объекты', to: [['proyectos', 'hotels']], direct: 'proyectos' },
+      { icon: 'briefcase', name: 'Корпоративные закупки', form: 'Корпоративный заказчик', to: [['proyectos', 'corporate']], direct: 'proyectos' },
+      { icon: 'pencil-ruler', name: 'Архитектура и дизайн', form: 'Архитектура, дизайн, проектирование', to: [['recomendar', 'architects']], direct: 'recomendar' },
+      { icon: 'key-round', name: 'Недвижимость', form: 'Недвижимость', to: [['recomendar', 'realtors']], direct: 'recomendar' },
       { icon: 'trees', name: 'Ландшафт и бассейны', form: 'Ландшафт, бассейны, благоустройство', to: [['vender', 'landscape'], ['instalar', 'landscape'], ['recomendar', 'landscape']] },
       { icon: 'store', name: 'Строительный магазин или шоурум', form: 'Строительный магазин или шоурум', to: [['vender', 'stores'], ['recomendar', 'stores']] },
-      { icon: 'warehouse', name: 'Дистрибуция и опт', form: 'Дистрибьютор или опт', to: [['vender', 'distributors'], ['negocio', 'dealers']] },
+      { icon: 'warehouse', name: 'Дистрибуция и опт', form: 'Дистрибьютор или опт', to: [['vender', 'distributors'], ['negocio', 'dealers']], also: 'negocio' },
       { icon: 'globe', name: 'Интернет-магазин', form: 'Интернет-магазин', to: [['vender', 'online']] },
-      { icon: 'rocket', name: 'Новый бизнес или стартап', form: 'Предприниматель или новый проект', to: [['negocio', 'entrepreneurs'], ['negocio', 'unit']] },
+      { icon: 'rocket', name: 'Новый бизнес или стартап', form: 'Предприниматель или новый проект', to: [['negocio', 'entrepreneurs']], direct: 'negocio' },
     ] as HubRoute[],
-    how: [
-      { id: 'vender', title: 'Перепродавать продукцию', text: 'Продаёте клиентам, монтаж делают другие' },
-      { id: 'instalar', title: 'Продавать и монтировать', text: 'Есть своя бригада или опыт монтажа' },
-      { id: 'proyectos', title: 'Покупать для своих объектов', text: 'Строите, девелопируете, оснащаете объекты' },
-      { id: 'recomendar', title: 'Рекомендовать клиентов', text: 'Передаёте контакты и получаете вознаграждение' },
-      { id: 'negocio', title: 'Открыть бизнес MIRADEX', text: 'Новое направление или отдельная компания' },
-    ] as HubHow[],
+    sell: [
+      { id: 'yes', title: 'Да, продавать своим клиентам', text: 'Закупаете по партнёрским ценам и продаёте сами' },
+      { id: 'no', title: 'Нет, только рекомендовать', text: 'Передаёте клиента MIRADEX и получаете вознаграждение' },
+    ] as HubChoice[],
+    install: [
+      { id: 'own', title: 'Своя бригада', text: 'Устанавливаете ограждения сами' },
+      { id: 'others', title: 'Монтаж делают другие', text: 'Продаёте, а монтаж за клиентом или партнёрами' },
+    ] as HubChoice[],
     result: {
-      title: 'Подходящие форматы',
-      empty: 'Отметьте ответы, и здесь появятся форматы, которые вам подходят.',
-      best: 'Лучше всего подходит',
-      byBusiness: 'Подходит для:',
-      byChoice: 'Ваш выбор',
+      title: 'Ваш формат',
+      empty: 'Выберите, чем занимается ваша компания, и здесь появится подходящий формат.',
+      next: 'Ответьте на вопрос слева, чтобы уточнить формат.',
+      best: 'Вам подходит',
+      also: 'Также может подойти',
       cta: 'Оставить заявку',
       note: 'Ответы подставятся в форму, останется оставить контакты.',
       reset: 'Сбросить ответы',

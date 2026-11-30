@@ -1,8 +1,10 @@
 ---
-// Hub, second entry (strategy 5.2): two questions instead of a list of cards.
-// 1) what the company does, 2) how it wants to work with MIRADEX; both allow several answers.
-// The result updates live: matching formats, best first, each opening its landing with the business preselected
-// (?type=), and one button that opens the form with the answers filled in (scenario, business type, quiz_answers).
+// Hub, second entry (strategy 5.2): a short quiz that narrows down to one format (Andrii 30.11).
+// 1) the main business (one answer). Some businesses lead to a format at once (direct).
+// 2) do you want to buy and sell yourself? «no» means recommending (04).
+// 3) who does the installation? own crew (02) or others (01); asked only when the business can lead to both.
+// The result: one format, opening its landing with the business tab preselected (?type=), and at most one «Также может подойти».
+// One button opens the form with the answers filled in (scenario, business type, quiz_answers).
 import Icon from './Icon.astro';
 import { hub } from '../data/hub';
 import { scenarios } from '../data/scenarios';
@@ -12,41 +14,60 @@ const q = hub.quiz;
 <div class="qz" data-quiz>
   <div class="qz__questions">
     <fieldset class="qz__q">
-      <legend class="qz__legend"><span class="qz__n">1</span><span>{q.q1}</span><span class="qz__hint">{q.several}</span></legend>
+      <legend class="qz__legend"><span class="qz__n">1</span><span>{q.q1}</span><span class="qz__hint">{q.q1hint}</span></legend>
       <div class="qz__chips">
         {q.routes.map((r) => (
           <label class="qchip">
-            <input type="checkbox" name="quiz_business" value={r.name} data-to={r.to.map(([s, t]) => `${s}:${t}`).join(' ')} data-form={r.form} />
+            <input type="radio" name="quiz_business" value={r.name} data-to={r.to.map(([s, t]) => `${s}:${t}`).join(' ')} data-form={r.form} data-direct={r.direct} data-also={r.also} />
             <span class="qchip__box"><Icon name={r.icon} size={18} /><span>{r.name}</span><Icon name="check" size={16} class="qchip__check" /></span>
           </label>
         ))}
       </div>
     </fieldset>
 
-    <fieldset class="qz__q">
-      <legend class="qz__legend"><span class="qz__n">2</span><span>{q.q2}</span><span class="qz__hint">{q.several}</span></legend>
-      <div class="qz__how">
-        {q.how.map((h) => (
-          <label class="qhow">
-            <input type="checkbox" name="quiz_how" value={h.id} data-title={h.title} />
-            <span class="qhow__box">
-              <span class="qhow__tick" aria-hidden="true"><Icon name="check" size={16} /></span>
-              <span class="qhow__title">{h.title}</span>
-              <span class="qhow__text">{h.text}</span>
-            </span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
+    <div class="qz__steps">
+      <fieldset class="qz__q" data-step="sell" hidden>
+        <legend class="qz__legend"><span class="qz__n">2</span><span>{q.q2}</span></legend>
+        <div class="qz__how">
+          {q.sell.map((h) => (
+            <label class="qhow">
+              <input type="radio" name="quiz_sell" value={h.id} data-title={h.title} />
+              <span class="qhow__box">
+                <span class="qhow__tick" aria-hidden="true"><Icon name="check" size={16} /></span>
+                <span class="qhow__title">{h.title}</span>
+                <span class="qhow__text">{h.text}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset class="qz__q" data-step="install" hidden>
+        <legend class="qz__legend"><span class="qz__n">3</span><span>{q.q3}</span></legend>
+        <div class="qz__how">
+          {q.install.map((h) => (
+            <label class="qhow">
+              <input type="radio" name="quiz_install" value={h.id} data-title={h.title} />
+              <span class="qhow__box">
+                <span class="qhow__tick" aria-hidden="true"><Icon name="check" size={16} /></span>
+                <span class="qhow__title">{h.title}</span>
+                <span class="qhow__text">{h.text}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </div>
   </div>
 
   <aside class="qz__result" aria-live="polite">
     <p class="qz__title">{q.result.title}</p>
     <p class="qz__empty" data-quiz-empty>{q.result.empty}</p>
+    <p class="qz__empty" data-quiz-next hidden>{q.result.next}</p>
     <ol class="qz__list" role="list">
       {scenarios.map((s) => (
         <li class="qz__item" data-res={s.id} data-href={s.href} hidden>
-          <span class="qz__best" data-res-best hidden>{q.result.best}</span>
+          <span class="qz__best" data-res-label></span>
           <a class={`qz__link qz__link--${s.tone}`} href={s.href} data-res-link>
             <span class="qz__name"><span>{s.title}</span><small data-res-why></small></span>
             <Icon name="arrow-right" size={18} class="qz__arrow" />
@@ -54,67 +75,72 @@ const q = hub.quiz;
         </li>
       ))}
     </ol>
-    <button type="button" class="btn btn--primary btn--block qz__cta" data-open-form data-scenario="no-se" data-quiz-cta>
+    <button type="button" class="btn btn--primary btn--block qz__cta" data-open-form data-scenario="no-se" data-quiz-cta hidden>
       <span>{q.result.cta}</span><Icon name="arrow-right" size={18} />
     </button>
-    <p class="qz__note">{q.result.note}</p>
+    <p class="qz__note" hidden>{q.result.note}</p>
     <button type="button" class="qz__reset" data-quiz-reset hidden>{q.result.reset}</button>
   </aside>
 </div>
 
 <script define:vars={{ texts: q.result, titles: Object.fromEntries(scenarios.map((s) => [s.id, s.short])) }}>
   document.querySelectorAll('[data-quiz]').forEach((root) => {
-    const biz = [...root.querySelectorAll('input[name="quiz_business"]')];
-    const how = [...root.querySelectorAll('input[name="quiz_how"]')];
+    const radios = (name) => [...root.querySelectorAll(`input[name="${name}"]`)];
+    const biz = radios('quiz_business'), sell = radios('quiz_sell'), install = radios('quiz_install');
+    const stepSell = root.querySelector('[data-step="sell"]'), stepInstall = root.querySelector('[data-step="install"]');
     const items = [...root.querySelectorAll('[data-res]')];
-    const empty = root.querySelector('[data-quiz-empty]');
-    const cta = root.querySelector('[data-quiz-cta]');
-    const reset = root.querySelector('[data-quiz-reset]');
+    const empty = root.querySelector('[data-quiz-empty]'), next = root.querySelector('[data-quiz-next]');
+    const cta = root.querySelector('[data-quiz-cta]'), reset = root.querySelector('[data-quiz-reset]');
+    const picked = (list) => list.find((i) => i.checked);
+    const clear = (list) => list.forEach((i) => (i.checked = false));
 
     function update() {
-      const pickedBiz = biz.filter((i) => i.checked);
-      const pickedHow = how.filter((i) => i.checked);
-      // score: chosen way of working counts most, then every business that fits the format
-      const res = new Map();
-      const at = (id) => res.get(id) ?? res.set(id, { score: 0, names: [], type: '', chosen: false }).get(id);
-      pickedHow.forEach((i) => { const r = at(i.value); r.score += 3; r.chosen = true; });
-      pickedBiz.forEach((i) => {
-        const seen = new Set();
-        i.dataset.to.split(' ').forEach((pair) => {
-          const [sid, type] = pair.split(':');
-          if (seen.has(sid)) return;
-          seen.add(sid);
-          const r = at(sid);
-          r.score += 1;
-          r.names.push(i.value);
-          if (!r.type) r.type = type;
-        });
-      });
-      const ranked = [...res.entries()].sort((a, b) => b[1].score - a[1].score);
+      const b = picked(biz);
+      const types = Object.fromEntries((b?.dataset.to ?? '').split(' ').filter(Boolean).map((p) => p.split(':')));
+      const canSell = 'vender' in types, canInstall = 'instalar' in types;
+      // which questions this business needs
+      const askSell = !!b && !b.dataset.direct;
+      if (!askSell) clear(sell);
+      const s = picked(sell);
+      const askInstall = askSell && s?.value === 'yes' && canSell && canInstall;
+      if (!askInstall) clear(install);
+      const inst = picked(install);
+      stepSell.hidden = !askSell;
+      stepInstall.hidden = !askInstall;
+
+      // the one format the answers lead to
+      let main = null;
+      if (b?.dataset.direct) main = b.dataset.direct;
+      else if (s?.value === 'no') main = 'recomendar';
+      else if (s?.value === 'yes') main = !canSell ? 'instalar' : !canInstall ? 'vender' : inst ? (inst.value === 'own' ? 'instalar' : 'vender') : null;
+      const also = main && b?.dataset.also && b.dataset.also !== main ? b.dataset.also : null;
+
       items.forEach((li) => {
-        const pos = ranked.findIndex(([id]) => id === li.dataset.res);
-        li.hidden = pos < 0;
-        if (pos < 0) return;
-        const r = ranked[pos][1];
-        li.style.order = String(pos);
-        li.querySelector('[data-res-best]').hidden = pos !== 0 || ranked.length < 2;
-        li.querySelector('[data-res-link]').href = li.dataset.href + (r.type ? `?type=${r.type}` : '');
-        li.querySelector('[data-res-why]').textContent = [r.chosen ? texts.byChoice : '', r.names.length ? `${texts.byBusiness} ${r.names.join(', ')}` : ''].filter(Boolean).join(' · ');
+        const id = li.dataset.res;
+        const on = id === main || id === also;
+        li.hidden = !on;
+        if (!on) return;
+        li.style.order = id === main ? '0' : '1';
+        li.querySelector('[data-res-label]').textContent = id === main ? texts.best : texts.also;
+        li.querySelector('[data-res-link]').href = li.dataset.href + (types[id] ? `?type=${types[id]}` : '');
+        li.querySelector('[data-res-why]').textContent = b.value;
       });
-      empty.hidden = ranked.length > 0;
-      reset.hidden = !pickedBiz.length && !pickedHow.length;
-      cta.hidden = ranked.length === 0;
-      cta.nextElementSibling.hidden = ranked.length === 0;
-      cta.dataset.scenario = ranked[0]?.[0] ?? 'no-se';
-      cta.dataset.business = pickedBiz[0]?.dataset.form ?? '';
+      empty.hidden = !!b;
+      next.hidden = !b || !!main;
+      reset.hidden = !b;
+      cta.hidden = !main;
+      cta.nextElementSibling.hidden = !main;
+      cta.dataset.scenario = main ?? 'no-se';
+      cta.dataset.business = b?.dataset.form ?? '';
       cta.dataset.quiz = [
-        pickedBiz.length ? `Бизнес: ${pickedBiz.map((i) => i.value).join(', ')}` : '',
-        pickedHow.length ? `Как работать: ${pickedHow.map((i) => i.dataset.title).join(', ')}` : '',
-        ranked.length ? `Подходит: ${ranked.map(([id]) => titles[id]).join(', ')}` : '',
+        b ? `Бизнес: ${b.value}` : '',
+        s ? `Продавать самим: ${s.dataset.title}` : '',
+        inst ? `Монтаж: ${inst.dataset.title}` : '',
+        main ? `Подходит: ${[main, also].filter(Boolean).map((id) => titles[id]).join(', ')}` : '',
       ].filter(Boolean).join('; ');
     }
     root.addEventListener('change', update);
-    reset.addEventListener('click', () => { [...biz, ...how].forEach((i) => (i.checked = false)); update(); });
+    reset.addEventListener('click', () => { clear([...biz, ...sell, ...install]); update(); });
     update();
   });
 </script>
@@ -123,6 +149,8 @@ const q = hub.quiz;
   /* compact: question 1, question 2 and the result side by side */
   .qz { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(280px, 0.95fr); gap: var(--grid-gap) clamp(20px, 2.5vw, 40px); align-items: start; }
   .qz__questions { display: contents; }
+  .qz__steps { display: grid; gap: var(--sp-6); align-content: start; min-width: 0; }
+  .qz__q[hidden] { display: none; }
   .qz__q { display: grid; gap: var(--sp-3); min-width: 0; }
   .qz__legend { display: grid; grid-template-columns: 28px 1fr; gap: 2px 10px; align-items: center; padding: 0; margin-bottom: var(--sp-3); font-size: 1.125rem; font-weight: var(--fw-medium); line-height: 1.2; }
   .qz__n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-xs); background: var(--c-mint); font-size: var(--fs-micro); }
@@ -171,7 +199,6 @@ const q = hub.quiz;
   .qz__item { display: grid; gap: 6px; }
   .qz__item[hidden] { display: none; }
   .qz__best { justify-self: start; font-size: 12px; font-weight: var(--fw-medium); color: var(--text-muted); }
-  .qz__best[hidden] { display: none; }
   .qz__link {
     display: grid; grid-template-columns: 1fr 18px; gap: 10px; align-items: center; padding: 12px 14px; border-radius: var(--radius-sm);
     text-decoration: none; transition: background-color var(--dur) var(--ease);

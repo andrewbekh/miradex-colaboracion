@@ -1,6 +1,7 @@
 ---
 // Coating cross-section next to the warranty seals: why the terms are that long. Numbers match the picture.
 // Title, lead and the note under the picture: Nikita 21-24.11, the same on every page that shows the scheme.
+// A white card: outlined on white sections, plain on grey ones, like the other cards (--card-line).
 import { coatingLayers } from '../data/shared';
 ---
 <div class="cl">
@@ -23,7 +24,7 @@ import { coatingLayers } from '../data/shared';
 </div>
 
 <style>
-  .cl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-5) var(--sp-6); align-items: center; padding: var(--sp-5); border-radius: var(--radius-md); background: var(--c-white); }
+  .cl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-5) var(--sp-6); align-items: center; padding: var(--sp-5); border-radius: var(--radius-md); background: var(--c-white); border: 1px solid var(--card-line, var(--border)); }
   .cl__head { grid-column: 1 / -1; display: grid; gap: var(--sp-2); }
   .cl__title { font-size: var(--fs-h3); }
   .cl__lead { color: var(--text-muted); max-width: 60ch; }

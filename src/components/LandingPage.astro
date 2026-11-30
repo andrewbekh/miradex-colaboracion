@@ -32,11 +32,13 @@ const { landing: L } = Astro.props;
 const s = scenarioById(L.id)!;
 const order: BlockKey[] = L.order ?? defaultOrder;
 
-// background rhythm: every content section alternates; hero and the form do not count
+// background rhythm: every content section alternates; hero and the form do not count.
+// The business tabs always sit on grey (white active tab and white panel, no shadow: Andrii 30.11); the rest alternates from there.
 const sectionKeys: BlockKey[] = ['businesses', 'drivers', 'videos', 'economics', 'support', 'resp', 'product', 'steps', 'projects', 'faq'];
+const shown = order.filter((k) => sectionKeys.includes(k));
+const anchor = Math.max(0, shown.indexOf('businesses'));
 const tone: Partial<Record<BlockKey, 'light' | 'tint'>> = {};
-let n = 0;
-for (const k of order) if (sectionKeys.includes(k)) tone[k] = n++ % 2 === 0 ? 'tint' : 'light';
+shown.forEach((k, i) => (tone[k] = Math.abs(i - anchor) % 2 === 0 ? 'tint' : 'light'));
 ---
 <Page title={L.meta.title} description={L.meta.description} scenario={L.id} current={L.id} cta={L.cta} ctaShort={L.ctaShort}>
   {order.map((k) => {

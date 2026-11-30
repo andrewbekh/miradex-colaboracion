@@ -104,7 +104,7 @@ const swatches = ['mint', 'sky', 'blue'];
     font-size: var(--fs-small); line-height: 1.2; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
   }
   .bt__tab:hover { color: var(--c-ink); }
-  .bt__tab.is-active { background: var(--c-white); border-color: var(--border); color: var(--c-ink); font-weight: var(--fw-medium); box-shadow: var(--shadow-soft); }
+  .bt__tab.is-active { background: var(--c-white); border-color: var(--card-line, var(--border)); color: var(--c-ink); font-weight: var(--fw-medium); }
   .bt__tab :global(.bt__tab-chev) { color: var(--text-muted); opacity: 0; transition: opacity var(--dur) var(--ease); }
   .bt__tab.is-active :global(.bt__tab-chev) { opacity: 1; }
   .bt__ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-sm); }
@@ -143,7 +143,7 @@ const swatches = ['mint', 'sky', 'blue'];
   .bt__foot:not(.bt__foot--solo) .bt__video { display: contents; }
   .bt__video > :global(:first-child) { grid-column: 1; grid-row: 1; }
   .bt__video-text { grid-column: 1; grid-row: 2; }
-  .bt__foot:not(.bt__foot--solo) .bt__action { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .bt__foot:not(.bt__foot--solo) .bt__action { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 18px; }
   .bt__foot--solo { grid-template-columns: minmax(0, 1fr); }
   .bt__video { display: grid; gap: var(--sp-3); min-width: 0; }
   .bt__video :global(.video__frame) { border-radius: var(--radius-md); }
@@ -153,7 +153,8 @@ const swatches = ['mint', 'sky', 'blue'];
   .bt__video-meta { font-size: var(--fs-micro); font-weight: var(--fw-medium); letter-spacing: 0; color: var(--text-muted); }
   .bt__video-title { font-size: 1rem; font-weight: var(--fw-medium); line-height: 1.2; }
   .bt__video-text:hover .bt__video-title { text-decoration: underline; }
-  .bt__action { display: grid; gap: var(--sp-4); }
+  /* the hint and its button stay together: 18px apart on every page (Andrii 30.11) */
+  .bt__action { display: grid; gap: 18px; }
   .bt__send { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; padding: var(--sp-4); border-radius: var(--radius-sm); background: var(--c-grey); font-size: var(--fs-small); }
   .bt__cta { width: 100%; }
 
