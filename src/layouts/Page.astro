@@ -1,0 +1,17 @@
+---
+// Page shell for the hub and all landings: header, page bar on scroll, content, footer, shared popup form.
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyBar from '../components/StickyBar.astro';
+
+import type { Here } from '../components/StickyBar.astro';
+interface Props { title: string; description?: string; scenario?: string; current?: string; here?: Here; cta?: string; ctaShort?: string }
+const { title, description, scenario, current, here, cta, ctaShort } = Astro.props;
+---
+<Base title={title} description={description} scenario={scenario} cta={cta}>
+  <Header slot="header" current={current} />
+  <StickyBar slot="header" current={current} here={here} cta={cta} ctaShort={ctaShort} />
+  <slot />
+  <Footer slot="footer" />
+</Base>

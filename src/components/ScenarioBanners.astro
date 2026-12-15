@@ -1,0 +1,81 @@
+---
+// The five formats as banners on a grey section, two per row: one half is the text on white, the other half the photo.
+// Every banner opens a full landing, so the whole surface is the link.
+// Hover: the photo zooms in slightly and the «Смотреть формат» arrow moves. Nothing else.
+// Text sits at the top of its half and the photo fills the rest, so unequal texts never stretch the layout.
+import { ui } from '../data/ui';
+import Icon from './Icon.astro';
+import { scenarios, toneStyle } from '../data/scenarios';
+---
+<ul class="bn-grid" role="list">
+  {scenarios.map((s) => (
+    <li class:list={{ 'bn-wide': !!s.includes }}>
+      <a class:list={['bn', { 'bn--wide': !!s.includes }]} href={s.href}>
+        <span class="bn__body">
+          <span class="bn__num" style={toneStyle(s.tone)}>{s.num}</span>
+          <span class="bn__title">{s.title}</span>
+          <span class="bn__text">{s.description}</span>
+          <span class="bn__lists">
+            <span class="bn__for">
+              <span class="bn__for-label">{ui.videosRow.forWhom}</span>
+              <span class="bn__list">{s.audience.map((a) => <span class="bn__li">{a}</span>)}</span>
+            </span>
+            {s.includes && (
+              <span class="bn__for">
+                <span class="bn__for-label">{ui.banners.builds}</span>
+                <span class="bn__list">{s.includes.map((a) => <span class="bn__li">{a}</span>)}</span>
+              </span>
+            )}
+          </span>
+          <span class="bn__more">{ui.cta.seeFormat}<Icon name="arrow-right" size={18} /></span>
+        </span>
+        <span class="bn__media" aria-hidden="true">
+          <img class="bn__img" src={s.image} alt="" loading="lazy" style={s.imagePos ? `object-position:${s.imagePos}` : undefined} />
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .bn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); }
+  .bn-grid > li { display: flex; }
+  /* Business MIRADEX is the priority format: full row, with what the partner builds */
+  .bn-grid > li.bn-wide { grid-column: 1 / -1; }
+  .bn__lists { display: grid; gap: var(--sp-4); align-items: start; }
+  .bn__for, .bn__list { align-content: start; }
+  .bn--wide .bn__lists { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); }
+  .bn--wide .bn__text { font-size: var(--fs-body); max-width: 52ch; }
+  .bn {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); width: 100%; min-height: clamp(380px, 30vw, 440px); overflow: hidden;
+    border-radius: var(--radius-lg); background: var(--c-white); color: var(--c-ink); text-decoration: none;
+  }
+  .bn__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-3); padding: var(--sp-6); min-width: 0; }
+  .bn__num { display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 8px; margin-bottom: var(--sp-2); border-radius: var(--radius-sm); font-weight: var(--fw-medium); font-size: var(--fs-small); }
+  .bn__title { font-size: clamp(1.25rem, 1rem + 0.6vw, 1.625rem); font-weight: var(--fw-medium); line-height: 1.2; letter-spacing: 0; text-wrap: balance; }
+  .bn__text { font-size: var(--fs-small); color: var(--text-muted); }
+  .bn__for { display: grid; gap: 8px; margin-top: var(--sp-2); }
+  .bn__for-label { font-size: var(--fs-micro); font-weight: var(--fw-medium); letter-spacing: 0; color: var(--text-muted); }
+  .bn__list { display: grid; gap: 6px; }
+  .bn__li { position: relative; padding-left: 16px; font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: 1.4; }
+  .bn__li::before { content: '•'; position: absolute; left: 2px; top: 0; color: var(--c-blue); }
+
+  .bn__media { position: relative; overflow: hidden; background: var(--c-grey); }
+  .bn__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
+  a.bn:hover .bn__img { transform: scale(1.04); }
+  .bn__more { margin-top: auto; padding-top: var(--sp-4); display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-small); font-weight: var(--fw-medium); letter-spacing: 0; }
+  .bn__more :global(svg) { transition: transform var(--dur) var(--ease); }
+  a.bn:hover .bn__more :global(svg) { transform: translateX(4px); }
+
+  @media (max-width: 1199px) {
+    .bn-grid { grid-template-columns: 1fr; }
+    .bn { min-height: 360px; }
+  }
+  @media (max-width: 767px) {
+    .bn-grid { gap: 12px; }
+    .bn--wide .bn__lists { grid-template-columns: 1fr; gap: var(--sp-4); }
+    .bn { grid-template-columns: 1fr; min-height: 0; border-radius: var(--radius-md); }
+    .bn__media { order: -1; aspect-ratio: 16 / 10; }
+    .bn__body { padding: var(--sp-5); }
+  }
+</style>

@@ -1,0 +1,129 @@
+---
+// Industry landing: one page per audience, understandable without the hub.
+// Order: promise → why it pays for this business → industry film → formats that fit →
+// economics → what you can offer clients → support → how to start → projects → FAQ → form.
+// Content comes from src/data/sectors.ts and the scenario landings it points to.
+import Page from '../../../layouts/Page.astro';
+import Hero from '../../../components/Hero.astro';
+import Section from '../../../components/Section.astro';
+import VideoRows from '../../../components/VideoRows.astro';
+import SectorFormats from '../../../components/SectorFormats.astro';
+import Economics from '../../../components/Economics.astro';
+import SupportGroups from '../../../components/SupportGroups.astro';
+import SamplesStrip from '../../../components/SamplesStrip.astro';
+import WarrantyBadges from '../../../components/WarrantyBadges.astro';
+import CoatingLayers from '../../../components/CoatingLayers.astro';
+import TpsStats from '../../../components/TpsStats.astro';
+import CategoryCards from '../../../components/CategoryCards.astro';
+import Steps from '../../../components/Steps.astro';
+import ProjectGallery from '../../../components/ProjectGallery.astro';
+import Faq from '../../../components/Faq.astro';
+import FinalForm from '../../../components/FinalForm.astro';
+import Icon from '../../../components/Icon.astro';
+import FeatureGrid from '../../../components/FeatureGrid.astro';
+import { sectors, type Sector } from '../../../data/sectors';
+import { landings } from '../../../data/landings';
+import { scenarioById } from '../../../data/scenarios';
+import { clientAdvantages, clientAdvantagesNote, finalPoints } from '../../../data/shared';
+import { ui } from '../../../data/ui';
+
+export function getStaticPaths() {
+  return sectors.map((sector) => ({ params: { sector: sector.id }, props: { sector } }));
+}
+
+interface Props { sector: Sector }
+const { sector } = Astro.props;
+const byId = (id: string) => landings.find((l) => l.id === id)!;
+const P = byId(sector.primary);
+
+// formats that fit this business, each with its business entry from that landing
+const formats = sector.formats.map(([sid, bid]) => {
+  const business = byId(sid).businesses.items.find((b) => b.id === bid);
+  if (!business) throw new Error(`Sector ${sector.id}: business "${bid}" not found on landing "${sid}"`);
+  return { scenario: scenarioById(sid)!, business };
+});
+// why it pays: the gains of those entries, without repeats (two gains starting with the same two words count as one)
+const seen = new Set<string>();
+const gains = formats.flatMap((f) => f.business.gains).filter((g) => {
+  const key = g.toLowerCase().split(' ').slice(0, 2).join(' ');
+  return !seen.has(key) && seen.add(key);
+}).slice(0, 6);
+// the industry film, with its row text from whichever landing tells it
+const video = landings.flatMap((l) => l.videos.items).find((v) => v.num === sector.video);
+---
+<Page
+  title={`${sector.name}: сотрудничество с MIRADEX`}
+  description={`${sector.title}. ${sector.lead.join(' ')}`}
+  scenario={sector.primary}
+  here={{ label: sector.name, short: sector.short, formats: sector.formats, scenario: sector.primary, business: sector.form }}
+  cta={P.cta}
+  ctaShort={P.ctaShort}
+>
+  <Hero crumb={{ label: sector.name }} title={sector.title} lead={sector.lead} scenario={sector.primary} business={sector.form} cta={P.cta} quickTitle={P.hero.quickTitle} quickText={P.hero.quickText} quickDone={P.hero.quickDone} image={sector.image} imageAlt={sector.name} note={P.hero.note} />
+
+  <Section id="por-que" tone="tint" title={ui.sector.why} lead={sector.name}>
+    {sector.why
+      ? <FeatureGrid items={sector.why} />
+      : <ul class="gain-grid" role="list">
+          {gains.map((g) => <li><span class="gain-grid__ic"><Icon name="check" size={18} /></span><span>{g}</span></li>)}
+        </ul>}
+  </Section>
+
+  {video && (
+    <Section id="video" title={ui.sector.video}>
+      <VideoRows items={[video]} scenario={sector.primary} />
+    </Section>
+  )}
+
+  <Section id="formatos" tone="tint" title={ui.sector.formats} lead={formats.length > 1 ? ui.sector.formatsLead : undefined}>
+    <SectorFormats items={formats} />
+  </Section>
+
+  <Section id="economia" title={P.economics.title} lead={P.economics.lead}>
+    <Economics sources={P.economics.sources} factors={P.economics.factors} sourcesLabel={P.economics.sourcesLabel} factorsLabel={P.economics.factorsLabel} factorsIntro={P.economics.factorsIntro} principle={P.economics.principle} model={P.economics.model} scenario={sector.primary} />
+  </Section>
+
+  <Section id="producto" tone="tint" title={P.product.title} lead={P.product.lead}>
+    <FeatureGrid items={clientAdvantages} />
+    <p class="note">{clientAdvantagesNote}</p>
+    <div class="gap-top"><WarrantyBadges /></div>
+    <div class="gap-top"><CoatingLayers /></div>
+    <div class="gap-top range">
+      <h3 class="range__title">{ui.rangeTitle}</h3>
+      <CategoryCards texts={sector.range} />
+    </div>
+  </Section>
+
+  <Section id="apoyo" title={P.support.title} lead={P.support.lead}>
+    <SupportGroups groups={P.support.groups} />
+    <SamplesStrip />
+  </Section>
+
+  <Section id="inicio" tone="tint" title={P.steps.title ?? 'Как начинается сотрудничество'} lead={P.steps.lead}>
+    <Steps steps={P.steps.items} />
+  </Section>
+
+  <Section id="proyectos" title={P.projects.title} lead={P.projects.lead}>
+    <div class="gap-bottom"><TpsStats /></div>
+    <ProjectGallery />
+  </Section>
+
+  <Section id="faq" tone="tint" title="Частые вопросы">
+    <Faq items={P.faq} />
+  </Section>
+
+  <FinalForm title={P.final.title} text={P.final.text} scenario={sector.primary} business={sector.form} points={P.final.points ?? finalPoints} pointsTitle={P.final.pointsTitle} cta={P.cta} />
+</Page>
+
+<style>
+  .gap-top { margin-top: var(--stack-gap); }
+  .gap-bottom { margin-bottom: var(--stack-gap); }
+  .note { margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-small); }
+  .range { display: grid; gap: var(--sp-5); }
+  .range__title { font-size: var(--fs-h3); }
+  .gain-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
+  .gain-grid li { display: grid; grid-template-columns: 32px 1fr; gap: var(--sp-3); align-items: start; padding: var(--sp-5); border-radius: var(--radius-md); background: var(--c-white); font-size: var(--fs-body); font-weight: var(--fw-medium); line-height: 1.4; }
+  .gain-grid__ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--c-mint); }
+  @media (max-width: 1199px) { .gain-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 767px) { .gain-grid { grid-template-columns: 1fr; } }
+</style>

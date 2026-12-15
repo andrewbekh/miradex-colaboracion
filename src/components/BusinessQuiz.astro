@@ -1,0 +1,235 @@
+---
+// Hub, second entry: a short quiz that narrows down to one format.
+// 1) the main business (one answer). Some businesses lead to a format at once (direct).
+// 2) do you want to buy and sell yourself? «no» means recommending (04).
+// 3) who does the installation? own crew (02) or others (01); asked only when the business can lead to both.
+// The result: one format, opening its landing with the business tab preselected (?type=), and at most one «Также может подойти».
+// One button opens the form with the answers filled in (scenario, business type, quiz_answers).
+import Icon from './Icon.astro';
+import { hub } from '../data/hub';
+import { scenarios } from '../data/scenarios';
+
+const q = hub.quiz;
+---
+<div class="qz" data-quiz>
+  <div class="qz__questions">
+    <fieldset class="qz__q">
+      <legend class="qz__legend"><span class="qz__n">1</span><span>{q.q1}</span><span class="qz__hint">{q.q1hint}</span></legend>
+      <div class="qz__chips">
+        {q.routes.map((r) => (
+          <label class="qchip">
+            <input type="radio" name="quiz_business" value={r.name} data-to={r.to.map(([s, t]) => `${s}:${t}`).join(' ')} data-form={r.form} data-direct={r.direct} data-also={r.also} />
+            <span class="qchip__box"><Icon name={r.icon} size={18} /><span>{r.name}</span><Icon name="check" size={16} class="qchip__check" /></span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="qz__steps">
+      <fieldset class="qz__q" data-step="sell" hidden>
+        <legend class="qz__legend"><span class="qz__n">2</span><span>{q.q2}</span></legend>
+        <div class="qz__how">
+          {q.sell.map((h) => (
+            <label class="qhow">
+              <input type="radio" name="quiz_sell" value={h.id} data-title={h.title} />
+              <span class="qhow__box">
+                <span class="qhow__tick" aria-hidden="true"><Icon name="check" size={16} /></span>
+                <span class="qhow__title">{h.title}</span>
+                <span class="qhow__text">{h.text}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset class="qz__q" data-step="install" hidden>
+        <legend class="qz__legend"><span class="qz__n">3</span><span>{q.q3}</span></legend>
+        <div class="qz__how">
+          {q.install.map((h) => (
+            <label class="qhow">
+              <input type="radio" name="quiz_install" value={h.id} data-title={h.title} />
+              <span class="qhow__box">
+                <span class="qhow__tick" aria-hidden="true"><Icon name="check" size={16} /></span>
+                <span class="qhow__title">{h.title}</span>
+                <span class="qhow__text">{h.text}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+  </div>
+
+  <aside class="qz__result" aria-live="polite">
+    <p class="qz__title">{q.result.title}</p>
+    <p class="qz__empty" data-quiz-empty>{q.result.empty}</p>
+    <p class="qz__empty" data-quiz-next hidden>{q.result.next}</p>
+    <ol class="qz__list" role="list">
+      {scenarios.map((s) => (
+        <li class="qz__item" data-res={s.id} data-href={s.href} hidden>
+          <span class="qz__best" data-res-label></span>
+          <a class={`qz__link qz__link--${s.tone}`} href={s.href} data-res-link>
+            <span class="qz__name"><span>{s.title}</span><small data-res-why></small></span>
+            <Icon name="arrow-right" size={18} class="qz__arrow" />
+          </a>
+        </li>
+      ))}
+    </ol>
+    <button type="button" class="btn btn--primary btn--block qz__cta" data-open-form data-scenario="no-se" data-quiz-cta hidden>
+      <span>{q.result.cta}</span><Icon name="arrow-right" size={18} />
+    </button>
+    <p class="qz__note" hidden>{q.result.note}</p>
+    <button type="button" class="qz__reset" data-quiz-reset hidden>{q.result.reset}</button>
+  </aside>
+</div>
+
+<script define:vars={{ texts: q.result, titles: Object.fromEntries(scenarios.map((s) => [s.id, s.short])) }}>
+  document.querySelectorAll('[data-quiz]').forEach((root) => {
+    const radios = (name) => [...root.querySelectorAll(`input[name="${name}"]`)];
+    const biz = radios('quiz_business'), sell = radios('quiz_sell'), install = radios('quiz_install');
+    const stepSell = root.querySelector('[data-step="sell"]'), stepInstall = root.querySelector('[data-step="install"]');
+    const items = [...root.querySelectorAll('[data-res]')];
+    const empty = root.querySelector('[data-quiz-empty]'), next = root.querySelector('[data-quiz-next]');
+    const cta = root.querySelector('[data-quiz-cta]'), reset = root.querySelector('[data-quiz-reset]');
+    const picked = (list) => list.find((i) => i.checked);
+    const clear = (list) => list.forEach((i) => (i.checked = false));
+
+    function update() {
+      const b = picked(biz);
+      const types = Object.fromEntries((b?.dataset.to ?? '').split(' ').filter(Boolean).map((p) => p.split(':')));
+      const canSell = 'vender' in types, canInstall = 'instalar' in types;
+      // which questions this business needs
+      const askSell = !!b && !b.dataset.direct;
+      if (!askSell) clear(sell);
+      const s = picked(sell);
+      const askInstall = askSell && s?.value === 'yes' && canSell && canInstall;
+      if (!askInstall) clear(install);
+      const inst = picked(install);
+      stepSell.hidden = !askSell;
+      stepInstall.hidden = !askInstall;
+
+      // the one format the answers lead to
+      let main = null;
+      if (b?.dataset.direct) main = b.dataset.direct;
+      else if (s?.value === 'no') main = 'recomendar';
+      else if (s?.value === 'yes') main = !canSell ? 'instalar' : !canInstall ? 'vender' : inst ? (inst.value === 'own' ? 'instalar' : 'vender') : null;
+      const also = main && b?.dataset.also && b.dataset.also !== main ? b.dataset.also : null;
+
+      items.forEach((li) => {
+        const id = li.dataset.res;
+        const on = id === main || id === also;
+        li.hidden = !on;
+        if (!on) return;
+        li.style.order = id === main ? '0' : '1';
+        li.querySelector('[data-res-label]').textContent = id === main ? texts.best : texts.also;
+        li.querySelector('[data-res-link]').href = li.dataset.href + (types[id] ? `?type=${types[id]}` : '');
+        li.querySelector('[data-res-why]').textContent = b.value;
+      });
+      empty.hidden = !!b;
+      next.hidden = !b || !!main;
+      reset.hidden = !b;
+      cta.hidden = !main;
+      cta.nextElementSibling.hidden = !main;
+      cta.dataset.scenario = main ?? 'no-se';
+      cta.dataset.business = b?.dataset.form ?? '';
+      cta.dataset.quiz = [
+        b ? `Бизнес: ${b.value}` : '',
+        s ? `Продавать самим: ${s.dataset.title}` : '',
+        inst ? `Монтаж: ${inst.dataset.title}` : '',
+        main ? `Подходит: ${[main, also].filter(Boolean).map((id) => titles[id]).join(', ')}` : '',
+      ].filter(Boolean).join('; ');
+    }
+    root.addEventListener('change', update);
+    reset.addEventListener('click', () => { clear([...biz, ...sell, ...install]); update(); });
+    update();
+  });
+</script>
+
+<style>
+  /* compact: question 1, question 2 and the result side by side */
+  .qz { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(280px, 0.95fr); gap: var(--grid-gap) clamp(20px, 2.5vw, 40px); align-items: start; }
+  .qz__questions { display: contents; }
+  .qz__steps { display: grid; gap: var(--sp-6); align-content: start; min-width: 0; }
+  .qz__q[hidden] { display: none; }
+  .qz__q { display: grid; gap: var(--sp-3); min-width: 0; }
+  .qz__legend { display: grid; grid-template-columns: 28px 1fr; gap: 2px 10px; align-items: center; padding: 0; margin-bottom: var(--sp-3); font-size: 1.125rem; font-weight: var(--fw-medium); line-height: 1.2; }
+  .qz__n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-xs); background: var(--c-mint); font-size: var(--fs-micro); }
+  .qz__hint { grid-column: 2; font-size: var(--fs-micro); font-weight: var(--fw-regular); color: var(--text-muted); }
+
+  /* answer 1: chips */
+  .qz__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .qchip { position: relative; cursor: pointer; }
+  .qchip input, .qhow input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+  .qchip__box {
+    display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 12px 0 10px; border-radius: var(--radius-sm);
+    background: var(--c-white); border: 1px solid var(--border); font-size: 0.875rem; line-height: 1.2;
+    transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+  .qchip__box :global(svg) { flex: none; width: 16px; height: 16px; color: var(--c-ink-muted); }
+  .qchip__box :global(.qchip__check) { display: none; color: var(--c-ink); }
+  .qchip:hover .qchip__box { border-color: var(--c-blue); }
+  .qchip input:checked + .qchip__box { background: var(--c-mint); border-color: var(--c-mint); font-weight: var(--fw-medium); }
+  .qchip input:checked + .qchip__box :global(svg) { color: var(--c-ink); }
+  .qchip input:checked + .qchip__box :global(.qchip__check) { display: block; }
+  .qchip input:focus-visible + .qchip__box, .qhow input:focus-visible + .qhow__box { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  /* answer 2: compact rows */
+  .qz__how { display: grid; gap: 6px; }
+  .qhow { position: relative; cursor: pointer; display: flex; }
+  .qhow__box {
+    display: grid; grid-template-columns: 22px 1fr; gap: 2px 10px; align-content: start; width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
+    background: var(--c-white); border: 1px solid var(--border); transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+  .qhow__tick { grid-row: span 2; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: var(--radius-xs); border: 1.5px solid var(--border-strong); background: var(--c-white); color: transparent; }
+  .qhow__title { font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: 1.2; }
+  .qhow__text { font-size: var(--fs-micro); color: var(--text-muted); line-height: 1.4; }
+  .qhow:hover .qhow__box { border-color: var(--c-blue); }
+  .qhow input:checked + .qhow__box { background: var(--c-mint); border-color: var(--c-mint); }
+  .qhow input:checked + .qhow__box .qhow__tick { background: var(--c-blue); border-color: var(--c-blue); color: var(--c-white); }
+  .qhow input:checked + .qhow__box .qhow__text { color: var(--c-ink); }
+
+  /* result */
+  .qz__result { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-5); border-radius: var(--radius-lg); background: var(--c-white); box-shadow: var(--shadow-soft); }
+  .qz__title { font-size: 1.125rem; font-weight: var(--fw-medium); }
+  .qz__reset { justify-self: start; padding: 0; border: 0; background: none; color: var(--link); font-size: var(--fs-micro); text-decoration: underline; cursor: pointer; }
+  .qz__reset[hidden] { display: none; }
+  .qz__empty { color: var(--text-muted); font-size: var(--fs-small); padding: var(--sp-4); border-radius: var(--radius-sm); background: var(--c-grey); }
+  .qz__empty[hidden] { display: none; }
+  .qz__list { display: flex; flex-direction: column; gap: 6px; }
+  .qz__item { display: grid; gap: 6px; }
+  .qz__item[hidden] { display: none; }
+  .qz__best { justify-self: start; font-size: 12px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .qz__link {
+    display: grid; grid-template-columns: 1fr 18px; gap: 10px; align-items: center; padding: 12px 14px; border-radius: var(--radius-sm);
+    text-decoration: none; transition: background-color var(--dur) var(--ease);
+  }
+  /* the plate takes the format colour: white text on blue and sky, ink on mint (client rule) */
+  .qz__link--mint { background: var(--c-mint); color: var(--c-ink); }
+  .qz__link--mint:hover { background: var(--c-mint-hover); }
+  .qz__link--sky { background: var(--c-sky); color: var(--c-white); }
+  .qz__link--sky:hover { background: var(--c-sky-hover); }
+  .qz__link--blue { background: var(--c-blue); color: var(--c-white); }
+  .qz__link--blue:hover { background: var(--c-blue-hover); }
+  .qz__name { display: grid; gap: 2px; font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: 1.2; }
+  .qz__name small { font-size: 12px; font-weight: var(--fw-regular); opacity: 0.85; }
+  .qz__link :global(.qz__arrow) { transition: transform var(--dur) var(--ease); }
+  .qz__link:hover :global(.qz__arrow) { transform: translateX(3px); }
+  .qz__cta { margin-top: var(--sp-1); white-space: normal; text-align: center; }
+  .qz__cta[hidden], .qz__note[hidden] { display: none; }
+  .qz__note { font-size: var(--fs-micro); color: var(--text-muted); }
+
+  @media (max-width: 1199px) {
+    .qz { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .qz__result { grid-column: 1 / -1; }
+  }
+  @media (max-width: 767px) {
+    .qz { grid-template-columns: 1fr; }
+    .qz__result { padding: var(--sp-5); }
+    /* two answers per row, text wraps instead of a long single column */
+    .qz__chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .qchip { display: flex; }
+    .qchip__box { width: 100%; min-height: 52px; padding: 8px 10px; gap: 8px; font-size: var(--fs-micro); }
+    .qchip__box :global(svg:first-child) { width: 16px; height: 16px; }
+    .qchip input:checked + .qchip__box :global(.qchip__check) { display: none; }
+  }
+</style>

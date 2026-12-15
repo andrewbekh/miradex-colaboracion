@@ -1,0 +1,90 @@
+---
+// Hub first screen on white. Left: the offer and the main action, «how do you want to work with MIRADEX»
+// (5 answers, each opens its format; Business MIRADEX full width as the priority format), then a compact
+// short application as the secondary action. Right: the team photo on white, as large as the window allows, so nobody is cropped.
+// Under 1200px the photo is on top, on phones it is hidden.
+import QuickForm from './QuickForm.astro';
+import Icon from './Icon.astro';
+import { ui } from '../data/ui';
+import { scenarios, toneStyle } from '../data/scenarios';
+
+interface Props { title: string; lead: string; image: string; imageAlt?: string }
+const { title, lead, image, imageAlt = '' } = Astro.props;
+---
+<section class="hx">
+  <div class="container hx__in">
+    <div class="hx__copy">
+      <div class="hx__head">
+        <h1 class="h-display hx__title" set:html={title} />
+        <p class="lead hx__lead">{lead}</p>
+      </div>
+
+      <nav class="hx__path" aria-labelledby="hx-formats">
+        <h2 class="hx__label" id="hx-formats">{ui.hubHero.formats}</h2>
+        <ul class="hx__list" role="list">
+          {scenarios.map((s) => (
+            <li class:list={{ 'hx__wide': s.id === 'negocio' }}>
+              <a class="hx__fmt" href={s.href}>
+                <span class="hx__num" style={toneStyle(s.tone)}>{s.num}</span>
+                <span class="hx__name">{s.title}{s.id === 'negocio' && <span class="hx__sub">{ui.hubHero.negocio}</span>}</span>
+                <Icon name="arrow-right" size={18} class="hx__arrow" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <!-- secondary: a compact short application for those who are not sure yet -->
+      <div class="hx__quick" data-sbar-after>
+        <QuickForm uid="hub-quick" labelledby="hx-quick" text={ui.hubHero.quick} textId="hx-quick" compact />
+      </div>
+    </div>
+
+    <div class="hx__photo">
+      <img src={image} alt={imageAlt} fetchpriority="high" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hx { overflow: clip; }
+  .hx__in { display: grid; grid-template-columns: minmax(0, 664px) minmax(0, 1fr); gap: clamp(32px, 3vw, 48px); }
+  .hx__copy { display: grid; gap: clamp(24px, 1rem + 1.5vw, 36px); align-content: start; padding-block: clamp(32px, 1rem + 2.5vw, 56px) clamp(40px, 1rem + 3vw, 64px); }
+  .hx__head { display: grid; gap: var(--sp-4); }
+  .hx__title { max-width: 16ch; }
+  .hx__lead { max-width: 48ch; color: var(--text-muted); }
+
+  .hx__path { display: grid; gap: var(--sp-4); }
+  .hx__label { font-size: var(--fs-h3); font-weight: var(--fw-medium); line-height: 1.2; text-transform: none; letter-spacing: 0; }
+
+  .hx__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .hx__fmt {
+    display: flex; align-items: center; gap: var(--sp-3); height: 100%; min-height: 56px; padding: 8px 14px 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--c-white); color: var(--c-ink); text-decoration: none; font-size: var(--fs-small); font-weight: var(--fw-medium);
+    transition: border-color var(--dur) var(--ease);
+  }
+  .hx__fmt:hover { border-color: var(--c-blue); }
+  .hx__num { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--radius-xs); font-size: 12px; }
+  .hx__name { min-width: 0; line-height: 1.2; }
+  /* the arrow shows on hover only */
+  .hx__fmt :global(.hx__arrow) { margin-left: auto; flex: none; opacity: 0; transform: translateX(-4px); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+  .hx__fmt:hover :global(.hx__arrow), .hx__fmt:focus-visible :global(.hx__arrow) { opacity: 1; transform: none; }
+  .hx__wide { grid-column: 1 / -1; }
+  .hx__sub { display: block; margin-top: 2px; font-size: var(--fs-micro); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .hx__quick { margin-top: calc(var(--sp-2) * -1); }
+
+  /* the column runs to the right edge of the window, so the photo grows with it; the width cap keeps it within the first screen on very wide windows */
+  .hx__photo { display: grid; align-items: center; justify-items: start; padding-right: clamp(24px, 2.5vw, 40px); margin-right: calc(-1 * max(var(--gutter), (100vw - var(--container)) / 2)); }
+  .hx__photo img { width: 100%; max-width: 1100px; height: auto; border-radius: var(--radius-lg); }
+
+  @media (max-width: 1199px) {
+    .hx__in { grid-template-columns: 1fr; gap: 0; }
+    .hx__photo { order: -1; justify-items: center; padding: clamp(24px, 2.5vw, 40px) 0 0; margin-right: 0; }
+    .hx__photo img { max-width: 720px; }
+  }
+  @media (max-width: 767px) {
+    .hx__photo { display: none; }
+    .hx__list { grid-template-columns: 1fr; }
+    .hx__fmt { min-height: 52px; }
+  }
+</style>

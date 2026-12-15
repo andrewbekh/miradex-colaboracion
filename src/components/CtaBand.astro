@@ -1,0 +1,47 @@
+---
+// Repeated CTA (every 2 to 3 blocks): open the form popup or write on WhatsApp.
+// Inset rounded box inside the container. No pattern (client feedback: graphics only where they add meaning).
+import { ui } from '../data/ui';
+import Button from './Button.astro';
+import { whatsappHref } from '../data/site';
+
+interface Props { title: string; text?: string; scenario?: string; tone?: 'blue' | 'grey' | 'mint'; cta?: string; flush?: boolean }
+const { title, text, scenario, tone = 'blue', cta = ui.cta.apply, flush = false } = Astro.props;
+---
+<aside class:list={['cta', { 'cta--flush': flush }]}>
+  <div class="container">
+    <div class:list={['cta__box', `cta__box--${tone}`, { 'on-blue': tone === 'blue', 'on-mint': tone === 'mint' }]}>
+      <div class="cta__copy">
+        <p class="cta__title">{title}</p>
+        {text && <p class="cta__text">{text}</p>}
+      </div>
+      <div class="cta__actions">
+        <Button openForm scenario={scenario} variant="primary" size="lg" icon="arrow-right">{cta}</Button>
+        <Button href={whatsappHref()} variant={tone === 'blue' ? 'white' : 'mint'} size="lg" iconStart="whatsapp">{ui.cta.whatsapp}</Button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .cta { padding-block: calc(var(--section-y) * 0.5); }
+  .cta--flush { padding-top: 0; }
+  .cta__box {
+    position: relative; overflow: hidden; border-radius: var(--radius-xl);
+    display: grid; grid-template-columns: 1fr auto; gap: var(--sp-6); align-items: center;
+    padding: clamp(28px, 1rem + 3vw, 64px) clamp(24px, 1rem + 3vw, 64px);
+  }
+  .cta__box--blue { background: var(--c-blue); color: var(--c-white); }
+  .cta__box--mint { background: var(--c-mint); color: var(--c-ink); }
+  .cta__box--grey { background: var(--bg-grey); color: var(--c-ink); }
+  .cta__title { font-size: var(--fs-h2); font-weight: var(--fw-medium); text-transform: uppercase; letter-spacing: var(--tracking-caps); line-height: var(--lh-heading); max-width: 22ch; text-wrap: balance; }
+  .cta__text { margin-top: var(--sp-3); max-width: 52ch; font-size: var(--fs-lead); font-weight: var(--fw-light); }
+    .cta__actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+  @media (max-width: 1199px) {
+    .cta__box { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 767px) {
+    .cta__box { padding: var(--sp-6) var(--sp-5); border-radius: var(--radius-lg); }
+    .cta__actions { display: grid; grid-template-columns: 1fr; }
+  }
+</style>

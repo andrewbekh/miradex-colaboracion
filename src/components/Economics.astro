@@ -1,0 +1,98 @@
+---
+// «Экономика сотрудничества»: what the partner gains, what defines the conditions, pricing principle, and a way to ask for prices.
+// No coefficients or discount levels on the page.
+import { ui } from '../data/ui';
+import Icon from './Icon.astro';
+
+interface Source { title: string; text: string }
+interface Props {
+  sources: Source[];
+  factors?: string[];
+  principle: string;
+  model?: { title: string; text: string };
+  sourcesLabel?: string;
+  factorsLabel?: string;
+  factorsIntro?: string;
+  scenario?: string;
+}
+interface Model { title: string; text: string; cta?: string }
+const { sources, factors = [], principle, model, sourcesLabel = ui.eco.sources, factorsLabel = ui.eco.factors, factorsIntro, scenario } = Astro.props as Props & { model?: Model };
+// whole sentences go in one column, short words in two
+const longFactors = factors.some((f) => f.length > 32);
+---
+<div class="eco">
+  <p class="eco__label eyebrow eco__head">{sourcesLabel}</p>
+  <ol class="eco__sources" role="list">
+    {sources.map((s) => (
+      <li class="eco__source">
+        <span class="eco__check" aria-hidden="true"><Icon name="check" size={14} /></span>
+        <div>
+          <h3 class="eco__src-title">{s.title}</h3>
+          <p class="eco__src-text">{s.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="eco__side">
+    <div class="eco__card">
+      {factors.length > 0 && (
+        <>
+          <p class="eco__label eyebrow">{factorsLabel}</p>
+          {factorsIntro && <p class="eco__intro">{factorsIntro}</p>}
+          <ul class:list={['eco__factors', { 'eco__factors--long': longFactors }]} role="list">
+            {factors.map((f) => <li>{f}</li>)}
+          </ul>
+        </>
+      )}
+      <p class:list={['eco__principle', { 'eco__principle--solo': factors.length === 0 }]}><Icon name="scale" size={22} /><span>{principle}</span></p>
+    </div>
+    {model && (
+      <div class="eco__model">
+        <Icon name="chart-no-axes-combined" size={28} />
+        <div>
+          <h3 class="eco__src-title">{model.title}</h3>
+          <p>{model.text}</p>
+          {model.cta && (
+            <button type="button" class="btn btn--primary eco__cta" data-open-form data-scenario={scenario}>
+              <span>{model.cta}</span><Icon name="arrow-right" size={18} />
+            </button>
+          )}
+        </div>
+      </div>
+    )}
+  </div>
+</div>
+
+<style>
+  /* the label sits above the left column only, so both columns start on the same line */
+  .eco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'head .' 'list side'; gap: var(--sp-4) var(--grid-gap); align-items: start; }
+  .eco__head { grid-area: head; }
+  .eco__sources { grid-area: list; }
+  .eco__side { grid-area: side; }
+  .eco__label { color: var(--text-muted); }
+  .eco__card .eco__label { margin-bottom: var(--sp-5); }
+  /* sources as one list in one card: plain rows, nothing that looks like a button */
+  .eco__sources { display: grid; background: var(--bg); border: 1px solid var(--card-line, var(--border)); border-radius: var(--radius-md); }
+  /* green check circles, the same as «Чем выгодно» in the business panel */
+  .eco__source { display: grid; grid-template-columns: 24px 1fr; gap: var(--sp-4); align-items: start; padding: var(--sp-5) var(--sp-6); }
+  .eco__check { display: grid; place-items: center; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; background: var(--c-mint); color: var(--c-ink); }
+  .eco__source + .eco__source { border-top: 1px solid var(--border); }
+  .eco__src-title { font-size: 1.0625rem; margin-bottom: 6px; }
+  .eco__src-text { color: var(--text-muted); }
+  .eco__side { display: grid; gap: var(--grid-gap); }
+  .eco__card { padding: var(--sp-6); background: var(--bg-accent); color: var(--text-on-accent); border-radius: var(--radius-md); }
+  .eco__card .eco__label { color: var(--text-on-accent-muted); }
+  /* plain list, not pills: pills read as filters you can click */
+  .eco__factors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px var(--sp-5); }
+  .eco__intro { margin-bottom: var(--sp-3); }
+  .eco__factors--long { grid-template-columns: minmax(0, 1fr); }
+  .eco__cta { margin-top: var(--sp-5); }
+  .eco__factors li { position: relative; padding-left: 16px; font-size: var(--fs-body); }
+  .eco__factors li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .eco__principle { display: grid; grid-template-columns: 22px 1fr; gap: var(--sp-3); margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid rgb(255 255 255 / 0.4); }
+  .eco__principle--solo { margin-top: 0; padding-top: 0; border-top: 0; font-size: var(--fs-lead); font-weight: var(--fw-light); line-height: 1.4; }
+  .eco__principle :global(svg) { color: var(--c-mint); }
+  .eco__model { display: grid; grid-template-columns: 28px 1fr; gap: var(--sp-4); padding: var(--sp-6); background: var(--c-mint); border-radius: var(--radius-md); }
+  @media (max-width: 1199px) { .eco { grid-template-columns: 1fr; grid-template-areas: 'head' 'list' 'side'; } }
+  @media (max-width: 767px) { .eco__card, .eco__model { padding: var(--sp-5); } .eco__source { padding: var(--sp-4) var(--sp-5); } }
+</style>
