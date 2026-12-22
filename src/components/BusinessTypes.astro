@@ -132,7 +132,7 @@ const swatches = ['mint', 'sky', 'blue'];
   .bt__way-strong { margin-top: var(--sp-3); font-size: var(--fs-small); font-weight: var(--fw-medium); }
   .bt__way-link { display: inline-flex; align-items: center; gap: 8px; margin-top: var(--sp-3); color: var(--c-ink); text-decoration: none; font-size: var(--fs-small); font-weight: var(--fw-medium); }
   .bt__way-link:hover { text-decoration: underline; }
-  .bt__way-num { display: grid; place-items: center; width: 22px; height: 22px; border-radius: var(--radius-xs); font-size: 12px; line-height: 18px; }
+  .bt__way-num { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; line-height: 18px; }
 
   /* long ways (stores): gains on top, the two ways as cards side by side */
   .bt__cols--stack { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
@@ -162,8 +162,9 @@ const swatches = ['mint', 'sky', 'blue'];
   /* tablet: chips above the panel */
   @media (max-width: 1199px) {
     .bt { grid-template-columns: minmax(0, 1fr); }
-    .bt__tabs { position: static; display: flex; flex-wrap: wrap; gap: 4px; }
-    .bt__tab { width: auto; grid-template-columns: 28px auto; padding: 6px 14px 6px 6px; }
+    /* even grid of tabs on the grey plate, two per row */
+    .bt__tabs { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+    .bt__tab { width: 100%; min-height: 56px; grid-template-columns: 28px 1fr; gap: 10px; padding: 8px 12px; font-size: 14px; line-height: 21px; }
     .bt__tab .bt__ic { width: 28px; height: 28px; border-radius: var(--radius-xs); }
     .bt__tab .bt__ic :global(svg) { width: 16px; height: 16px; }
     .bt__tab :global(.bt__tab-chev) { display: none; }
