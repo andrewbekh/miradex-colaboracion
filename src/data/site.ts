@@ -8,7 +8,7 @@ export const site = {
   navLabel: 'Сотрудничество',
   hubPath: '/colaboracion',
   contacts: {
-    phone: '+34 900 000 000',            // placeholder: Spanish phone
+    phone: '+34 864 893 000',            // miradex.es footer, Alex 22.12.2026
     whatsapp: null as string | null,     // placeholder: WhatsApp number (34XXXXXXXXX); without it the button links to #whatsapp
     email: 'info@miradex.es',
   },

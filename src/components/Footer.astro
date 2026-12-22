@@ -3,7 +3,7 @@ import { ui } from '../data/ui';
 // Footer of miradex.bg (22.12.2026): company block on the left, their four columns plus «Сотрудничество» with the five formats.
 import { scenarios } from '../data/scenarios';
 import { footerCols } from '../data/nav';
-import { site } from '../data/site';
+import { site, whatsappHref } from '../data/site';
 import logo from '../assets/logo-bg.svg?raw';
 import Icon from './Icon.astro';
 
@@ -34,11 +34,16 @@ const cols = [...footerCols, collab];
     <div class="ft__grid">
       <div class="ft__brand">
         <a href="/" class="ft__logo" aria-label="MIRADEX" set:html={logo} />
-        <p><strong class="ft__ph">{f.company}</strong></p>
         <ul class="ft__info" role="list">
-          {f.details.map(([k, v]) => <li><strong>{k}:</strong> {v ?? <span class="ft__ph">{f.pending}</span>}</li>)}
-          <li><strong>{f.phone}:</strong> {site.contacts.phone}</li>
+          {f.details.map(([k, v]) => (
+            v.length > 1
+              ? <li><strong>{k}:</strong>{v.map((line) => <><br />{line}</>)}</li>
+              : <li><strong>{k}:</strong> {v[0]}</li>
+          ))}
+          <li><strong>{f.phone}:</strong> <a href={`tel:${site.contacts.phone.replace(/\s/g, '')}`}>{site.contacts.phone}</a></li>
           <li><strong>{f.email}:</strong> <a href={`mailto:${site.contacts.email}`}>{site.contacts.email}</a></li>
+          <li><strong>{f.web}:</strong> <a href="https://miradex.es">https://miradex.es</a></li>
+          <li><strong>WhatsApp:</strong> <a href={whatsappHref()}>WhatsApp</a></li>
         </ul>
       </div>
       {cols.map((c, i) => (
@@ -70,8 +75,7 @@ const cols = [...footerCols, collab];
   .ft__logo { display: block; width: 137px; margin-bottom: 32px; color: var(--c-ink); }
   .ft__logo :global(svg) { width: 100%; height: auto; }
   .ft__brand strong { font-weight: 700; }
-  .ft__brand a { font-weight: var(--fw-regular); }
-  .ft__ph { color: var(--c-ink-light); }
+  .ft .ft__brand a { font-weight: var(--fw-regular); }
   .ft__title { font-size: 12px; line-height: 18px; font-weight: var(--fw-medium); color: var(--c-ink-light); margin-bottom: 16px; }
   .ft__col ul { display: grid; gap: 12px; align-content: start; }
   .ft a { color: var(--text-muted); font-weight: var(--fw-medium); text-decoration: none; }

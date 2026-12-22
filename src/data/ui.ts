@@ -37,6 +37,7 @@ export const ui = {
     title: 'Заказать звонок', name: 'Имя', namePh: 'имя', surname: 'Фамилия', surnamePh: 'фамилия', phone: 'Номер телефона',
     consent: 'Я согласен с обработкой персональных данных в соответствии с', privacy: 'Политикой конфиденциальности',
     confirm: 'Подтвердить', cancel: 'Отмена', done: 'Спасибо, мы перезвоним вам в рабочее время.',
+    hours: 'Будни: с 09:00 до 18:00',
   },
   model: {
     title: 'Открытая национальная модель',
@@ -113,10 +114,16 @@ export const ui = {
     desc: 'Европейский бренд современных металлических ограждений. Производство на европейском заводе TOP PROFIL SISTEM, сталь KG Dongbu Steel.',
     formats: 'Форматы сотрудничества',
     collab: 'Сотрудничество',
-    // Left block as on miradex.bg; company data for Spain comes from the client, until then neutral placeholders
-    company: 'Название компании',
-    details: [['NIF', null], ['Адрес', null], ['Рабочее время', null]] as [string, string | null][],
-    pending: 'уточняется',
+    // Left block as on miradex.es (screenshot from Alex, 22.12.2026): label in bold, value, several lines where they have them
+    details: [
+      ['Название компании', ['MIRADEX IBERIA, S.L.']],
+      ['Торговая марка', ['MIRADEX']],
+      ['NIF', ['B05617303']],
+      ['Юридический и фактический адрес', ['Plaza de la Constitución, nº 8', '12500 Vinaròs (Castellón), España']],
+      ['Часы работы', ['Будни: с 09:00 до 18:00', 'Суббота и воскресенье: выходной']],
+      ['Заказы онлайн', ['24/7']],
+    ] as [string, string[]][],
+    web: 'Сайт',
     phone: 'Телефон',
     email: 'Email',
     sectors: 'По типу бизнеса',

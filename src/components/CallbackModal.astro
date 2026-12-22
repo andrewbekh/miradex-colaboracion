@@ -2,7 +2,7 @@
 // «Заказать звонок» popup, copied from miradex.bg #popup-callback (audit 18.12):
 // 1152 wide, radius 8; photo 400 on the left (from 1200 up), contacts in the middle with grey 42px icon tiles,
 // form on the right: name and surname side by side, phone, consent, «Подтвердить» and «Отмена».
-// Opened by any [data-callback] element. Working hours are left out: there is no data for Spain yet.
+// Opened by any [data-callback] element. Hours as in the miradex.es popup (Alex, 22.12.2026).
 import { ui } from '../data/ui';
 import Icon from './Icon.astro';
 import { site, whatsappHref } from '../data/site';
@@ -15,6 +15,7 @@ const t = ui.callback;
       <ul class="cb__contacts" role="list">
         <li><span class="cb__ic"><Icon name="mail" size={20} /></span><a href={`mailto:${site.contacts.email}`}>{site.contacts.email}</a></li>
         <li><span class="cb__ic"><Icon name="phone" size={20} /></span><a href={`tel:${site.contacts.phone.replace(/\s/g, '')}`}>{site.contacts.phone}</a></li>
+        <li><span class="cb__ic"><Icon name="clock" size={20} /></span><span>{t.hours}</span></li>
       </ul>
       <div class="cb__msg">
         <a href={whatsappHref()} aria-label="WhatsApp" class="cb__wa"><Icon name="whatsapp" size={18} /></a>
