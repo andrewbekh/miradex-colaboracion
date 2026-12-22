@@ -29,7 +29,7 @@ const youtube = videos[num]?.youtube;
   .video__play {
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
     display: grid; place-items: center; width: clamp(56px, 11cqw, 112px); aspect-ratio: 1; border-radius: var(--radius-lg); background: var(--c-blue); color: var(--c-white);
-    box-shadow: 0 12px 32px rgb(53 53 53 / 0.18);
+    box-shadow: var(--shadow-md);
     transition: background-color var(--dur) var(--ease), transform var(--dur) var(--ease);
   }
   .video__play :global(svg) { margin-left: 4px; fill: currentColor; }

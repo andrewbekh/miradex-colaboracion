@@ -32,7 +32,7 @@ const { linked = false, texts = {} } = Astro.props;
 <style>
   .cc { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--grid-gap); }
   .cc > li { display: flex; }
-  .cc__card { display: flex; flex-direction: column; width: 100%; color: var(--text); text-decoration: none; border-radius: var(--radius-md); overflow: hidden; background: var(--bg); border: 1px solid var(--card-line, var(--border)); transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease); }
+  .cc__card { display: flex; flex-direction: column; width: 100%; color: var(--text); text-decoration: none; border-radius: var(--radius-md); overflow: hidden; background: var(--c-white); border: 1px solid var(--card-line, var(--border)); transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease); }
   a.cc__card[href]:hover { box-shadow: var(--shadow-soft); transform: translateY(-2px); }
   .cc__img { position: relative; display: grid; aspect-ratio: 4 / 3; overflow: hidden; container-type: inline-size; }
   /* a narrow card keeps only the name of the group: the models are in the text under the photo */
@@ -43,7 +43,7 @@ const { linked = false, texts = {} } = Astro.props;
   .cc__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
   a.cc__card[href]:hover .cc__photo img { transform: scale(1.04); }
   .cc__empty { position: absolute; inset: 0; display: grid; place-items: center; background: var(--c-line); color: var(--c-ink-muted); }
-  .cc__label { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 6px 8px; border-radius: var(--radius-xs); background: var(--c-white); color: var(--c-ink); font-size: var(--fs-micro); font-weight: var(--fw-medium); line-height: 1.2; }
+  .cc__label { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 6px 8px; border-radius: var(--radius-xs); background: var(--c-white); color: var(--c-ink); font-size: var(--fs-micro); font-weight: var(--fw-medium); line-height: 1.5; }
   .cc__body { display: grid; gap: var(--sp-2); padding: var(--sp-5); flex: 1; align-content: start; }
   .cc__title { font-size: var(--fs-h3); }
   .cc__text { color: var(--text-muted); font-size: var(--fs-small); }

@@ -152,9 +152,9 @@ const q = hub.quiz;
   .qz__steps { display: grid; gap: var(--sp-6); align-content: start; min-width: 0; }
   .qz__q[hidden] { display: none; }
   .qz__q { display: grid; gap: var(--sp-3); min-width: 0; }
-  .qz__legend { display: grid; grid-template-columns: 28px 1fr; gap: 2px 10px; align-items: center; padding: 0; margin-bottom: var(--sp-3); font-size: 1.125rem; font-weight: var(--fw-medium); line-height: 1.2; }
+  .qz__legend { display: grid; grid-template-columns: 28px 1fr; gap: 2px 10px; align-items: center; padding: 0; margin-bottom: var(--sp-3); font-size: 20px; font-weight: var(--fw-medium); line-height: 28px; }
   .qz__n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-xs); background: var(--c-mint); font-size: var(--fs-micro); }
-  .qz__hint { grid-column: 2; font-size: var(--fs-micro); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .qz__hint { grid-column: 2; font-size: var(--fs-micro); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
 
   /* answer 1: chips */
   .qz__chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -162,13 +162,13 @@ const q = hub.quiz;
   .qchip input, .qhow input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
   .qchip__box {
     display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 12px 0 10px; border-radius: var(--radius-sm);
-    background: var(--c-white); border: 1px solid var(--border); font-size: 0.875rem; line-height: 1.2;
+    background: var(--c-white); border: 1px solid var(--border); font-size: 0.875rem; line-height: 1.5;
     transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
   }
   .qchip__box :global(svg) { flex: none; width: 16px; height: 16px; color: var(--c-ink-muted); }
   .qchip__box :global(.qchip__check) { display: none; color: var(--c-ink); }
   .qchip:hover .qchip__box { border-color: var(--c-blue); }
-  .qchip input:checked + .qchip__box { background: var(--c-mint); border-color: var(--c-mint); font-weight: var(--fw-medium); }
+  .qchip input:checked + .qchip__box { background: #f5f8ff; border-color: var(--c-blue); color: var(--c-blue); font-weight: var(--fw-medium); }
   .qchip input:checked + .qchip__box :global(svg) { color: var(--c-ink); }
   .qchip input:checked + .qchip__box :global(.qchip__check) { display: block; }
   .qchip input:focus-visible + .qchip__box, .qhow input:focus-visible + .qhow__box { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -181,16 +181,16 @@ const q = hub.quiz;
     background: var(--c-white); border: 1px solid var(--border); transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
   }
   .qhow__tick { grid-row: span 2; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: var(--radius-xs); border: 1.5px solid var(--border-strong); background: var(--c-white); color: transparent; }
-  .qhow__title { font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: 1.2; }
-  .qhow__text { font-size: var(--fs-micro); color: var(--text-muted); line-height: 1.4; }
+  .qhow__title { font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: 1.5; }
+  .qhow__text { font-size: var(--fs-micro); color: var(--text-muted); line-height: 1.5; }
   .qhow:hover .qhow__box { border-color: var(--c-blue); }
-  .qhow input:checked + .qhow__box { background: var(--c-mint); border-color: var(--c-mint); }
+  .qhow input:checked + .qhow__box { background: #f5f8ff; border-color: var(--c-blue); }
   .qhow input:checked + .qhow__box .qhow__tick { background: var(--c-blue); border-color: var(--c-blue); color: var(--c-white); }
   .qhow input:checked + .qhow__box .qhow__text { color: var(--c-ink); }
 
   /* result */
   .qz__result { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-5); border-radius: var(--radius-lg); background: var(--c-white); box-shadow: var(--shadow-soft); }
-  .qz__title { font-size: 1.125rem; font-weight: var(--fw-medium); }
+  .qz__title { font-size: 20px; line-height: 28px; font-weight: var(--fw-medium); }
   .qz__reset { justify-self: start; padding: 0; border: 0; background: none; color: var(--link); font-size: var(--fs-micro); text-decoration: underline; cursor: pointer; }
   .qz__reset[hidden] { display: none; }
   .qz__empty { color: var(--text-muted); font-size: var(--fs-small); padding: var(--sp-4); border-radius: var(--radius-sm); background: var(--c-grey); }
@@ -210,7 +210,7 @@ const q = hub.quiz;
   .qz__link--sky:hover { background: var(--c-sky-hover); }
   .qz__link--blue { background: var(--c-blue); color: var(--c-white); }
   .qz__link--blue:hover { background: var(--c-blue-hover); }
-  .qz__name { display: grid; gap: 2px; font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: 1.2; }
+  .qz__name { display: grid; gap: 2px; font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: 1.5; }
   .qz__name small { font-size: 12px; font-weight: var(--fw-regular); opacity: 0.85; }
   .qz__link :global(.qz__arrow) { transition: transform var(--dur) var(--ease); }
   .qz__link:hover :global(.qz__arrow) { transform: translateX(3px); }

@@ -1,0 +1,32 @@
+---
+// Breadcrumbs as on miradex.bg (ul.breadcrumbs, audit 18.12): 16px #667085, chevron 20 between items,
+// the current page 16 Medium #222A34, 32 above and below (24 and 12px text on phones).
+import { ui } from '../data/ui';
+interface Props { items: { label: string; href?: string }[] }
+const { items } = Astro.props;
+---
+<nav aria-label={ui.crumbs.label}>
+  <ul class="crumbs" role="list">
+    {items.map((it, i) => (
+      i < items.length - 1
+        ? <li class="crumbs__item"><a href={it.href}>{it.label}</a></li>
+        : <li class="crumbs__item" aria-current="page">{it.label}</li>
+    ))}
+  </ul>
+</nav>
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; padding: 32px 0; color: var(--text-muted); font-size: 16px; line-height: 24px; }
+  .crumbs__item { position: relative; padding-right: 36px; }
+  .crumbs__item:last-child { padding-right: 0; color: var(--c-ink); font-weight: var(--fw-medium); }
+  .crumbs__item:not(:last-child)::before {
+    content: ''; position: absolute; right: 8px; top: 2px; width: 20px; height: 20px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath stroke='%23667085' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.667' d='m7.5 15 5-5-5-5'/%3E%3C/svg%3E") center no-repeat;
+  }
+  .crumbs a { color: var(--text-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--c-blue); }
+  @media (max-width: 767px) {
+    .crumbs { padding: 24px 0; font-size: 12px; line-height: 18px; }
+    .crumbs__item { padding-right: 28px; }
+    .crumbs__item:not(:last-child)::before { right: 6px; top: 1px; width: 16px; height: 16px; background-size: 16px; }
+  }
+</style>

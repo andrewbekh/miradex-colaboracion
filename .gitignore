@@ -5,3 +5,7 @@ shots
 .DS_Store
 # Working notes and client documents stay local
 docs/
+
+# Internal style audit against miradex.bg stays local
+audit/
+public/audit/

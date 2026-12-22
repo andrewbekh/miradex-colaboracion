@@ -97,14 +97,15 @@ const swatches = ['mint', 'sky', 'blue'];
 
 <style>
   .bt { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: var(--grid-gap); align-items: start; }
-  .bt__tabs { display: grid; gap: 6px; position: sticky; top: calc(var(--header-h) + 72px); }
+  /* tabs as the miradex.bg gallery tabs (final audit 22.12): grey plate, padding 4, radius 6; picked tab white with blue text */
+  .bt__tabs { display: grid; gap: 4px; padding: 4px; border-radius: 6px; background: var(--c-grey); position: sticky; top: calc(var(--header-h) + 72px); }
   .bt__tab, .bt__acc {
     display: grid; grid-template-columns: 40px 1fr 18px; align-items: center; gap: 12px; width: 100%; padding: 10px 12px 10px 10px;
-    border: 1px solid transparent; border-radius: var(--radius-md); background: transparent; text-align: left; color: var(--c-ink-80);
-    font-size: var(--fs-small); line-height: 1.2; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+    border: 1px solid transparent; border-radius: 6px; background: transparent; text-align: left; color: var(--text-muted);
+    font-size: 16px; line-height: 24px; font-weight: var(--fw-medium); transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
   }
-  .bt__tab:hover { color: var(--c-ink); }
-  .bt__tab.is-active { background: var(--c-white); border-color: var(--card-line, var(--border)); color: var(--c-ink); font-weight: var(--fw-medium); }
+  .bt__tab:hover { color: var(--c-blue); }
+  .bt__tab.is-active { background: var(--c-white); color: var(--c-blue); box-shadow: 0 1px 1px rgb(24 24 28 / 0.04); }
   .bt__tab :global(.bt__tab-chev) { color: var(--text-muted); opacity: 0; transition: opacity var(--dur) var(--ease); }
   .bt__tab.is-active :global(.bt__tab-chev) { opacity: 1; }
   .bt__ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-sm); }
@@ -116,22 +117,22 @@ const swatches = ['mint', 'sky', 'blue'];
   .bt__panel.is-active { display: block; }
   .bt__acc { display: none; }
   .bt__body { padding: clamp(24px, 1rem + 2vw, 40px); border-radius: var(--radius-lg); background: var(--c-white); border: 1px solid var(--card-line, var(--border)); }
-  .bt__title { margin-top: var(--sp-2); font-size: var(--fs-h2); }
-  .bt__logic { margin-top: var(--sp-4); font-size: var(--fs-lead); font-weight: var(--fw-light); line-height: 1.4; max-width: 48ch; }
+  .bt__title { margin-top: var(--sp-2); font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: -0.02em; }
+  .bt__logic { margin-top: var(--sp-4); font-size: var(--fs-lead); font-weight: var(--fw-light); line-height: var(--lh-lead); max-width: 48ch; }
   .bt__cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-7); margin-top: var(--sp-7); }
   .bt__label { margin-bottom: var(--sp-4); font-size: var(--fs-micro); font-weight: var(--fw-medium); letter-spacing: 0; color: var(--text-muted); }
   .bt__gains ul { display: grid; gap: var(--sp-3); }
   .bt__gains li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; }
   .bt__check { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--c-mint); color: var(--c-ink); margin-top: 1px; }
   .bt__ways ul { display: grid; gap: var(--sp-3); }
-  .bt__way { padding: var(--sp-4); border-radius: var(--radius-md); background: var(--bg-tint); }
+  .bt__way { padding: var(--sp-4); border-radius: var(--radius-md); background: var(--c-grey); }
   .bt__way-title { font-weight: var(--fw-medium); }
   .bt__way-text { margin-top: 2px; color: var(--text-muted); font-size: var(--fs-small); }
   .bt__way-text + .bt__way-text { margin-top: var(--sp-2); }
   .bt__way-strong { margin-top: var(--sp-3); font-size: var(--fs-small); font-weight: var(--fw-medium); }
   .bt__way-link { display: inline-flex; align-items: center; gap: 8px; margin-top: var(--sp-3); color: var(--c-ink); text-decoration: none; font-size: var(--fs-small); font-weight: var(--fw-medium); }
   .bt__way-link:hover { text-decoration: underline; }
-  .bt__way-num { display: grid; place-items: center; width: 22px; height: 22px; border-radius: var(--radius-xs); font-size: 11px; }
+  .bt__way-num { display: grid; place-items: center; width: 22px; height: 22px; border-radius: var(--radius-xs); font-size: 12px; line-height: 18px; }
 
   /* long ways (stores): gains on top, the two ways as cards side by side */
   .bt__cols--stack { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
@@ -151,7 +152,7 @@ const swatches = ['mint', 'sky', 'blue'];
   .bt__video :global(.video__play svg) { width: 22px; height: 22px; margin-left: 3px; }
   .bt__video-text { display: grid; gap: 2px; color: var(--c-ink); text-decoration: none; }
   .bt__video-meta { font-size: var(--fs-micro); font-weight: var(--fw-medium); letter-spacing: 0; color: var(--text-muted); }
-  .bt__video-title { font-size: 1rem; font-weight: var(--fw-medium); line-height: 1.2; }
+  .bt__video-title { font-size: 1rem; font-weight: var(--fw-medium); line-height: 1.5; }
   .bt__video-text:hover .bt__video-title { text-decoration: underline; }
   /* the hint and its button stay together: 18px apart on every page */
   .bt__action { display: grid; gap: 18px; }
@@ -161,12 +162,12 @@ const swatches = ['mint', 'sky', 'blue'];
   /* tablet: chips above the panel */
   @media (max-width: 1199px) {
     .bt { grid-template-columns: minmax(0, 1fr); }
-    .bt__tabs { position: static; display: flex; flex-wrap: wrap; gap: 8px; }
-    .bt__tab { width: auto; grid-template-columns: 28px auto; padding: 6px 14px 6px 6px; border-color: var(--border); background: var(--c-white); border-radius: 999px; }
-    .bt__tab .bt__ic { width: 28px; height: 28px; border-radius: 50%; }
+    .bt__tabs { position: static; display: flex; flex-wrap: wrap; gap: 4px; }
+    .bt__tab { width: auto; grid-template-columns: 28px auto; padding: 6px 14px 6px 6px; }
+    .bt__tab .bt__ic { width: 28px; height: 28px; border-radius: var(--radius-xs); }
     .bt__tab .bt__ic :global(svg) { width: 16px; height: 16px; }
     .bt__tab :global(.bt__tab-chev) { display: none; }
-    .bt__tab.is-active { background: var(--c-blue); border-color: var(--c-blue); color: var(--c-white); box-shadow: none; }
+    .bt__tab.is-active { background: var(--c-white); color: var(--c-blue); }
   }
   /* mobile: accordion */
   @media (max-width: 767px) {
@@ -179,7 +180,7 @@ const swatches = ['mint', 'sky', 'blue'];
     .bt__body { display: none; border: 0; border-radius: 0; padding: 0 16px 20px; }
     .bt__panel.is-open .bt__body { display: block; }
     .bt__title { display: none; }
-    .bt__logic { margin-top: 0; font-size: var(--fs-body); font-weight: var(--fw-regular); }
+    .bt__logic { margin-top: 0; font-size: var(--fs-body); line-height: 1.5; font-weight: var(--fw-regular); }
     .bt__cols { grid-template-columns: 1fr; gap: var(--sp-5); margin-top: var(--sp-5); }
     .bt__cols--stack .bt__ways ul { grid-template-columns: minmax(0, 1fr); }
     .bt__foot { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); margin-top: var(--sp-5); padding-top: var(--sp-5); }

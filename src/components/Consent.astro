@@ -1,0 +1,20 @@
+---
+// Consent checkbox with the privacy policy link, as under the miradex.bg forms: 20px box, 14/20 #667085, blue Medium link.
+// Unticked and required (GDPR asks for an active tick). The lead form script checks it and shows ui.errors.consent.
+// The policy page itself comes from the client: site.privacyUrl.
+import { ui } from '../data/ui';
+import { site } from '../data/site';
+const t = ui.callback;
+---
+<div class="lf__field consent">
+  <label class="consent__row"><input type="checkbox" name="consent" value="yes" required /><span>{t.consent} <a href={site.privacyUrl} target="_blank" rel="noopener">{t.privacy}</a>.</span></label>
+  <p class="lf__err" aria-live="polite"></p>
+</div>
+
+<style>
+  .consent__row { display: grid; grid-template-columns: 20px 1fr; gap: 12px; font-size: 14px; line-height: 21px; font-weight: var(--fw-regular); color: var(--text-muted); cursor: pointer; }
+  .consent__row input { width: 20px; height: 20px; margin: 0; accent-color: var(--c-blue); cursor: pointer; }
+  .consent__row a { color: var(--c-blue); font-weight: var(--fw-medium); text-decoration: none; }
+  .consent__row a:hover { text-decoration: underline; }
+  .consent .lf__err:empty { display: none; }
+</style>

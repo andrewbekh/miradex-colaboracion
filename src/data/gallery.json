@@ -1,0 +1,2785 @@
+{
+ "all": [
+  {
+   "src": "/img/gallery/romb-pro-mat-antracit-ral-7016-08-850x566.webp",
+   "model": "Romb Pro",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/Romb-Pro.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-72.webp",
+   "model": "Atlas",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/terra-mat-byal-glants-02.webp",
+   "model": "Terra Pro",
+   "color": "Белый глянец RAL 9002",
+   "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+  },
+  {
+   "src": "/img/gallery/romb-pro-wood-tamen-oreh-07.webp",
+   "model": "Romb Pro",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/Romb-Pro.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-pano-st32-2.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-plazgashta-vrata-st32-1.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-hi-mat-smolisto-cherno-ral-9005-04.webp",
+   "model": "Atlas",
+   "color": "Смоляно-чёрный RAL 9005",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/sena-44-wood-tamen-oreh-01-850x735.webp",
+   "model": "Sena 44",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/romb-pro-wood-tamen-oreh-04.webp",
+   "model": "Romb Pro",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/Romb-Pro.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-dvukrila-vrata-avtomatichna-st65-1.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-dvukrila-vrata-avtomatichna-st32-1.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-wood-double-tamen-oreh-22.webp",
+   "model": "Atlas",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/terra-mat-antracit-ral-7016-23.webp",
+   "model": "Terra Pro",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+  },
+  {
+   "src": "/img/gallery/gamma-mat-double-antracit-ral-7016-06.webp",
+   "model": "Gamma",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/terra-mat-byal-glants-03.webp",
+   "model": "Terra Pro",
+   "color": "Белый глянец RAL 9002",
+   "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+  },
+  {
+   "src": "/img/gallery/terra-pro-mat-antracit-ral-7016-38-850x431.webp",
+   "model": "Terra Pro",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+  },
+  {
+   "src": "/img/gallery/pro-wood-tamen-oreh-01.webp",
+   "model": "Romb Pro",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/Romb-Pro.svg"
+  },
+  {
+   "src": "/img/gallery/jupiter-wood-tamen-oreh-01.webp",
+   "model": "Jupiter",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/romb-pro-wood-tamen-oreh-05.webp",
+   "model": "Romb Pro",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/Romb-Pro.svg"
+  },
+  {
+   "src": "/img/gallery/Atlas_7024_Mat_D_37-850x850.webp",
+   "model": "Atlas",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-84.webp",
+   "model": "Atlas",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/Piramida_Hi-Mat_Grafitno_sivo_RAL7024-850x566.webp",
+   "model": "Piramida",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+  },
+  {
+   "src": "/img/gallery/romb-pro-wood-oreh-glants-01.webp",
+   "model": "Romb Pro",
+   "color": "Орех глянец",
+   "icon": "/img/gallery/icons/Romb-Pro.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-wood-double-tamen-oreh-002-850x584.webp",
+   "model": "Atlas",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/tisa-mat-double-antracit-ral-7016-16-850x393.webp",
+   "model": "Tisa",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/icons-tisa.svg"
+  },
+  {
+   "src": "/img/gallery/sigma-mat-double-antracit-ral-7016-09.webp",
+   "model": "Sigma",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/romb-pro-mat-antracit-ral-7016-03-850x639.webp",
+   "model": "Romb Pro",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/Romb-Pro.svg"
+  },
+  {
+   "src": "/img/gallery/romb-mini-wood-oreh-glants-02.webp",
+   "model": "Romb Mini",
+   "color": "Орех глянец",
+   "icon": "/img/gallery/icons/Romb-Mini.svg"
+  },
+  {
+   "src": "/img/gallery/romb-mini-mat-antracit-ral-7016-07-850x478.webp",
+   "model": "Romb Mini",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/Romb-Mini.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-69.webp",
+   "model": "Atlas",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-109.webp",
+   "model": "Atlas",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/romb-mini-mat-antracit-ral-7016-05.webp",
+   "model": "Romb Mini",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/Romb-Mini.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-111-850x622.webp",
+   "model": "Atlas",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/romb-mini-mat-antracit-ral-7016-03-850x383.webp",
+   "model": "Romb Mini",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/Romb-Mini.svg"
+  },
+  {
+   "src": "/img/gallery/terra-mat-antracit-ral-7016-28.webp",
+   "model": "Terra Pro",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+  },
+  {
+   "src": "/img/gallery/terra-wood-tamen-oreh-17.webp",
+   "model": "Terra Pro",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+  },
+  {
+   "src": "/img/gallery/15_Atlas_7016_Mat_double-850x637.webp",
+   "model": "Atlas",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/romb-mini-mat-antracit-ral-7016-02.webp",
+   "model": "Romb Mini",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/Romb-Mini.svg"
+  },
+  {
+   "src": "/img/gallery/gamma-mat-double-antracit-ral-7016-05.webp",
+   "model": "Gamma",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/saturn-mat-antracit-ral-7016-01.webp",
+   "model": "Saturn",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-mat-double-sivo-kafyavo-ral-8019-09.webp",
+   "model": "Atlas",
+   "color": "Серо-коричневый RAL 8019",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-64.webp",
+   "model": "Atlas",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/jupiter-wood-oreh-glants-04-850x850.webp",
+   "model": "Jupiter",
+   "color": "Орех глянец",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/sigma-wood-double-zlaten-dub-glants-06.webp",
+   "model": "Sigma",
+   "color": "Золотой дуб глянец",
+   "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/jupiter-wood-tamen-oreh-03.webp",
+   "model": "Jupiter",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/piramida-wood-tamen-oreh-03.webp",
+   "model": "Piramida",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+  },
+  {
+   "src": "/img/gallery/romb-pro-mat-antracit-ral-7016-11.webp",
+   "model": "Romb Pro",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/Romb-Pro.svg"
+  },
+  {
+   "src": "/img/gallery/tisa-mat-double-byal-glants-05.webp",
+   "model": "Tisa",
+   "color": "Белый глянец RAL 9002",
+   "icon": "/img/gallery/icons/icons-tisa.svg"
+  },
+  {
+   "src": "/img/gallery/romb-mini-wood-oreh-glants-01.webp",
+   "model": "Romb Mini",
+   "color": "Орех глянец",
+   "icon": "/img/gallery/icons/Romb-Mini.svg"
+  },
+  {
+   "src": "/img/gallery/terra-mat-byal-glants-01-850x850.webp",
+   "model": "Terra Pro",
+   "color": "Белый глянец RAL 9002",
+   "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+  },
+  {
+   "src": "/img/gallery/tisa-wood-double-tamen-oreh-21.webp",
+   "model": "Tisa",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/icons-tisa.svg"
+  },
+  {
+   "src": "/img/gallery/romb-pro-mat-antracit-ral-7016-13.webp",
+   "model": "Romb Pro",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/Romb-Pro.svg"
+  },
+  {
+   "src": "/img/gallery/Atlas_7024_Mat_D_31-850x850.webp",
+   "model": "Atlas",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/romb-pro-wood-oreh-glants-02.webp",
+   "model": "Romb Pro",
+   "color": "Орех глянец",
+   "icon": "/img/gallery/icons/Romb-Pro.svg"
+  },
+  {
+   "src": "/img/gallery/romb-pro-mat-antracit-ral-7016-04.webp",
+   "model": "Romb Pro",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/Romb-Pro.svg"
+  },
+  {
+   "src": "/img/gallery/Saiding_zlaten_dub_22-850x637.webp",
+   "model": "Jupiter",
+   "color": "Золотой дуб глянец",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/Saiding_zlaten_dub_21-850x637.webp",
+   "model": "Jupiter",
+   "color": "Золотой дуб глянец",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/Terra_Zlaten_dyb_2-850x637.webp",
+   "model": "Terra Pro",
+   "color": "Золотой дуб глянец",
+   "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+  },
+  {
+   "src": "/img/gallery/terra-mat-grafitno-sivo-ral-7024-05.webp",
+   "model": "Terra Pro",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+  },
+  {
+   "src": "/img/gallery/Sigma_Mat_Double_8019_7.webp",
+   "model": "Sigma",
+   "color": "Серо-коричневый RAL 8019",
+   "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/Sigma_Mat_Double_8019_5-850x694.webp",
+   "model": "Sigma",
+   "color": "Серо-коричневый RAL 8019",
+   "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/Terra_Zlaten-dub_08.25_5.webp",
+   "model": "Terra Pro",
+   "color": "Орех глянец",
+   "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+  },
+  {
+   "src": "/img/gallery/piramida-mat-antracit-ral-7016-04.webp",
+   "model": "Piramida",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+  },
+  {
+   "src": "/img/gallery/Tisa_7024_6-850x1133.webp",
+   "model": "Tisa",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/icons-tisa.svg"
+  },
+  {
+   "src": "/img/gallery/piramida-mat-antracit-ral-7016-02.webp",
+   "model": "Piramida",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+  },
+  {
+   "src": "/img/gallery/Sigma_Mat_8017_2-850x1133.webp",
+   "model": "Sigma",
+   "color": "Шоколадно-коричневый RAL 8017",
+   "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-13.webp",
+   "model": "Atlas",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/Sigma_Mat_7024_3-850x637.webp",
+   "model": "Sigma",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/13_SIMETRICA_Smolisto-cherno-850x850.webp",
+   "model": "Simetrica",
+   "color": "Смоляно-чёрный RAL 9005",
+   "icon": "/img/gallery/icons/icons-simetrica.svg"
+  },
+  {
+   "src": "/img/gallery/tisa-wood-double-tamen-oreh-22-850x415.webp",
+   "model": "Tisa",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/icons-tisa.svg"
+  },
+  {
+   "src": "/img/gallery/8_Sis_Piramida_Hi-Mat_Grafitno_siv-3-850x566.webp",
+   "model": "Piramida",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+  },
+  {
+   "src": "/img/gallery/Atlas_Hi_mat_10.25_2-850x637.webp",
+   "model": "Atlas",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/4_PIRAMIDA_Zlaten-dab-glants-Wood-_-Stone-Pattern-0_4-mm-850x850.webp",
+   "model": "Piramida",
+   "color": "Золотой дуб глянец",
+   "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+  },
+  {
+   "src": "/img/gallery/2_SIGMA_Orekh-glants-Wood-_-Stone-Pattern-0_4-mm-850x850.webp",
+   "model": "Sigma",
+   "color": "Орех глянец",
+   "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/6_SIGMA_Sivo-kafyavo_RAL8019_Mat.webp",
+   "model": "Sigma",
+   "color": "Серо-коричневый RAL 8019",
+   "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/5_SIGMA_Sivo-kafyavo_RAL8019_Mat-850x637.webp",
+   "model": "Sigma",
+   "color": "Серо-коричневый RAL 8019",
+   "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/Terra_Mat_8019_10.25_1.webp",
+   "model": "Terra Pro",
+   "color": "Серо-коричневый RAL 8019",
+   "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+  },
+  {
+   "src": "/img/gallery/4_Tisa_Byal-glants-0_45-mm-dvooylitsev-Mat-Double-0.45-mm_TISA.webp",
+   "model": "Tisa",
+   "color": "Белый глянец",
+   "icon": "/img/gallery/icons/icons-tisa.svg"
+  },
+  {
+   "src": "/img/gallery/6_SIGMA_Okisovo-cherveno-RAL-3009-Hi-Mat-0_50-mm-850x850.webp",
+   "model": "Sigma",
+   "color": "Оксидно-красный RAL 3009",
+   "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/2_SIGMA_Smolisto-cherno-RAL-9005-Hi-Mat-0_50-mm-850x850.webp",
+   "model": "Sigma",
+   "color": "Смоляно-чёрный RAL 9005",
+   "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/4_Piramida_Sis_Grafitno-sivo-RAL-7024-Hi-Mat-0_50-mm_Piramida-850x1275.webp",
+   "model": "Piramida",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+  },
+  {
+   "src": "/img/gallery/3_Piramida_Sis_Grafitno-sivo-RAL-7024-850x850.webp",
+   "model": "Piramida",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+  },
+  {
+   "src": "/img/gallery/16_TISA_T%C5%ADmen-orekh-Wood-_-Stone-Pattern-0_4-mm.webp",
+   "model": "Tisa",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/icons-tisa.svg"
+  },
+  {
+   "src": "/img/gallery/3_SIGMA_Zlaten-dab-glants-Wood-_-Stone-Pattern-0_4-mm.webp-850x637.webp",
+   "model": "Sigma",
+   "color": "Золотой дуб глянец",
+   "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/15_TISA_T%C5%ADmen-orekh-Wood-_-Stone-Pattern-0_4-mm.webp",
+   "model": "Tisa",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/icons-tisa.svg"
+  },
+  {
+   "src": "/img/gallery/3_TISA_Orekh-glants-Wood-Pattern-Double-0_5-mm-850x369.webp",
+   "model": "Tisa",
+   "color": "Орех глянец",
+   "icon": "/img/gallery/icons/icons-tisa.svg"
+  },
+  {
+   "src": "/img/gallery/5_TISA_Sivo-kafyavo-RAL-8019-Mat-Double-0_5-mm.webp",
+   "model": "Tisa",
+   "color": "Серо-коричневый RAL 8019",
+   "icon": "/img/gallery/icons/icons-tisa.svg"
+  },
+  {
+   "src": "/img/gallery/5-PIRAMIDA_Grafitno-sivo-RAL-7024-Mat-0_45-mm-850x638.webp",
+   "model": "Piramida",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+  },
+  {
+   "src": "/img/gallery/12_SIMETRICA_Smolisto-cherno-RAL-9005-Hi-Mat-0_50-mm-850x850.webp",
+   "model": "Simetrica",
+   "color": "Смоляно-чёрный RAL 9005",
+   "icon": "/img/gallery/icons/icons-simetrica.svg"
+  },
+  {
+   "src": "/img/gallery/12_Sis_Piramida_Hi-Mat_Grafitno_siv-850x566.webp",
+   "model": "Piramida",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+  },
+  {
+   "src": "/img/gallery/10_Sis_Piramida_Hi-Mat_Grafitno_siv-5-850x566.webp",
+   "model": "Piramida",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+  },
+  {
+   "src": "/img/gallery/Gamma_7016_8-850x850.webp",
+   "model": "Gamma",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/Simetrica_7024_D_vert_5-850x477.webp",
+   "model": "Simetrica",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/icons-simetrica.svg"
+  },
+  {
+   "src": "/img/gallery/tisa-mat-double-grafitno-sivo-ral-7024-04-850x850.webp",
+   "model": "Tisa",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/icons-tisa.svg"
+  },
+  {
+   "src": "/img/gallery/tisa-mat-double-grafitno-sivo-ral-7024-03.webp",
+   "model": "Tisa",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/icons-tisa.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-mat-double-grafitno-sivo-ral-7024-03.webp",
+   "model": "Atlas",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/gamma-hi-mat-smolisto-cherno-ral-9005-01.webp",
+   "model": "Gamma",
+   "color": "Смоляно-чёрный RAL 9005",
+   "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/piramida-wood-tamen-oreh-07.webp",
+   "model": "Piramida",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+  },
+  {
+   "src": "/img/gallery/Venus_7016_08.25_3.webp",
+   "model": "Venus",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/venus-wood-oreh-glants-01.webp",
+   "model": "Venus",
+   "color": "Орех глянец",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/Gamma_7016_16-850x850.webp",
+   "model": "Gamma",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/GAMMA_Zlaten_dab_glants-850x850.webp",
+   "model": "Gamma",
+   "color": "Золотой дуб глянец",
+   "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/Terra_9005_HM-850x850.webp",
+   "model": "Terra Pro",
+   "color": "Смоляно-чёрный RAL 9005",
+   "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+  },
+  {
+   "src": "/img/gallery/venus-wood-zlaten-dub-glants-01.webp",
+   "model": "Venus",
+   "color": "Золотой дуб глянец",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/GAMMA_7024-850x845.webp",
+   "model": "Gamma",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/Terra_Zlaten_dab_glants-850x637.webp",
+   "model": "Terra Pro",
+   "color": "Золотой дуб глянец",
+   "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+  },
+  {
+   "src": "/img/gallery/romb-grande-wood-oreh-glants-001-850x596.webp",
+   "model": "Romb Grande",
+   "color": "Орех глянец",
+   "icon": "/img/gallery/icons/Romb-Grande.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-002-850x462.webp",
+   "model": "Atlas",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/romb-grande-wood-oreh-glants-002-850x624.webp",
+   "model": "Romb Grande",
+   "color": "Орех глянец",
+   "icon": "/img/gallery/icons/Romb-Grande.svg"
+  },
+  {
+   "src": "/img/gallery/jupiter-wood-byal-dub-003-850x782.webp",
+   "model": "Jupiter",
+   "color": "Белый дуб",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-wood-double-tamen-oreh-006-850x478.webp",
+   "model": "Atlas",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/jupiter-wood-byal-dub-002.webp",
+   "model": "Jupiter",
+   "color": "Белый дуб",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/Atlas_101-850x765.webp",
+   "model": "Atlas",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/gamma-mat-double-antracit-ral-7016-09.webp",
+   "model": "Gamma",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/Vichenochervono_3005_Hi_mat_6-850x850.webp",
+   "model": "Jupiter",
+   "color": "Винно-красный RAL 3005",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/17_SIMETRICAShokoladovo-kafyavo-RAL-8017-Hi-Mat-0_50-mm-850x637.webp",
+   "model": "Simetrica",
+   "color": "Шоколадно-коричневый RAL 8017",
+   "icon": "/img/gallery/icons/icons-simetrica.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-wood-double-tamen-oreh-001-850x579.webp",
+   "model": "Atlas",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/jupiter-wood-byal-dub-001-850x467.webp",
+   "model": "Jupiter",
+   "color": "Белый дуб",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/13_SIMETRICA_Sivo-kafyavo-RAL-8019-Hi-Mat-0_50-mm.webp",
+   "model": "Simetrica",
+   "color": "Серо-коричневый RAL 8019",
+   "icon": "/img/gallery/icons/icons-simetrica.svg"
+  },
+  {
+   "src": "/img/gallery/1_ATLAS_Sivo-kafyavo_RAL8019_Mat.webp",
+   "model": "Atlas",
+   "color": "Серо-коричневый RAL 8019",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/10_Sis_Simetrica_Siv-dab-Wood-_-Stone-Pattern-0_4-mm-850x637.webp",
+   "model": "Simetrica",
+   "color": "Серый дуб",
+   "icon": "/img/gallery/icons/icons-simetrica.svg"
+  },
+  {
+   "src": "/img/gallery/2_SIGMA_Okisovo-cherveno-RAL-3009-Hi-Mat-0_50-mm-850x637.webp",
+   "model": "Sigma",
+   "color": "Оксидно-красный RAL 3009",
+   "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/simetrica-mat-double-antracit-ral-7016-11.webp",
+   "model": "Simetrica",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/icons-simetrica.svg"
+  },
+  {
+   "src": "/img/gallery/17_TISA_T%C5%ADmen-orekh-Wood-_-Stone-Pattern-0_4-mm-850x637.webp",
+   "model": "Tisa",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/icons-tisa.svg"
+  },
+  {
+   "src": "/img/gallery/7_TISA_Smolisto-cherno-RAL-9005-Hi-Mat-0_50-mm-850x850.webp",
+   "model": "Tisa",
+   "color": "Смоляно-чёрный RAL 9005",
+   "icon": "/img/gallery/icons/icons-tisa.svg"
+  },
+  {
+   "src": "/img/gallery/10_Tisa_Sivo-kafyavo_RAL8019_Mat-850x850.webp",
+   "model": "Tisa",
+   "color": "Серо-коричневый RAL 8019",
+   "icon": "/img/gallery/icons/icons-tisa.svg"
+  },
+  {
+   "src": "/img/gallery/15_Simetrica_Grafitno-sivo-RAL-7024-Hi-Mat-0_50-mm_Simetrica.webp",
+   "model": "Simetrica",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/icons-simetrica.svg"
+  },
+  {
+   "src": "/img/gallery/Sigma_Byal_dub4-850x1133.webp",
+   "model": "Sigma",
+   "color": "Белый дуб",
+   "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/Grafitno_sivo_7024_Hi-Mat_16-850x850.webp",
+   "model": "Jupiter",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/Sivo-kafyavo_RAL_8019_Hi-Mat_12-850x850.webp",
+   "model": "Jupiter",
+   "color": "Серо-коричневый RAL 8019",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/Simetrica_Mat_D_7024_203-850x765.webp",
+   "model": "Simetrica",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/icons-simetrica.svg"
+  },
+  {
+   "src": "/img/gallery/1_Romb_Mini_RAL_9005_Smolisto_cherno-850x850.webp",
+   "model": "Romb Mini",
+   "color": "Смоляно-чёрный RAL 9005",
+   "icon": "/img/gallery/icons/Romb-Mini.svg"
+  },
+  {
+   "src": "/img/gallery/sigma-wood-double-zlaten-dub-glants-04.webp",
+   "model": "Sigma",
+   "color": "Золотой дуб глянец",
+   "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-wood-double-tamen-oreh-07.webp",
+   "model": "Atlas",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/jupiter-mat-antracit-ral-7016-05.webp",
+   "model": "Jupiter",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/tisa-mat-double-byal-glants-06.webp",
+   "model": "Tisa",
+   "color": "Белый глянец RAL 9002",
+   "icon": "/img/gallery/icons/icons-tisa.svg"
+  },
+  {
+   "src": "/img/gallery/terra-wood-zlaten-dub-glants-01-850x850.webp",
+   "model": "Terra Pro",
+   "color": "Золотой дуб глянец",
+   "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+  },
+  {
+   "src": "/img/gallery/simetrica-mat-double-grafitno-sivo-ral-7024-01-850x850.webp",
+   "model": "Simetrica",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/icons-simetrica.svg"
+  },
+  {
+   "src": "/img/gallery/tisa-mat-double-grafitno-sivo-ral-7024-06.webp",
+   "model": "Tisa",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/icons-tisa.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-46.webp",
+   "model": "Atlas",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/simetrica-mat-double-antracit-ral-7016-03.webp",
+   "model": "Simetrica",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/icons-simetrica.svg"
+  },
+  {
+   "src": "/img/gallery/simetrica-mat-double-antracit-ral-7016-07-850x850.webp",
+   "model": "Simetrica",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/icons-simetrica.svg"
+  },
+  {
+   "src": "/img/gallery/jupiter-hi-mat-grafitno-sivo-ral-7024-01-850x850.webp",
+   "model": "Jupiter",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/jupiter-hi-mat-grafitno-sivo-ral-7024-02-850x850.webp",
+   "model": "Jupiter",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/jupiter-hi-mat-grafitno-sivo-ral-7024-03-850x850.webp",
+   "model": "Jupiter",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/gamma-mat-double-antracit-ral-7016-02.webp",
+   "model": "Gamma",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/gamma-mat-double-antracit-ral-7016-05.webp",
+   "model": "Gamma",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+  },
+  {
+   "src": "/img/gallery/terra-wood-tamen-oreh-14.webp",
+   "model": "Terra Pro",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+  },
+  {
+   "src": "/img/gallery/terra-wood-tamen-oreh-19.webp",
+   "model": "Terra Pro",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+  },
+  {
+   "src": "/img/gallery/jupiter-mat-antracit-ral-7016-14.webp",
+   "model": "Jupiter",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/romb-pro-wood-oreh-glants-03.webp",
+   "model": "Romb Pro",
+   "color": "Орех глянец",
+   "icon": "/img/gallery/icons/Romb-Pro.svg"
+  },
+  {
+   "src": "/img/gallery/romb-pro-wood-tamen-oreh-06.webp",
+   "model": "Romb Pro",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/Romb-Pro.svg"
+  },
+  {
+   "src": "/img/gallery/romb-pro-wood-tamen-oreh-03.webp",
+   "model": "Romb Pro",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/Romb-Pro.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-102.webp",
+   "model": "Atlas",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/piramida-mat-grafitno-sivo-ral-7024-05.webp",
+   "model": "Piramida",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+  },
+  {
+   "src": "/img/gallery/romb-pro-wood-tamen-oreh-09.webp",
+   "model": "Romb Pro",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/Romb-Pro.svg"
+  },
+  {
+   "src": "/img/gallery/romb-pro-wood-tamen-oreh-10.webp",
+   "model": "Romb Pro",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/Romb-Pro.svg"
+  },
+  {
+   "src": "/img/gallery/simetrica-mat-double-antracit-ral-7016-18.webp",
+   "model": "Simetrica",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/icons-simetrica.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-105.webp",
+   "model": "Atlas",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/atlas-wood-double-tamen-oreh-34.webp",
+   "model": "Atlas",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+  },
+  {
+   "src": "/img/gallery/simetrica-wood-double-tamen-oreh-02.webp",
+   "model": "Simetrica",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/icons-simetrica.svg"
+  },
+  {
+   "src": "/img/gallery/terra-max-wood-tamen-oreh-01.webp",
+   "model": "Terra Max",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/Terra-terra-max.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-dvukrila-vrata-avtomatichna-st110-1.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-dvukrila-vrata-avtomatichna-st32-fine-1.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-dvukrila-vrata-avtomatichna-st32-fine-2-850x772.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-pano-st110-1-850x1055.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-pano-st65-1.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-pano-st32-fine-1.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-pano-st32-1.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-dvukrila-vrata-rachna-st110-1.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-dvukrila-vrata-rachna-st65-1.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-dvukrila-vrata-rachna-st32-fine-1.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-dvukrila-vrata-rachna-st32-1.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-peshehodna-vrata-st110-1-850x564.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-plazgashta-vrata-st110-1.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-peshehodna-vrata-st65-1-850x557.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-lyon-plazgashta-vrata-st32-fine-1.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/jupiter-hi-mat-vinenocherveno-ral-3005-01-850x850.webp",
+   "model": "Jupiter",
+   "color": "Винно-красный RAL 3005",
+   "icon": "/img/gallery/icons/Saiding-5.svg"
+  },
+  {
+   "src": "/img/gallery/terra-max-wood-tamen-oreh-03.webp",
+   "model": "Terra Max",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/Terra-terra-max.svg"
+  },
+  {
+   "src": "/img/gallery/terra-pro-mat-antracit-ral-7016-39-850x478.webp",
+   "model": "Terra Pro",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+  },
+  {
+   "src": "/img/gallery/sena-82-mat-antracit-ral-7016-01.webp",
+   "model": "Sena 82",
+   "color": "Антрацит RAL 7016",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-146-mat-shokoladovo-kafyavo-ral-8017-01-850x1275.webp",
+   "model": "Sena 146",
+   "color": "Шоколадно-коричневый RAL 8017",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-146-mat-byal-glants-ral-9002-01-850x566.webp",
+   "model": "Sena 146",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-146-mat-sivo-kafyavo-ral-8019-01-850x907.webp",
+   "model": "Sena 146",
+   "color": "Серо-коричневый RAL 8019",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-146-hi-mat-vinenocherveno-ral-3005-01-850x637.webp",
+   "model": "Sena 146",
+   "color": "Винно-красный RAL 3005",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-82-wood-siv-dub-01-850x850.webp",
+   "model": "Sena 82",
+   "color": "Серый дуб",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-44-hi-mat-smolisto-cherno-ral-9005-03-850x1276.webp",
+   "model": "Sena 44",
+   "color": "Смоляно-чёрный RAL 9005",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-44-hi-mat-smolisto-cherno-ral-9005-01-850x1274.webp",
+   "model": "Sena 44",
+   "color": "Смоляно-чёрный RAL 9005",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-44-hi-mat-smolisto-cherno-ral-9005-02-850x1275.webp",
+   "model": "Sena 44",
+   "color": "Смоляно-чёрный RAL 9005",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-44-wood-tamen-oreh-05.webp",
+   "model": "Sena 44",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-44-wood-tamen-oreh-10-850x566.webp",
+   "model": "Sena 44",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-44-wood-tamen-oreh-06-850x534.webp",
+   "model": "Sena 44",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-44-wood-tamen-oreh-12-850x566.webp",
+   "model": "Sena 44",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-44-wood-tamen-oreh-07-850x1010.webp",
+   "model": "Sena 44",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-44-wood-tamen-oreh-08-850x1133.webp",
+   "model": "Sena 44",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-44-wood-tamen-oreh-11-850x1276.webp",
+   "model": "Sena 44",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-44-wood-tamen-oreh-13-850x1133.webp",
+   "model": "Sena 44",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-44-wood-tamen-oreh-14-850x1062.webp",
+   "model": "Sena 44",
+   "color": "Тёмный орех",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-44-wood-oreh-glants-01-850x734.webp",
+   "model": "Sena 44",
+   "color": "Орех глянец",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-44-wood-zlaten-dub-glants-01-850x1275.webp",
+   "model": "Sena 44",
+   "color": "Золотой дуб глянец",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-253-mat-grafitno-sivo-ral-7024-01-850x906.webp",
+   "model": "Sena 253",
+   "color": "Графитовый серый RAL 7024",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-253-wood-zlaten-dub-glants-01-850x933.webp",
+   "model": "Sena 253",
+   "color": "Золотой дуб глянец",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-253-wood-zlaten-dub-glants-02-850x933.webp",
+   "model": "Sena 253",
+   "color": "Золотой дуб глянец",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-prague-3-850x850.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-prague-4-850x850.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-prague-6-850x850.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-prague-5-850x850.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-prague-1-850x558.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-dresden-1-850x559.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-rome-lc-horizontal-6-850x850.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-rome-lc-horizontal-3-850x850.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-vienna-st50-1-850x559.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-vienna-st50-fine-2-850x850.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-vienna-st50-fine-3.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-vienna-st50-fine-4-850x850.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-prague-2-850x850.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-zurich-pano-ql65i-3-850x850.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/hormann-zurich-ql65i-1-850x552.webp",
+   "model": "Hörmann",
+   "color": "Алюминиевые ограждения и ворота",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+  },
+  {
+   "src": "/img/gallery/sena-44-hi-mat-mahesto-zeleno-ral-6005-01-850x1133.webp",
+   "model": "Sena 44",
+   "color": "Зелёный мох RAL 6005",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  },
+  {
+   "src": "/img/gallery/sena-44-mat-sivo-kafyavo-ral-8019-01-850x606.webp",
+   "model": "Sena 44",
+   "color": "Серо-коричневый RAL 8019",
+   "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+  }
+ ],
+ "cats": [
+  {
+   "id": "190",
+   "name": "Жалюзи",
+   "icon": "/img/gallery/icons/cetegory-icons-shora-icon.svg",
+   "children": [
+    {
+     "id": "79",
+     "name": "Atlas",
+     "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg",
+     "photos": [
+      {
+       "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-72.webp",
+       "model": "Atlas",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-hi-mat-smolisto-cherno-ral-9005-04.webp",
+       "model": "Atlas",
+       "color": "Смоляно-чёрный RAL 9005",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-wood-double-tamen-oreh-22.webp",
+       "model": "Atlas",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/Atlas_7024_Mat_D_37.webp",
+       "model": "Atlas",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-84.webp",
+       "model": "Atlas",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-wood-double-tamen-oreh-002.webp",
+       "model": "Atlas",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-69.webp",
+       "model": "Atlas",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-109.webp",
+       "model": "Atlas",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-111.webp",
+       "model": "Atlas",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/15_Atlas_7016_Mat_double.webp",
+       "model": "Atlas",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-mat-double-sivo-kafyavo-ral-8019-09.webp",
+       "model": "Atlas",
+       "color": "Серо-коричневый RAL 8019",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-64.webp",
+       "model": "Atlas",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/Atlas_7024_Mat_D_31.webp",
+       "model": "Atlas",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-13.webp",
+       "model": "Atlas",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/Atlas_Hi_mat_10.25_2.webp",
+       "model": "Atlas",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-mat-double-grafitno-sivo-ral-7024-03.webp",
+       "model": "Atlas",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-002.webp",
+       "model": "Atlas",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-wood-double-tamen-oreh-006.webp",
+       "model": "Atlas",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/Atlas_101.webp",
+       "model": "Atlas",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-wood-double-tamen-oreh-001.webp",
+       "model": "Atlas",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/1_ATLAS_Sivo-kafyavo_RAL8019_Mat.webp",
+       "model": "Atlas",
+       "color": "Серо-коричневый RAL 8019",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-wood-double-tamen-oreh-07.webp",
+       "model": "Atlas",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-46.webp",
+       "model": "Atlas",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-102.webp",
+       "model": "Atlas",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-mat-double-antracit-ral-7016-105.webp",
+       "model": "Atlas",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      },
+      {
+       "src": "/img/gallery/atlas-wood-double-tamen-oreh-34.webp",
+       "model": "Atlas",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/cetegory-icons-atlas-icon.svg"
+      }
+     ]
+    },
+    {
+     "id": "69",
+     "name": "Sigma",
+     "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg",
+     "photos": [
+      {
+       "src": "/img/gallery/sigma-mat-double-antracit-ral-7016-09.webp",
+       "model": "Sigma",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/sigma-wood-double-zlaten-dub-glants-06.webp",
+       "model": "Sigma",
+       "color": "Золотой дуб глянец",
+       "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/Sigma_Mat_Double_8019_7.webp",
+       "model": "Sigma",
+       "color": "Серо-коричневый RAL 8019",
+       "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/Sigma_Mat_Double_8019_5.webp",
+       "model": "Sigma",
+       "color": "Серо-коричневый RAL 8019",
+       "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/Sigma_Mat_8017_2.webp",
+       "model": "Sigma",
+       "color": "Шоколадно-коричневый RAL 8017",
+       "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/Sigma_Mat_7024_3.webp",
+       "model": "Sigma",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/2_SIGMA_Orekh-glants-Wood-_-Stone-Pattern-0_4-mm.webp",
+       "model": "Sigma",
+       "color": "Орех глянец",
+       "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/6_SIGMA_Sivo-kafyavo_RAL8019_Mat.webp",
+       "model": "Sigma",
+       "color": "Серо-коричневый RAL 8019",
+       "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/5_SIGMA_Sivo-kafyavo_RAL8019_Mat.webp",
+       "model": "Sigma",
+       "color": "Серо-коричневый RAL 8019",
+       "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/6_SIGMA_Okisovo-cherveno-RAL-3009-Hi-Mat-0_50-mm.webp",
+       "model": "Sigma",
+       "color": "Оксидно-красный RAL 3009",
+       "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/2_SIGMA_Smolisto-cherno-RAL-9005-Hi-Mat-0_50-mm.webp",
+       "model": "Sigma",
+       "color": "Смоляно-чёрный RAL 9005",
+       "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/3_SIGMA_Zlaten-dab-glants-Wood-_-Stone-Pattern-0_4-mm.webp.webp",
+       "model": "Sigma",
+       "color": "Золотой дуб глянец",
+       "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/2_SIGMA_Okisovo-cherveno-RAL-3009-Hi-Mat-0_50-mm.webp",
+       "model": "Sigma",
+       "color": "Оксидно-красный RAL 3009",
+       "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/Sigma_Byal_dub4.webp",
+       "model": "Sigma",
+       "color": "Белый дуб",
+       "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/sigma-wood-double-zlaten-dub-glants-04.webp",
+       "model": "Sigma",
+       "color": "Золотой дуб глянец",
+       "icon": "/img/gallery/icons/cetegory-icons-sigma-icon.svg"
+      }
+     ]
+    },
+    {
+     "id": "155",
+     "name": "Piramida",
+     "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg",
+     "photos": [
+      {
+       "src": "/img/gallery/Piramida_Hi-Mat_Grafitno_sivo_RAL7024.webp",
+       "model": "Piramida",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+      },
+      {
+       "src": "/img/gallery/piramida-wood-tamen-oreh-03.webp",
+       "model": "Piramida",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+      },
+      {
+       "src": "/img/gallery/piramida-mat-antracit-ral-7016-04.webp",
+       "model": "Piramida",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+      },
+      {
+       "src": "/img/gallery/piramida-mat-antracit-ral-7016-02.webp",
+       "model": "Piramida",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+      },
+      {
+       "src": "/img/gallery/8_Sis_Piramida_Hi-Mat_Grafitno_siv-3.webp",
+       "model": "Piramida",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+      },
+      {
+       "src": "/img/gallery/4_PIRAMIDA_Zlaten-dab-glants-Wood-_-Stone-Pattern-0_4-mm.webp",
+       "model": "Piramida",
+       "color": "Золотой дуб глянец",
+       "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+      },
+      {
+       "src": "/img/gallery/4_Piramida_Sis_Grafitno-sivo-RAL-7024-Hi-Mat-0_50-mm_Piramida.webp",
+       "model": "Piramida",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+      },
+      {
+       "src": "/img/gallery/3_Piramida_Sis_Grafitno-sivo-RAL-7024.webp",
+       "model": "Piramida",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+      },
+      {
+       "src": "/img/gallery/5-PIRAMIDA_Grafitno-sivo-RAL-7024-Mat-0_45-mm.webp",
+       "model": "Piramida",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+      },
+      {
+       "src": "/img/gallery/12_Sis_Piramida_Hi-Mat_Grafitno_siv.webp",
+       "model": "Piramida",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+      },
+      {
+       "src": "/img/gallery/10_Sis_Piramida_Hi-Mat_Grafitno_siv-5.webp",
+       "model": "Piramida",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+      },
+      {
+       "src": "/img/gallery/piramida-wood-tamen-oreh-07.webp",
+       "model": "Piramida",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+      },
+      {
+       "src": "/img/gallery/piramida-mat-grafitno-sivo-ral-7024-05.webp",
+       "model": "Piramida",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/cetegory-icons-piramida-icon.svg"
+      }
+     ]
+    },
+    {
+     "id": "192",
+     "name": "Gamma",
+     "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg",
+     "photos": [
+      {
+       "src": "/img/gallery/gamma-mat-double-antracit-ral-7016-06.webp",
+       "model": "Gamma",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/gamma-mat-double-antracit-ral-7016-05.webp",
+       "model": "Gamma",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/Gamma_7016_8.webp",
+       "model": "Gamma",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/gamma-hi-mat-smolisto-cherno-ral-9005-01.webp",
+       "model": "Gamma",
+       "color": "Смоляно-чёрный RAL 9005",
+       "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/Gamma_7016_16.webp",
+       "model": "Gamma",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/GAMMA_Zlaten_dab_glants.webp",
+       "model": "Gamma",
+       "color": "Золотой дуб глянец",
+       "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/GAMMA_7024.webp",
+       "model": "Gamma",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/gamma-mat-double-antracit-ral-7016-09.webp",
+       "model": "Gamma",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/gamma-mat-double-antracit-ral-7016-02.webp",
+       "model": "Gamma",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+      },
+      {
+       "src": "/img/gallery/gamma-mat-double-antracit-ral-7016-05.webp",
+       "model": "Gamma",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/cetegory-icons-gamma-icon.svg"
+      }
+     ]
+    }
+   ],
+   "photos": []
+  },
+  {
+   "id": "214",
+   "name": "Ранчо",
+   "icon": "/img/gallery/icons/cetegory-icons-rancho-icon.svg",
+   "children": [
+    {
+     "id": "196",
+     "name": "Terra Pro",
+     "icon": "/img/gallery/icons/Terra-terra-pro.svg",
+     "photos": [
+      {
+       "src": "/img/gallery/terra-mat-byal-glants-02.webp",
+       "model": "Terra Pro",
+       "color": "Белый глянец RAL 9002",
+       "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+      },
+      {
+       "src": "/img/gallery/terra-mat-antracit-ral-7016-23.webp",
+       "model": "Terra Pro",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+      },
+      {
+       "src": "/img/gallery/terra-mat-byal-glants-03.webp",
+       "model": "Terra Pro",
+       "color": "Белый глянец RAL 9002",
+       "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+      },
+      {
+       "src": "/img/gallery/terra-pro-mat-antracit-ral-7016-38.webp",
+       "model": "Terra Pro",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+      },
+      {
+       "src": "/img/gallery/terra-mat-antracit-ral-7016-28.webp",
+       "model": "Terra Pro",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+      },
+      {
+       "src": "/img/gallery/terra-wood-tamen-oreh-17.webp",
+       "model": "Terra Pro",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+      },
+      {
+       "src": "/img/gallery/terra-mat-byal-glants-01.webp",
+       "model": "Terra Pro",
+       "color": "Белый глянец RAL 9002",
+       "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+      },
+      {
+       "src": "/img/gallery/Terra_Zlaten_dyb_2.webp",
+       "model": "Terra Pro",
+       "color": "Золотой дуб глянец",
+       "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+      },
+      {
+       "src": "/img/gallery/terra-mat-grafitno-sivo-ral-7024-05.webp",
+       "model": "Terra Pro",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+      },
+      {
+       "src": "/img/gallery/Terra_Zlaten-dub_08.25_5.webp",
+       "model": "Terra Pro",
+       "color": "Орех глянец",
+       "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+      },
+      {
+       "src": "/img/gallery/Terra_Mat_8019_10.25_1.webp",
+       "model": "Terra Pro",
+       "color": "Серо-коричневый RAL 8019",
+       "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+      },
+      {
+       "src": "/img/gallery/Terra_9005_HM.webp",
+       "model": "Terra Pro",
+       "color": "Смоляно-чёрный RAL 9005",
+       "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+      },
+      {
+       "src": "/img/gallery/Terra_Zlaten_dab_glants.webp",
+       "model": "Terra Pro",
+       "color": "Золотой дуб глянец",
+       "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+      },
+      {
+       "src": "/img/gallery/terra-wood-zlaten-dub-glants-01.webp",
+       "model": "Terra Pro",
+       "color": "Золотой дуб глянец",
+       "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+      },
+      {
+       "src": "/img/gallery/terra-wood-tamen-oreh-14.webp",
+       "model": "Terra Pro",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+      },
+      {
+       "src": "/img/gallery/terra-wood-tamen-oreh-19.webp",
+       "model": "Terra Pro",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+      },
+      {
+       "src": "/img/gallery/terra-pro-mat-antracit-ral-7016-39.webp",
+       "model": "Terra Pro",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/Terra-terra-pro.svg"
+      }
+     ]
+    },
+    {
+     "id": "303",
+     "name": "Terra Max",
+     "icon": "/img/gallery/icons/Terra-terra-max.svg",
+     "photos": [
+      {
+       "src": "/img/gallery/terra-max-wood-tamen-oreh-01.webp",
+       "model": "Terra Max",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/Terra-terra-max.svg"
+      },
+      {
+       "src": "/img/gallery/terra-max-wood-tamen-oreh-03.webp",
+       "model": "Terra Max",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/Terra-terra-max.svg"
+      }
+     ]
+    }
+   ],
+   "photos": []
+  },
+  {
+   "id": "268",
+   "name": "Ромб",
+   "icon": "/img/gallery/icons/cetegory-icons-romb-icon.svg",
+   "children": [
+    {
+     "id": "269",
+     "name": "Romb Mini",
+     "icon": "/img/gallery/icons/Romb-Mini.svg",
+     "photos": [
+      {
+       "src": "/img/gallery/romb-mini-wood-oreh-glants-02.webp",
+       "model": "Romb Mini",
+       "color": "Орех глянец",
+       "icon": "/img/gallery/icons/Romb-Mini.svg"
+      },
+      {
+       "src": "/img/gallery/romb-mini-mat-antracit-ral-7016-07.webp",
+       "model": "Romb Mini",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/Romb-Mini.svg"
+      },
+      {
+       "src": "/img/gallery/romb-mini-mat-antracit-ral-7016-05.webp",
+       "model": "Romb Mini",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/Romb-Mini.svg"
+      },
+      {
+       "src": "/img/gallery/romb-mini-mat-antracit-ral-7016-03.webp",
+       "model": "Romb Mini",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/Romb-Mini.svg"
+      },
+      {
+       "src": "/img/gallery/romb-mini-mat-antracit-ral-7016-02.webp",
+       "model": "Romb Mini",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/Romb-Mini.svg"
+      },
+      {
+       "src": "/img/gallery/romb-mini-wood-oreh-glants-01.webp",
+       "model": "Romb Mini",
+       "color": "Орех глянец",
+       "icon": "/img/gallery/icons/Romb-Mini.svg"
+      },
+      {
+       "src": "/img/gallery/1_Romb_Mini_RAL_9005_Smolisto_cherno.webp",
+       "model": "Romb Mini",
+       "color": "Смоляно-чёрный RAL 9005",
+       "icon": "/img/gallery/icons/Romb-Mini.svg"
+      }
+     ]
+    },
+    {
+     "id": "270",
+     "name": "Romb Pro",
+     "icon": "/img/gallery/icons/Romb-Pro.svg",
+     "photos": [
+      {
+       "src": "/img/gallery/romb-pro-mat-antracit-ral-7016-08.webp",
+       "model": "Romb Pro",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/Romb-Pro.svg"
+      },
+      {
+       "src": "/img/gallery/romb-pro-wood-tamen-oreh-07.webp",
+       "model": "Romb Pro",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/Romb-Pro.svg"
+      },
+      {
+       "src": "/img/gallery/romb-pro-wood-tamen-oreh-04.webp",
+       "model": "Romb Pro",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/Romb-Pro.svg"
+      },
+      {
+       "src": "/img/gallery/pro-wood-tamen-oreh-01.webp",
+       "model": "Romb Pro",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/Romb-Pro.svg"
+      },
+      {
+       "src": "/img/gallery/romb-pro-wood-tamen-oreh-05.webp",
+       "model": "Romb Pro",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/Romb-Pro.svg"
+      },
+      {
+       "src": "/img/gallery/romb-pro-wood-oreh-glants-01.webp",
+       "model": "Romb Pro",
+       "color": "Орех глянец",
+       "icon": "/img/gallery/icons/Romb-Pro.svg"
+      },
+      {
+       "src": "/img/gallery/romb-pro-mat-antracit-ral-7016-03.webp",
+       "model": "Romb Pro",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/Romb-Pro.svg"
+      },
+      {
+       "src": "/img/gallery/romb-pro-mat-antracit-ral-7016-11.webp",
+       "model": "Romb Pro",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/Romb-Pro.svg"
+      },
+      {
+       "src": "/img/gallery/romb-pro-mat-antracit-ral-7016-13.webp",
+       "model": "Romb Pro",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/Romb-Pro.svg"
+      },
+      {
+       "src": "/img/gallery/romb-pro-wood-oreh-glants-02.webp",
+       "model": "Romb Pro",
+       "color": "Орех глянец",
+       "icon": "/img/gallery/icons/Romb-Pro.svg"
+      },
+      {
+       "src": "/img/gallery/romb-pro-mat-antracit-ral-7016-04.webp",
+       "model": "Romb Pro",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/Romb-Pro.svg"
+      },
+      {
+       "src": "/img/gallery/romb-pro-wood-oreh-glants-03.webp",
+       "model": "Romb Pro",
+       "color": "Орех глянец",
+       "icon": "/img/gallery/icons/Romb-Pro.svg"
+      },
+      {
+       "src": "/img/gallery/romb-pro-wood-tamen-oreh-06.webp",
+       "model": "Romb Pro",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/Romb-Pro.svg"
+      },
+      {
+       "src": "/img/gallery/romb-pro-wood-tamen-oreh-03.webp",
+       "model": "Romb Pro",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/Romb-Pro.svg"
+      },
+      {
+       "src": "/img/gallery/romb-pro-wood-tamen-oreh-09.webp",
+       "model": "Romb Pro",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/Romb-Pro.svg"
+      },
+      {
+       "src": "/img/gallery/romb-pro-wood-tamen-oreh-10.webp",
+       "model": "Romb Pro",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/Romb-Pro.svg"
+      }
+     ]
+    },
+    {
+     "id": "271",
+     "name": "Romb Grande",
+     "icon": "/img/gallery/icons/Romb-Grande.svg",
+     "photos": [
+      {
+       "src": "/img/gallery/romb-grande-wood-oreh-glants-001.webp",
+       "model": "Romb Grande",
+       "color": "Орех глянец",
+       "icon": "/img/gallery/icons/Romb-Grande.svg"
+      },
+      {
+       "src": "/img/gallery/romb-grande-wood-oreh-glants-002.webp",
+       "model": "Romb Grande",
+       "color": "Орех глянец",
+       "icon": "/img/gallery/icons/Romb-Grande.svg"
+      }
+     ]
+    }
+   ],
+   "photos": []
+  },
+  {
+   "id": "191",
+   "name": "Штакетник",
+   "icon": "/img/gallery/icons/cetegory-icons-metalni-letvi-icon.svg",
+   "children": [
+    {
+     "id": "156",
+     "name": "Tisa",
+     "icon": "/img/gallery/icons/icons-tisa.svg",
+     "photos": [
+      {
+       "src": "/img/gallery/tisa-mat-double-antracit-ral-7016-16.webp",
+       "model": "Tisa",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/icons-tisa.svg"
+      },
+      {
+       "src": "/img/gallery/tisa-mat-double-byal-glants-05.webp",
+       "model": "Tisa",
+       "color": "Белый глянец RAL 9002",
+       "icon": "/img/gallery/icons/icons-tisa.svg"
+      },
+      {
+       "src": "/img/gallery/tisa-wood-double-tamen-oreh-21.webp",
+       "model": "Tisa",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/icons-tisa.svg"
+      },
+      {
+       "src": "/img/gallery/Tisa_7024_6.webp",
+       "model": "Tisa",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/icons-tisa.svg"
+      },
+      {
+       "src": "/img/gallery/tisa-wood-double-tamen-oreh-22.webp",
+       "model": "Tisa",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/icons-tisa.svg"
+      },
+      {
+       "src": "/img/gallery/4_Tisa_Byal-glants-0_45-mm-dvooylitsev-Mat-Double-0.45-mm_TISA.webp",
+       "model": "Tisa",
+       "color": "Белый глянец",
+       "icon": "/img/gallery/icons/icons-tisa.svg"
+      },
+      {
+       "src": "/img/gallery/16_TISA_T%C5%ADmen-orekh-Wood-_-Stone-Pattern-0_4-mm.webp",
+       "model": "Tisa",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/icons-tisa.svg"
+      },
+      {
+       "src": "/img/gallery/15_TISA_T%C5%ADmen-orekh-Wood-_-Stone-Pattern-0_4-mm.webp",
+       "model": "Tisa",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/icons-tisa.svg"
+      },
+      {
+       "src": "/img/gallery/3_TISA_Orekh-glants-Wood-Pattern-Double-0_5-mm.webp",
+       "model": "Tisa",
+       "color": "Орех глянец",
+       "icon": "/img/gallery/icons/icons-tisa.svg"
+      },
+      {
+       "src": "/img/gallery/5_TISA_Sivo-kafyavo-RAL-8019-Mat-Double-0_5-mm.webp",
+       "model": "Tisa",
+       "color": "Серо-коричневый RAL 8019",
+       "icon": "/img/gallery/icons/icons-tisa.svg"
+      },
+      {
+       "src": "/img/gallery/tisa-mat-double-grafitno-sivo-ral-7024-04.webp",
+       "model": "Tisa",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/icons-tisa.svg"
+      },
+      {
+       "src": "/img/gallery/tisa-mat-double-grafitno-sivo-ral-7024-03.webp",
+       "model": "Tisa",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/icons-tisa.svg"
+      },
+      {
+       "src": "/img/gallery/17_TISA_T%C5%ADmen-orekh-Wood-_-Stone-Pattern-0_4-mm.webp",
+       "model": "Tisa",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/icons-tisa.svg"
+      },
+      {
+       "src": "/img/gallery/7_TISA_Smolisto-cherno-RAL-9005-Hi-Mat-0_50-mm.webp",
+       "model": "Tisa",
+       "color": "Смоляно-чёрный RAL 9005",
+       "icon": "/img/gallery/icons/icons-tisa.svg"
+      },
+      {
+       "src": "/img/gallery/10_Tisa_Sivo-kafyavo_RAL8019_Mat.webp",
+       "model": "Tisa",
+       "color": "Серо-коричневый RAL 8019",
+       "icon": "/img/gallery/icons/icons-tisa.svg"
+      },
+      {
+       "src": "/img/gallery/tisa-mat-double-byal-glants-06.webp",
+       "model": "Tisa",
+       "color": "Белый глянец RAL 9002",
+       "icon": "/img/gallery/icons/icons-tisa.svg"
+      },
+      {
+       "src": "/img/gallery/tisa-mat-double-grafitno-sivo-ral-7024-06.webp",
+       "model": "Tisa",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/icons-tisa.svg"
+      }
+     ]
+    },
+    {
+     "id": "157",
+     "name": "Simetrica",
+     "icon": "/img/gallery/icons/icons-simetrica.svg",
+     "photos": [
+      {
+       "src": "/img/gallery/13_SIMETRICA_Smolisto-cherno.webp",
+       "model": "Simetrica",
+       "color": "Смоляно-чёрный RAL 9005",
+       "icon": "/img/gallery/icons/icons-simetrica.svg"
+      },
+      {
+       "src": "/img/gallery/12_SIMETRICA_Smolisto-cherno-RAL-9005-Hi-Mat-0_50-mm.webp",
+       "model": "Simetrica",
+       "color": "Смоляно-чёрный RAL 9005",
+       "icon": "/img/gallery/icons/icons-simetrica.svg"
+      },
+      {
+       "src": "/img/gallery/Simetrica_7024_D_vert_5.webp",
+       "model": "Simetrica",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/icons-simetrica.svg"
+      },
+      {
+       "src": "/img/gallery/17_SIMETRICAShokoladovo-kafyavo-RAL-8017-Hi-Mat-0_50-mm.webp",
+       "model": "Simetrica",
+       "color": "Шоколадно-коричневый RAL 8017",
+       "icon": "/img/gallery/icons/icons-simetrica.svg"
+      },
+      {
+       "src": "/img/gallery/13_SIMETRICA_Sivo-kafyavo-RAL-8019-Hi-Mat-0_50-mm.webp",
+       "model": "Simetrica",
+       "color": "Серо-коричневый RAL 8019",
+       "icon": "/img/gallery/icons/icons-simetrica.svg"
+      },
+      {
+       "src": "/img/gallery/10_Sis_Simetrica_Siv-dab-Wood-_-Stone-Pattern-0_4-mm.webp",
+       "model": "Simetrica",
+       "color": "Серый дуб",
+       "icon": "/img/gallery/icons/icons-simetrica.svg"
+      },
+      {
+       "src": "/img/gallery/simetrica-mat-double-antracit-ral-7016-11.webp",
+       "model": "Simetrica",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/icons-simetrica.svg"
+      },
+      {
+       "src": "/img/gallery/15_Simetrica_Grafitno-sivo-RAL-7024-Hi-Mat-0_50-mm_Simetrica.webp",
+       "model": "Simetrica",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/icons-simetrica.svg"
+      },
+      {
+       "src": "/img/gallery/Simetrica_Mat_D_7024_203.webp",
+       "model": "Simetrica",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/icons-simetrica.svg"
+      },
+      {
+       "src": "/img/gallery/simetrica-mat-double-grafitno-sivo-ral-7024-01.webp",
+       "model": "Simetrica",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/icons-simetrica.svg"
+      },
+      {
+       "src": "/img/gallery/simetrica-mat-double-antracit-ral-7016-03.webp",
+       "model": "Simetrica",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/icons-simetrica.svg"
+      },
+      {
+       "src": "/img/gallery/simetrica-mat-double-antracit-ral-7016-07.webp",
+       "model": "Simetrica",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/icons-simetrica.svg"
+      },
+      {
+       "src": "/img/gallery/simetrica-mat-double-antracit-ral-7016-18.webp",
+       "model": "Simetrica",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/icons-simetrica.svg"
+      },
+      {
+       "src": "/img/gallery/simetrica-wood-double-tamen-oreh-02.webp",
+       "model": "Simetrica",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/icons-simetrica.svg"
+      }
+     ]
+    }
+   ],
+   "photos": []
+  },
+  {
+   "id": "321",
+   "name": "Облицовка",
+   "icon": "/img/gallery/icons/Saiding-Saiding.svg",
+   "children": [
+    {
+     "id": "325",
+     "name": "Декоративные металлические панели Sena",
+     "icon": "/img/gallery/icons/sena-icon-sena-category.svg",
+     "photos": [
+      {
+       "src": "/img/gallery/sena-44-wood-tamen-oreh-01.webp",
+       "model": "Sena 44",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-82-mat-antracit-ral-7016-01.webp",
+       "model": "Sena 82",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-146-mat-shokoladovo-kafyavo-ral-8017-01.webp",
+       "model": "Sena 146",
+       "color": "Шоколадно-коричневый RAL 8017",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-146-mat-byal-glants-ral-9002-01.webp",
+       "model": "Sena 146",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-146-mat-sivo-kafyavo-ral-8019-01.webp",
+       "model": "Sena 146",
+       "color": "Серо-коричневый RAL 8019",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-146-hi-mat-vinenocherveno-ral-3005-01.webp",
+       "model": "Sena 146",
+       "color": "Винно-красный RAL 3005",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-82-wood-siv-dub-01.webp",
+       "model": "Sena 82",
+       "color": "Серый дуб",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-44-hi-mat-smolisto-cherno-ral-9005-03.webp",
+       "model": "Sena 44",
+       "color": "Смоляно-чёрный RAL 9005",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-44-hi-mat-smolisto-cherno-ral-9005-01.webp",
+       "model": "Sena 44",
+       "color": "Смоляно-чёрный RAL 9005",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-44-hi-mat-smolisto-cherno-ral-9005-02.webp",
+       "model": "Sena 44",
+       "color": "Смоляно-чёрный RAL 9005",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-44-wood-tamen-oreh-05.webp",
+       "model": "Sena 44",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-44-wood-tamen-oreh-10.webp",
+       "model": "Sena 44",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-44-wood-tamen-oreh-06.webp",
+       "model": "Sena 44",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-44-wood-tamen-oreh-12.webp",
+       "model": "Sena 44",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-44-wood-tamen-oreh-07.webp",
+       "model": "Sena 44",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-44-wood-tamen-oreh-08.webp",
+       "model": "Sena 44",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-44-wood-tamen-oreh-11.webp",
+       "model": "Sena 44",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-44-wood-tamen-oreh-13.webp",
+       "model": "Sena 44",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-44-wood-tamen-oreh-14.webp",
+       "model": "Sena 44",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-44-wood-oreh-glants-01.webp",
+       "model": "Sena 44",
+       "color": "Орех глянец",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-44-wood-zlaten-dub-glants-01.webp",
+       "model": "Sena 44",
+       "color": "Золотой дуб глянец",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-253-mat-grafitno-sivo-ral-7024-01.webp",
+       "model": "Sena 253",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-253-wood-zlaten-dub-glants-01.webp",
+       "model": "Sena 253",
+       "color": "Золотой дуб глянец",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-253-wood-zlaten-dub-glants-02.webp",
+       "model": "Sena 253",
+       "color": "Золотой дуб глянец",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-44-hi-mat-mahesto-zeleno-ral-6005-01.webp",
+       "model": "Sena 44",
+       "color": "Зелёный мох RAL 6005",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      },
+      {
+       "src": "/img/gallery/sena-44-mat-sivo-kafyavo-ral-8019-01.webp",
+       "model": "Sena 44",
+       "color": "Серо-коричневый RAL 8019",
+       "icon": "/img/gallery/icons/sena-icon-sena-category.svg"
+      }
+     ]
+    },
+    {
+     "id": "200",
+     "name": "Фасадная облицовка Металлический сайдинг",
+     "icon": "/img/gallery/icons/Saiding-5.svg",
+     "photos": [
+      {
+       "src": "/img/gallery/jupiter-wood-tamen-oreh-01.webp",
+       "model": "Jupiter",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/saturn-mat-antracit-ral-7016-01.webp",
+       "model": "Saturn",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/jupiter-wood-oreh-glants-04.webp",
+       "model": "Jupiter",
+       "color": "Орех глянец",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/jupiter-wood-tamen-oreh-03.webp",
+       "model": "Jupiter",
+       "color": "Тёмный орех",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/Saiding_zlaten_dub_22.webp",
+       "model": "Jupiter",
+       "color": "Золотой дуб глянец",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/Saiding_zlaten_dub_21.webp",
+       "model": "Jupiter",
+       "color": "Золотой дуб глянец",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/Venus_7016_08.25_3.webp",
+       "model": "Venus",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/venus-wood-oreh-glants-01.webp",
+       "model": "Venus",
+       "color": "Орех глянец",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/venus-wood-zlaten-dub-glants-01.webp",
+       "model": "Venus",
+       "color": "Золотой дуб глянец",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/jupiter-wood-byal-dub-003.webp",
+       "model": "Jupiter",
+       "color": "Белый дуб",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/jupiter-wood-byal-dub-002.webp",
+       "model": "Jupiter",
+       "color": "Белый дуб",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/Vichenochervono_3005_Hi_mat_6.webp",
+       "model": "Jupiter",
+       "color": "Винно-красный RAL 3005",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/jupiter-wood-byal-dub-001.webp",
+       "model": "Jupiter",
+       "color": "Белый дуб",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/Grafitno_sivo_7024_Hi-Mat_16.webp",
+       "model": "Jupiter",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/Sivo-kafyavo_RAL_8019_Hi-Mat_12.webp",
+       "model": "Jupiter",
+       "color": "Серо-коричневый RAL 8019",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/jupiter-mat-antracit-ral-7016-05.webp",
+       "model": "Jupiter",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/jupiter-hi-mat-grafitno-sivo-ral-7024-01.webp",
+       "model": "Jupiter",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/jupiter-hi-mat-grafitno-sivo-ral-7024-02.webp",
+       "model": "Jupiter",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/jupiter-hi-mat-grafitno-sivo-ral-7024-03.webp",
+       "model": "Jupiter",
+       "color": "Графитовый серый RAL 7024",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/jupiter-mat-antracit-ral-7016-14.webp",
+       "model": "Jupiter",
+       "color": "Антрацит RAL 7016",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      },
+      {
+       "src": "/img/gallery/jupiter-hi-mat-vinenocherveno-ral-3005-01.webp",
+       "model": "Jupiter",
+       "color": "Винно-красный RAL 3005",
+       "icon": "/img/gallery/icons/Saiding-5.svg"
+      }
+     ]
+    }
+   ],
+   "photos": []
+  },
+  {
+   "id": "323",
+   "name": "Hörmann",
+   "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg",
+   "children": [],
+   "photos": [
+    {
+     "src": "/img/gallery/hormann-lyon-pano-st32-2.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-lyon-plazgashta-vrata-st32-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-lyon-dvukrila-vrata-avtomatichna-st65-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-lyon-dvukrila-vrata-avtomatichna-st32-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-lyon-dvukrila-vrata-avtomatichna-st110-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-lyon-dvukrila-vrata-avtomatichna-st32-fine-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-lyon-dvukrila-vrata-avtomatichna-st32-fine-2.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-lyon-pano-st110-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-lyon-pano-st65-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-lyon-pano-st32-fine-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-lyon-pano-st32-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-lyon-dvukrila-vrata-rachna-st110-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-lyon-dvukrila-vrata-rachna-st65-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-lyon-dvukrila-vrata-rachna-st32-fine-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-lyon-dvukrila-vrata-rachna-st32-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-lyon-peshehodna-vrata-st110-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-lyon-plazgashta-vrata-st110-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-lyon-peshehodna-vrata-st65-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-lyon-plazgashta-vrata-st32-fine-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-prague-3.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-prague-4.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-prague-6.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-prague-5.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-prague-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-dresden-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-rome-lc-horizontal-6.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-rome-lc-horizontal-3.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-vienna-st50-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-vienna-st50-fine-2.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-vienna-st50-fine-3.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-vienna-st50-fine-4.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-prague-2.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-zurich-pano-ql65i-3.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    },
+    {
+     "src": "/img/gallery/hormann-zurich-ql65i-1.webp",
+     "model": "Hörmann",
+     "color": "Алюминиевые ограждения и ворота",
+     "icon": "/img/gallery/icons/cetegory-icons-hormann-holler-icon.svg"
+    }
+   ]
+  }
+ ]
+}

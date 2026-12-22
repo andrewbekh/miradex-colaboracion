@@ -35,35 +35,40 @@
   --c-blue: #7a9bff;   /* базовый, Pantone 272 C */
   --c-sky: #7dceff;    /* дополнительный, Pantone 284 C */
   --c-mint: #d3f9cd;   /* дополнительный, Pantone 344 C */
-  --c-ink: #353535;    /* цвет знака в логотипе */
+  --c-ink: #222a34;    /* miradex.bg: headings and logo (audit 18.12) */
   --c-white: #ffffff;
 
   /* ---- Derived neutrals and tints ---- */
-  --c-ink-muted: #6e6e6e;  /* derived: ink 72% on white, 5.1:1 on white */
-  --c-line: #e3e3e3;       /* derived: ink 14% */
-  --c-line-strong: #c2c2c2;/* derived: ink 30% */
-  --c-paper: #f7f9ff;      /* derived: blue 6% on white, section tint */
+  --c-ink-muted: #667085;  /* miradex.bg: body text */
+  --c-ink-light: #98a2b3;  /* miradex.bg: secondary text, footer titles */
+  --c-line: #eaecf0;       /* miradex.bg: cards, dividers */
+  --c-line-strong: #d0d5dd;/* miradex.bg: inputs */
+  --c-line-blue: #a6bcff;  /* miradex.bg: secondary button outline */
+  --c-paper: #f9fafb;      /* miradex.bg: page background */
   --c-blue-deep: #5b6da4;  /* derived: blue 55% + ink, text links, 4.7:1 */
   --c-blue-hover: #6d8ef2;  /* derived: blue 10% darker, button hover */
   --c-mint-hover: #c2f1bb;  /* derived: mint 6% darker, button hover */
   --c-sky-hover: #6cc4f7;   /* derived: sky 6% darker, plate hover */
   --c-mint-strong: #9fe796; /* derived: mint 25% stronger, small dots on white */
-  --c-ink-80: #5d5d5d;      /* derived: ink 80%, menu text before hover */
-  --c-grey: #f4f4f4;        /* derived: ink 5% on white. The brandbook has no black: neutral plates use this grey */
+  --c-ink-80: #344054;      /* miradex.bg: nav and labels */
+  --c-grey: #f2f4f7;        /* miradex.bg: plates (FAQ, cards, CTA box) */
   --c-collab-active: var(--c-grey); /* active menu box */
-  --shadow-soft: 0 16px 40px rgb(53 53 53 / 0.08);
+  --shadow-soft: 0 12px 16px -4px rgb(16 24 40 / 0.08), 0 4px 6px -2px rgb(16 24 40 / 0.03); /* miradex.bg: product cards, menus */
+  --shadow-md: 0 4px 8px -2px rgb(16 24 40 / 0.1), 0 2px 4px -2px rgb(16 24 40 / 0.06);       /* miradex.bg: labels, small floating parts */
+  --shadow-xs: 0 1px 2px rgb(16 24 40 / 0.05);           /* miradex.bg: buttons, inputs */
+  --shadow-card: 0 32px 25px -12px rgb(16 24 40 / 0.14); /* miradex.bg: cooperation cards */
 
   /* ---- Semantic roles ---- */
-  --bg: var(--c-white);
+  --bg: var(--c-paper);
   --bg-tint: var(--c-paper);
   --bg-grey: var(--c-grey);
   --bg-accent: var(--c-blue);  /* strong plates (final form, reference cards): blue with white text, never black */
   --text: var(--c-ink);
   --text-muted: var(--c-ink-muted);
   --text-on-accent: var(--c-white);
-  --text-on-accent-muted: rgb(255 255 255 / 0.88);
+  --text-on-accent-muted: var(--c-white); /* miradex.bg: text on blue is plain white */
   --accent: var(--c-blue);
-  --link: var(--c-blue-deep);
+  --link: var(--c-blue);
   --border: var(--c-line);
   --border-strong: var(--c-line-strong);
   --focus: var(--c-blue-deep);
@@ -72,29 +77,30 @@
   --cta-text: var(--c-white);
   --on-blue: var(--c-white);
   --success-bg: var(--c-mint);
-  --danger: #b3261e;       /* form errors only, not a brand color */
+  --danger: #e15554;       /* miradex.bg red */
 
   /* ---- Typography ---- */
   --font: 'CoFo Sans', 'Helvetica Neue', Arial, system-ui, sans-serif;
-  --fw-light: 300;
+  /* miradex.bg type scale (audit 18.12): 48/60, 36/42, 30/36, 24/32, 20/28, 16/24, 14/21, 12/18; sentence case */
+  --fw-light: 400; /* miradex.bg has no Light */
   --fw-regular: 400;
-  --fw-medium: 500;  /* headings, brandbook: Medium + uppercase */
+  --fw-medium: 500;
   --fw-bold: 700;
 
-  /* fluid between 390 and 1440 */
-  --fs-display: clamp(2.25rem, 1.2rem + 3.6vw, 4rem);     /* 36 to 64 */
-  --fs-h2: clamp(1.75rem, 1.2rem + 1.9vw, 2.75rem);       /* 28 to 44 */
-  --fs-h3: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);      /* 18 to 22 */
-  --fs-stat: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);     /* 28 to 44 */
-  --fs-lead: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);    /* 18 to 22 */
-  --fs-body: clamp(1rem, 0.95rem + 0.15vw, 1.0625rem);    /* 16 to 17 */
-  --fs-small: 0.9375rem;                                  /* 15 */
-  --fs-micro: 0.8125rem;                                  /* 13, eyebrows and labels */
+  /* miradex.bg steps, not fluid (final audit 22.12): desktop 48/60, 36/42, 20/28, 20/28, 36/42; phones 30/36, 26/30.33 */
+  --fs-display: 48px; --lh-display: 60px;
+  --fs-h2: 36px;      --lh-h2: 42px;
+  --fs-h3: 20px;      --lh-h3: 28px;
+  --fs-stat: 36px;    --lh-stat: 42px;
+  --fs-lead: 20px;    --lh-lead: 28px;
+  --fs-body: 1rem;                                        /* 16 */
+  --fs-small: 0.875rem;                                   /* 14 */
+  --fs-micro: 0.75rem;                                    /* 12 */
 
   --lh-tight: 1.2;
   --lh-heading: 1.2;
-  --lh-body: 1.4;  /* long and small text; titles use --lh-heading */
-  --tracking-caps: 0.02em;
+  --lh-body: 1.5;  /* miradex.bg 16/24 */
+  --tracking-caps: -0.02em; /* miradex.bg large titles */
   --tracking-label: 0.08em;
 
   /* ---- Spacing (4px base) ---- */
@@ -112,13 +118,14 @@
   --sp-12: 128px;
   --section-y: clamp(64px, 3rem + 5vw, 128px);
   /* every block: 80px from its top to the content, 120px after it (1440 and up), scaled down on small screens */
-  --section-top: clamp(48px, 2rem + 3.3vw, 80px);
-  --section-bottom: clamp(72px, 3rem + 5vw, 120px);
+  /* miradex.bg: 48 top and bottom, a 1px line between sections */
+  --section-top: 48px;    /* miradex.bg: 48 on every width */
+  --section-bottom: 48px;
   --stack-gap: clamp(32px, 1.5rem + 2vw, 56px);  /* heading to content */
 
   /* ---- Layout ---- */
-  --container: 1280px;
-  --gutter: clamp(20px, 5.5vw, 80px);  /* 1440: 80, 768: 42, 390: 21 */
+  --container: 1216px;
+  --gutter: clamp(16px, 4vw, 32px);  /* miradex.bg: 1280 box with 32 padding, 16 on phones */
   --grid-gap: clamp(16px, 0.75rem + 1vw, 24px);
   /* Breakpoints (used literally in media queries):
      mobile < 768, tablet 768 to 1199, desktop >= 1200 (design at 1440) */
@@ -128,16 +135,22 @@
 
   /* ---- Shape, elevation, motion ---- */
   /* Corner radius scale (client: 4, 8, 12, 16, 24). Brand pattern bands stay square. */
-  --radius-xs: 4px;   /* tags, chips, badges, small marks */
-  --radius-sm: 8px;   /* buttons, inputs, icon tiles */
-  --radius-md: 12px;  /* cards, list panels */
-  --radius-lg: 16px;  /* media, video, form panel, popup */
-  --radius-xl: 24px;  /* hero image, CTA bands */
+  /* miradex.bg: 4 for buttons, inputs, tags, FAQ; 8 for cards, photos, popups */
+  --radius-xs: 4px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
   --border-w: 1px;
-  --shadow-pop: 0 24px 64px rgb(53 53 53 / 0.18);
+  --shadow-pop: 0 32px 64px -12px rgb(16 24 40 / 0.14); /* miradex.bg: large floating blocks */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur: 220ms;
 
   /* ---- Header ---- */
-  --header-h: 72px;
+  --header-h: 75px;
+}
+/* the white header bar is 57 high below 1199 (miradex.bg); the sticky bar and anchors sit right under it */
+@media (max-width: 1199px) { :root { --header-h: 57px; } }
+@media (max-width: 767px) {
+  :root { --fs-display: 30px; --lh-display: 36px; --fs-h2: 26px; --lh-h2: 30.33px; --fs-stat: 30px; --lh-stat: 36px; }
 }

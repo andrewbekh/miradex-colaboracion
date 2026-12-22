@@ -24,7 +24,7 @@ const single = items.length === 1;
             <h3 class="vr__title">{v.title}</h3>
             <p class="vr__lead">{row.lead}</p>
           </div>
-          <a class="btn btn--mint btn--sm vr__watch" href={`#video-${v.num}`} data-video-proxy={`video-${v.num}`}>
+          <a class="btn btn--white vr__watch" href={`#video-${v.num}`} data-video-proxy={`video-${v.num}`}>
             <Icon name="play" size={16} /><span>{ui.video.watch}</span>
           </a>
         </div>
@@ -37,8 +37,8 @@ const single = items.length === 1;
   .vr__text { display: grid; gap: var(--sp-3); align-content: start; }
   .vr__head { display: grid; gap: var(--sp-3); justify-items: start; align-content: start; }
   .vr__for { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: var(--fs-small); color: var(--text-muted); }
-  .vr__for .eyebrow { padding: 4px 10px; border-radius: 999px; background: var(--c-mint); color: var(--c-ink); }
-  .vr__title { font-size: var(--fs-h3); line-height: 1.2; }
+  .vr__for .eyebrow { padding: 4px 10px; border-radius: var(--radius-sm); background: var(--c-grey); color: var(--c-ink-80); }
+  .vr__title { font-size: var(--fs-h3); line-height: var(--lh-h3); }
   .vr__lead { color: var(--text-muted); }
   .vr__watch { justify-self: start; margin-top: var(--sp-2); }
 
@@ -49,9 +49,9 @@ const single = items.length === 1;
   .vr--cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-7) var(--grid-gap); }
   .vr--cards .vr__item { display: grid; gap: var(--sp-4); align-content: start; grid-column: span 2; }
   .vr--n2 .vr__item, .vr--n4 .vr__item, .vr--n5 .vr__item:nth-child(-n + 2) { grid-column: span 3; }
-  .vr--cards .vr__title { font-size: 1.0625rem; }
+  .vr--cards .vr__title { font-size: 1rem; line-height: 1.5; }
   .vr--cards .vr__lead { font-size: var(--fs-small); }
-  .vr--n2 .vr__title, .vr--n4 .vr__title, .vr--n5 .vr__item:nth-child(-n + 2) .vr__title { font-size: var(--fs-h3); }
+  .vr--n2 .vr__title, .vr--n4 .vr__title, .vr--n5 .vr__item:nth-child(-n + 2) .vr__title { font-size: var(--fs-h3); line-height: var(--lh-h3); }
 
   @media (max-width: 1023px) {
     .vr--cards .vr__item, .vr--n5 .vr__item:nth-child(-n + 2) { grid-column: span 3; }

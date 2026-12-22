@@ -1,104 +1,289 @@
 ---
-// Realized projects, the gallery block of miradex.bg: a big photo with «model | colour» and prev/next,
-// thumbnails on the right. No category tabs and no links: the page goal is the application, not the catalogue.
-// Phones: the big photo with arrows, thumbnails as a row that scrolls sideways.
+// Gallery rebuilt from the miradex.bg home gallery (22.12.2026, Bekh): category tabs with a model list, the big photo
+// with «model | colour» and arrows, three columns of thumbnails that scroll at the height of the photo.
+// Phones: a category select, model tabs under it, the caption under the photo, thumbnails in a sideways row.
+// Data and photos come from their site: scripts/bg-gallery-data.mjs + scripts/build-gallery.mjs -> src/data/gallery.json.
+// Until a tab is picked it shows their mixed set, as on miradex.bg. No product links: Spain has no product pages yet.
 import Icon from './Icon.astro';
-import { projectGallery } from '../data/shared';
+import data from '../data/gallery.json';
 import { ui } from '../data/ui';
 
-interface Item { src: string; model: string; color: string }
-interface Props { items?: Item[] }
-const { items = projectGallery } = Astro.props;
-const first = items[0];
+const uid = 'pg' + Math.random().toString(36).slice(2, 7);
+const first = data.all[0];
+const catPhotos = (c: (typeof data.cats)[number]) => (c.children.length ? c.children.flatMap((ch) => ch.photos) : c.photos);
+const sets: Record<string, typeof data.all> = { all: data.all };
+data.cats.forEach((c) => { sets['c' + c.id] = catPhotos(c); c.children.forEach((ch) => { sets['m' + ch.id] = ch.photos; }); });
 ---
 <div class="pg" data-pg>
-  <figure class="pg__stage">
-    <img class="pg__main" src={first.src} alt={`${first.model}, ${first.color}`} loading="lazy" data-pg-main />
-    <figcaption class="pg__cap" aria-live="polite">
-      <span class="pg__model" data-pg-model>{first.model}</span><span class="pg__sep">|</span><span data-pg-color>{first.color}</span>
-    </figcaption>
-    <div class="pg__nav">
-      <button type="button" class="pg__btn" data-pg-prev aria-label={ui.gallery.prev}><Icon name="chevron-left" size={20} /></button>
-      <span class="pg__div" aria-hidden="true"></span>
-      <button type="button" class="pg__btn" data-pg-next aria-label={ui.gallery.next}><Icon name="chevron-right" size={20} /></button>
-    </div>
-  </figure>
+  <script type="application/json" data-pg-sets set:html={JSON.stringify(sets)} />
 
-  <ul class="pg__thumbs" role="list">
-    {items.map((it, i) => (
-      <li>
-        <button type="button" class:list={['pg__thumb', { 'is-active': i === 0 }]} data-pg-thumb={i} data-src={it.src} data-model={it.model} data-color={it.color} aria-label={`${it.model}, ${it.color}`} aria-pressed={i === 0 ? 'true' : 'false'}>
-          <img src={it.src} alt="" loading="lazy" />
+  <!-- desktop: tabs on a grey plate, models in a list under the tab -->
+  <div class="pg__tabs" role="group" aria-label={ui.gallery.tabs}>
+    {data.cats.map((c) => (
+      <div class="pg__cat" data-cat={c.id}>
+        <button type="button" class="pg__tab" data-pg-tab={c.id} data-name={c.name} data-icon={c.icon} aria-expanded={c.children.length ? 'false' : undefined} aria-pressed="false">
+          <img src={c.icon} alt="" width="20" height="20" data-pg-tab-icon />
+          <span data-pg-tab-title>{c.name}</span>
+          {c.children.length > 0 && <Icon name="chevron-down" size={20} class="pg__chev" />}
         </button>
-      </li>
+        {c.children.length > 0 && (
+          <div class="pg__drop" role="menu">
+            {c.children.map((ch) => (
+              <button type="button" class="pg__child" role="menuitem" data-pg-model={ch.id} data-cat={c.id} data-name={ch.name} data-icon={ch.icon}>
+                <img src={ch.icon} alt="" width="20" height="20" /><span>{ch.name}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
     ))}
-  </ul>
+  </div>
+
+  <!-- phones: category select and model tabs -->
+  <div class="pg__mnav">
+    <div class="pg__sel">
+      <button type="button" class="pg__sel-btn" aria-expanded="false" data-pg-sel>
+        <img src={data.cats[0].icon} alt="" width="24" height="24" data-pg-sel-icon /><span data-pg-sel-title>{data.cats[0].name}</span>
+        <Icon name="chevron-down" size={20} class="pg__chev" />
+      </button>
+      <div class="pg__sel-list" hidden data-pg-sel-list>
+        {data.cats.map((c, i) => (
+          <button type="button" class:list={['pg__opt', { 'is-active': i === 0 }]} data-pg-opt={c.id} data-name={c.name} data-icon={c.icon}>
+            <img src={c.icon} alt="" width="24" height="24" /><span>{c.name}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+    {data.cats.map((c, i) => c.children.length > 0 && (
+      <div class="pg__models" data-pg-models={c.id} hidden={i !== 0}>
+        {c.children.map((ch) => <button type="button" class="pg__mtab" data-pg-model={ch.id} data-cat={c.id} data-name={ch.name} data-icon={ch.icon}>{ch.name}</button>)}
+      </div>
+    ))}
+  </div>
+
+  <div class="pg__body">
+    <figure class="pg__stage">
+      <div class="pg__frame"><img class="pg__main" src={first.src} alt={`${first.model}, ${first.color}`} data-pg-main /></div>
+      <figcaption class="pg__cap" aria-live="polite">
+        <img src={first.icon ?? ''} alt="" width="20" height="20" data-pg-cap-icon />
+        <span><span class="pg__model" data-pg-cap-model>{first.model}</span> | <span data-pg-cap-color>{first.color}</span></span>
+      </figcaption>
+      <div class="pg__nav">
+        <button type="button" class="pg__btn" data-pg-prev aria-label={ui.gallery.prev}><Icon name="chevron-left" size={20} /></button>
+        <span class="pg__div" aria-hidden="true"></span>
+        <button type="button" class="pg__btn" data-pg-next aria-label={ui.gallery.next}><Icon name="chevron-right" size={20} /></button>
+      </div>
+    </figure>
+    <ul class="pg__thumbs" role="list" data-pg-thumbs id={uid}>
+      {data.all.map((it, i) => (
+        <li><button type="button" class:list={['pg__thumb', { 'is-active': i === 0 }]} data-i={i} aria-label={`${it.model}, ${it.color}`}><img src={it.src} alt="" loading="lazy" /></button></li>
+      ))}
+    </ul>
+  </div>
 </div>
 
 <script>
+  type Photo = { src: string; model: string; color: string; icon: string | null };
   document.querySelectorAll<HTMLElement>('[data-pg]').forEach((root) => {
-    const thumbs = [...root.querySelectorAll<HTMLButtonElement>('[data-pg-thumb]')];
+    const sets: Record<string, Photo[]> = JSON.parse(root.querySelector('[data-pg-sets]')!.textContent!);
     const main = root.querySelector<HTMLImageElement>('[data-pg-main]')!;
-    const model = root.querySelector<HTMLElement>('[data-pg-model]')!;
-    const color = root.querySelector<HTMLElement>('[data-pg-color]')!;
+    const capIcon = root.querySelector<HTMLImageElement>('[data-pg-cap-icon]')!;
+    const capModel = root.querySelector<HTMLElement>('[data-pg-cap-model]')!;
+    const capColor = root.querySelector<HTMLElement>('[data-pg-cap-color]')!;
+    const box = root.querySelector<HTMLElement>('[data-pg-thumbs]')!;
+    let list = sets.all;
     let current = 0;
+
     const show = (i: number) => {
-      current = (i + thumbs.length) % thumbs.length;
+      current = (i + list.length) % list.length;
+      const p = list[current];
+      main.src = p.src; main.alt = `${p.model}, ${p.color}`;
+      capIcon.src = p.icon ?? ''; capModel.textContent = p.model; capColor.textContent = p.color;
+      const thumbs = [...box.querySelectorAll<HTMLButtonElement>('.pg__thumb')];
+      thumbs.forEach((b, k) => b.classList.toggle('is-active', k === current));
       const t = thumbs[current];
-      main.src = t.dataset.src!;
-      main.alt = `${t.dataset.model}, ${t.dataset.color}`;
-      model.textContent = t.dataset.model!;
-      color.textContent = t.dataset.color!;
-      thumbs.forEach((b, k) => { b.classList.toggle('is-active', k === current); b.setAttribute('aria-pressed', String(k === current)); });
-      // keep the active thumbnail visible inside its own scroll box, without moving the page
-      const box = t.closest('.pg__thumbs') as HTMLElement;
-      const tb = t.getBoundingClientRect(); const bb = box.getBoundingClientRect();
-      if (tb.top < bb.top || tb.bottom > bb.bottom) box.scrollTop += tb.top - bb.top - 8;
-      if (tb.left < bb.left || tb.right > bb.right) box.scrollLeft += tb.left - bb.left - 8;
+      if (t) {
+        const tb = t.getBoundingClientRect(); const bb = box.getBoundingClientRect();
+        if (tb.top < bb.top || tb.bottom > bb.bottom) box.scrollTop += tb.top - bb.top;
+        if (tb.left < bb.left || tb.right > bb.right) box.scrollLeft += tb.left - bb.left;
+      }
     };
-    thumbs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+    const load = (key: string) => {
+      list = sets[key] ?? sets.all;
+      box.innerHTML = list.map((p, i) => `<li><button type="button" class="pg__thumb" data-i="${i}" aria-label="${p.model}, ${p.color}"><img src="${p.src}" alt="" loading="lazy" /></button></li>`).join('');
+      box.scrollTop = 0; box.scrollLeft = 0;
+      show(0);
+    };
+    box.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.pg__thumb');
+      if (b) show(Number(b.dataset.i));
+    });
     root.querySelector('[data-pg-prev]')!.addEventListener('click', () => show(current - 1));
     root.querySelector('[data-pg-next]')!.addEventListener('click', () => show(current + 1));
+
+    // desktop tabs
+    const cats = [...root.querySelectorAll<HTMLElement>('.pg__cat')];
+    const closeAll = () => cats.forEach((c) => { c.classList.remove('is-open'); c.querySelector('.pg__tab')?.setAttribute('aria-expanded', c.querySelector('.pg__drop') ? 'false' : ''); });
+    const mark = (catId: string, title: string, icon: string) => {
+      cats.forEach((c) => {
+        const on = c.dataset.cat === catId;
+        const tab = c.querySelector<HTMLButtonElement>('.pg__tab')!;
+        tab.classList.toggle('is-active', on); tab.setAttribute('aria-pressed', String(on));
+        tab.querySelector<HTMLElement>('[data-pg-tab-title]')!.textContent = on ? title : tab.dataset.name!;
+        tab.querySelector<HTMLImageElement>('[data-pg-tab-icon]')!.src = on ? icon : tab.dataset.icon!;
+      });
+    };
+    cats.forEach((c) => {
+      const tab = c.querySelector<HTMLButtonElement>('.pg__tab')!;
+      tab.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (c.querySelector('.pg__drop')) {
+          const open = !c.classList.contains('is-open');
+          closeAll(); c.classList.toggle('is-open', open); tab.setAttribute('aria-expanded', String(open));
+        } else {
+          closeAll(); mark(c.dataset.cat!, tab.dataset.name!, tab.dataset.icon!); syncPhone(c.dataset.cat!, null); load('c' + c.dataset.cat);
+        }
+      });
+    });
+    document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.pg__cat')) closeAll(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+
+    // phone select
+    const sel = root.querySelector<HTMLButtonElement>('[data-pg-sel]')!;
+    const selList = root.querySelector<HTMLElement>('[data-pg-sel-list]')!;
+    const setSel = (open: boolean) => { selList.hidden = !open; sel.setAttribute('aria-expanded', String(open)); };
+    sel.addEventListener('click', (e) => { e.stopPropagation(); setSel(selList.hidden); });
+    document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.pg__sel')) setSel(false); });
+    function syncPhone(catId: string, modelId: string | null) {
+      const opt = root.querySelector<HTMLButtonElement>(`[data-pg-opt="${catId}"]`)!;
+      root.querySelectorAll('.pg__opt').forEach((o) => o.classList.toggle('is-active', o === opt));
+      root.querySelector<HTMLElement>('[data-pg-sel-title]')!.textContent = opt.dataset.name!;
+      root.querySelector<HTMLImageElement>('[data-pg-sel-icon]')!.src = opt.dataset.icon!;
+      root.querySelectorAll<HTMLElement>('[data-pg-models]').forEach((g) => { g.hidden = g.dataset.pgModels !== catId; });
+      root.querySelectorAll<HTMLElement>('.pg__mtab').forEach((m) => m.classList.toggle('is-active', m.dataset.pgModel === modelId));
+    }
+    root.querySelectorAll<HTMLButtonElement>('[data-pg-opt]').forEach((o) => o.addEventListener('click', () => {
+      setSel(false);
+      const id = o.dataset.pgOpt!;
+      syncPhone(id, null); mark(id, o.dataset.name!, o.dataset.icon!); load('c' + id);
+    }));
+
+    // a model, from the desktop list or the phone tabs
+    root.querySelectorAll<HTMLButtonElement>('[data-pg-model]').forEach((m) => m.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const catId = m.dataset.cat!;
+      const catName = root.querySelector<HTMLElement>(`[data-pg-tab="${catId}"]`)!.dataset.name!;
+      closeAll(); mark(catId, `${catName}, ${m.dataset.name}`, m.dataset.icon!); syncPhone(catId, m.dataset.pgModel!); load('m' + m.dataset.pgModel);
+    }));
   });
 </script>
 
 <style>
-  .pg { --pg-h: clamp(420px, 44vw, 632px); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--grid-gap); }
+  /* measured on miradex.bg 22.12: tabs plate #F2F4F7, padding 4, radius 6, tabs 48 high 16 Medium #667085 with 20px icons;
+     picked tab white with blue text; photo 788x630 radius 8 beside three columns of thumbnails, 24 apart */
+  .pg { display: grid; gap: 40px; }
+  .pg__tabs { display: flex; gap: 4px; padding: 4px; border-radius: 6px; background: var(--c-grey); }
+  .pg__cat { position: relative; flex: 1 0 115px; min-width: 0; }
+  .pg__tab {
+    display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; height: 100%; padding: 8px 10px;
+    border: 0; border-radius: 6px; background: transparent; color: var(--text-muted); font: inherit; font-size: 16px; line-height: 24px; font-weight: var(--fw-medium); cursor: pointer;
+    transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+  }
+  .pg__tab img { width: 20px; height: 20px; flex: none; }
+  /* as on miradex.bg a long «category, model» label wraps inside the tab; short ones stay on one line */
+  .pg__tab span { min-width: 0; text-wrap: balance; }
+  .pg__tab:hover, .pg__tab.is-active, .pg__cat.is-open .pg__tab { background: var(--c-white); color: var(--c-blue); box-shadow: 0 1px 1px rgb(24 24 28 / 0.04); }
+  .pg__tab :global(.pg__chev) { flex: none; transition: transform var(--dur) var(--ease); }
+  .pg__cat.is-open .pg__tab :global(.pg__chev) { transform: rotate(180deg); }
+  .pg__drop {
+    position: absolute; top: calc(100% + 8px); left: 0; z-index: 20; display: none; min-width: max(100%, 240px); padding: 6px;
+    border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--c-white);
+  }
+  .pg__cat.is-open .pg__drop { display: grid; }
+  .pg__child {
+    display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 12px; border: 0; border-radius: 4px; background: transparent;
+    color: var(--c-ink-80); font: inherit; font-size: 16px; line-height: 1.5; font-weight: var(--fw-medium); text-align: left; cursor: pointer;
+  }
+  .pg__child img { width: 20px; height: 20px; flex: none; }
+  .pg__child:hover { background: var(--c-grey); color: var(--c-blue); }
 
-  .pg__stage { position: relative; margin: 0; height: var(--pg-h); border-radius: var(--radius-lg); overflow: hidden; background: var(--c-grey); }
-  .pg__main { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pg__mnav { display: none; }
+
+  .pg__body { --pg-h: 630px; display: grid; grid-template-columns: minmax(0, 788fr) minmax(0, 404fr); gap: 24px; }
+  .pg__stage { position: relative; margin: 0; height: var(--pg-h); }
+  .pg__frame { height: 100%; border-radius: var(--radius-md); overflow: hidden; background: var(--c-grey); }
+  .pg__main { width: 100%; height: 100%; object-fit: cover; display: block; }
   .pg__cap {
-    position: absolute; left: 24px; bottom: 24px; display: inline-flex; align-items: center; gap: 6px; max-width: calc(100% - 160px);
-    padding: 8px 14px; border-radius: var(--radius-sm); background: var(--c-white); font-size: var(--fs-small); color: var(--c-ink);
+    position: absolute; left: 32px; bottom: 32px; display: inline-flex; align-items: center; gap: 10px; max-width: calc(100% - 180px);
+    padding: 6px 16px; border-radius: 4px; background: var(--c-white); font-size: 16px; line-height: 24px; font-weight: var(--fw-medium); color: var(--text-muted);
   }
-  .pg__model { color: var(--c-blue-deep); font-weight: var(--fw-medium); white-space: nowrap; }
-  .pg__sep { color: var(--c-line-strong); }
-  .pg__nav { position: absolute; right: 24px; bottom: 24px; display: flex; align-items: center; border-radius: var(--radius-sm); background: var(--c-white); }
-  .pg__btn { display: grid; place-items: center; width: 40px; height: 40px; border: 0; background: transparent; color: var(--c-blue-deep); border-radius: var(--radius-sm); cursor: pointer; }
+  .pg__cap img { width: 20px; height: 20px; flex: none; }
+  .pg__model { color: var(--c-blue); }
+  .pg__nav { position: absolute; right: 32px; bottom: 32px; display: flex; align-items: center; border-radius: 4px; background: var(--c-white); }
+  .pg__btn { display: grid; place-items: center; width: 36px; height: 36px; border: 0; background: transparent; color: var(--c-blue); cursor: pointer; }
   .pg__btn:hover { color: var(--c-ink); }
-  .pg__div { width: 1px; height: 18px; background: var(--border); }
+  .pg__div { width: 1px; height: 16px; background: var(--border); }
 
-  /* thumbnails: three per row, scroll inside the column at the height of the big photo */
-  .pg__thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-content: start; height: var(--pg-h); overflow-y: auto; scrollbar-width: thin; padding-right: 2px; }
-  .pg__thumb { position: relative; display: block; width: 100%; aspect-ratio: 1 / 0.9; padding: 0; border: 0; border-radius: var(--radius-sm); overflow: hidden; background: var(--c-grey); cursor: pointer; opacity: 0.85; transition: opacity var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
-  .pg__thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .pg__thumb:hover { opacity: 1; }
-  .pg__thumb.is-active { opacity: 1; }
-  /* the frame sits on top of the photo, so the active thumbnail stays visible */
-  .pg__thumb.is-active::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 3px var(--c-blue); pointer-events: none; }
-
-  @media (max-width: 1023px) {
-    .pg { grid-template-columns: 1fr; }
-    .pg__stage { height: auto; aspect-ratio: 4 / 3; }
-    .pg__thumbs { display: flex; height: auto; overflow-x: auto; overflow-y: hidden; gap: 8px; padding: 0 0 4px; scrollbar-width: none; }
-    .pg__thumbs::-webkit-scrollbar { display: none; }
-    .pg__thumbs > li { flex: 0 0 22%; }
+  .pg__thumbs {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-content: start; height: var(--pg-h); overflow-y: auto;
+    padding-right: 12px; scrollbar-width: thin; scrollbar-color: var(--c-blue) transparent;
   }
-  @media (max-width: 767px) {
-    .pg__stage { border-radius: var(--radius-md); }
-    .pg__cap { left: 12px; bottom: 12px; max-width: calc(100% - 24px); padding: 6px 10px; font-size: var(--fs-micro); }
-    .pg__nav { top: 12px; right: 12px; bottom: auto; }
+  .pg__thumbs::-webkit-scrollbar { width: 4px; }
+  .pg__thumbs::-webkit-scrollbar-thumb { background: var(--c-blue); border-radius: 4px; }
+  /* thumbnails are re-rendered by the script on every tab, so these rules are global under .pg__thumbs */
+  .pg__thumbs :global(.pg__thumb) { position: relative; display: block; width: 100%; aspect-ratio: 119 / 108; padding: 0; border: 0; border-radius: var(--radius-md); overflow: hidden; background: var(--c-grey); cursor: pointer; }
+  .pg__thumbs :global(.pg__thumb img) { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur) var(--ease); }
+  .pg__thumbs :global(.pg__thumb:hover img) { transform: scale(1.04); }
+  .pg__thumbs :global(.pg__thumb.is-active::after) { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px var(--c-blue); pointer-events: none; }
+
+  @media (max-width: 1199px) {
+    .pg__body { --pg-h: 520px; }
+    .pg__tab { padding: 8px 6px; }
+  }
+  /* phones and tablets, miradex.bg mobile: select 56 high radius 10, model tabs 12 Medium, caption bar under the photo */
+  @media (max-width: 1023px) {
+    .pg { gap: 0; }
+    .pg__tabs { display: none; }
+    .pg__mnav { display: grid; gap: 14px; margin-bottom: 28px; }
+    .pg__sel { position: relative; }
+    .pg__sel-btn {
+      display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 16px 22px; border: 0; border-radius: 10px;
+      background: var(--c-grey); color: #384150; font: inherit; font-size: 16px; line-height: 20px; font-weight: var(--fw-medium); text-align: left; cursor: pointer;
+    }
+    .pg__sel-btn span { flex: 1; }
+    .pg__sel-btn img { width: 24px; height: 24px; }
+    .pg__sel-btn[aria-expanded='true'] :global(.pg__chev) { transform: rotate(180deg); }
+    .pg__sel-list {
+      position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 20; display: grid; gap: 0; padding: 8px;
+      border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--c-white);
+    }
+    .pg__sel-list[hidden] { display: none; }
+    .pg__opt { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent; color: #384150; font: inherit; font-size: 16px; font-weight: var(--fw-medium); text-align: left; cursor: pointer; }
+    .pg__opt img { width: 24px; height: 24px; }
+    .pg__opt.is-active { background: var(--c-grey); color: var(--c-blue); }
+    .pg__models { display: flex; overflow-x: auto; scrollbar-width: none; border-bottom: 2px solid var(--border); }
+    .pg__models::-webkit-scrollbar { display: none; }
+    .pg__models[hidden] { display: none; }
+    .pg__mtab {
+      flex: 1 0 auto; padding: 13px 12px 12px; margin-bottom: -2px; border: 0; border-bottom: 2px solid transparent; background: transparent;
+      color: #384150; font: inherit; font-size: 12px; line-height: 15px; font-weight: var(--fw-medium); white-space: nowrap; cursor: pointer;
+    }
+    .pg__mtab.is-active { color: var(--c-blue); border-bottom-color: var(--c-line-strong); }
+
+    .pg__body { grid-template-columns: 1fr; gap: 32px; }
+    .pg__stage { height: auto; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+    .pg__frame { height: auto; aspect-ratio: 358 / 350; border-radius: 0; }
+    .pg__cap { position: static; display: flex; gap: 8px; max-width: none; padding: 12px; border-radius: 0; background: var(--c-grey); font-size: 14px; line-height: 21px; font-weight: var(--fw-regular); }
+    .pg__model { font-weight: var(--fw-regular); }
+    .pg__nav { right: 16px; bottom: 62px; }
     .pg__btn { width: 36px; height: 36px; }
-    .pg__thumbs > li { flex: 0 0 30%; }
+    .pg__thumbs {
+      display: flex; height: auto; gap: 10px; overflow-x: auto; overflow-y: hidden; padding: 0 0 16px;
+      scrollbar-color: var(--c-line-strong) transparent;
+    }
+    .pg__thumbs::-webkit-scrollbar { height: 8px; }
+    .pg__thumbs::-webkit-scrollbar-thumb { background: var(--c-line-strong); border-radius: 8px; }
+    .pg__thumbs :global(li) { flex: 0 0 85px; }
+    .pg__thumbs :global(.pg__thumb) { aspect-ratio: 1; }
   }
 </style>

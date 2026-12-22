@@ -107,7 +107,7 @@ shown.forEach((k, i) => (tone[k] = Math.abs(i - anchor) % 2 === 0 ? 'tint' : 'li
       case 'other':
         return <ScenarioButtons id="otros-formatos" title={L.other?.title ?? ui.other.title} lead={L.other?.lead ?? ui.other.lead} exclude={L.id} showAll />;
       case 'faq':
-        return <Section id="faq" tone={tone.faq} title="Частые вопросы"><Faq items={L.faq} /></Section>;
+        return <Section id="faq" tone={tone.faq} title="Часто задаваемые вопросы"><Faq items={L.faq} /></Section>;
       case 'final':
         return <FinalForm title={L.final.title} text={L.final.text} scenario={L.id} points={L.final.points ?? finalPoints} pointsTitle={L.final.pointsTitle} cta={L.cta} />;
     }
@@ -123,13 +123,13 @@ shown.forEach((k, i) => (tone[k] = Math.abs(i - anchor) % 2 === 0 ? 'tint' : 'li
   /* reference model card (Business MIRADEX): copy on the left, numbers on the right, above the gallery */
   .ref { --ref-pad: var(--sp-7); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--sp-6); align-items: center; padding: var(--ref-pad); overflow: hidden; border-radius: var(--radius-md); background: var(--bg-accent); color: var(--text-on-accent); }
   .ref__copy { display: grid; gap: var(--sp-3); justify-items: start; }
-  .ref__eyebrow { color: var(--c-mint); }
-  .ref__title { font-size: var(--fs-h2); }
+  .ref__eyebrow { color: var(--c-white); }
+  .ref__title { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: -0.02em; }
   .ref__text { color: var(--text-on-accent-muted); max-width: 40ch; }
   .ref__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); }
   .ref__stats div { padding: var(--sp-4); border-radius: var(--radius-sm); background: rgb(255 255 255 / 0.18); container-type: inline-size; }
   /* the figure shrinks with its tile so «35 000+» stays on one line in a third of the card */
-  .ref__stats dt { font-size: min(var(--fs-stat), 21cqi); font-weight: var(--fw-medium); line-height: 1.2; white-space: nowrap; }
+  .ref__stats dt { font-size: var(--fs-stat); font-weight: var(--fw-medium); line-height: var(--lh-stat); white-space: nowrap; }
   .ref__stats dd { margin-top: 6px; font-size: var(--fs-micro); color: var(--text-on-accent-muted); }
   .ref__link { margin-top: var(--sp-2); display: inline-flex; align-items: center; gap: 6px; color: var(--c-white); font-weight: var(--fw-medium); }
   .ref__link:hover { color: var(--c-mint); }

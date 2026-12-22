@@ -1,7 +1,8 @@
 ---
 import '../styles/base.css';
 import FormModal from '../components/FormModal.astro';
-import ToTop from '../components/ToTop.astro';
+import SiteFloats from '../components/SiteFloats.astro';
+import CallbackModal from '../components/CallbackModal.astro';
 import { site } from '../data/site';
 
 interface Props { title: string; description?: string; scenario?: string; noindex?: boolean; cta?: string }
@@ -28,7 +29,8 @@ const { title, description = '', scenario = '', noindex = false, cta } = Astro.p
     </main>
     <slot name="footer" />
     <FormModal scenario={scenario} cta={cta} />
-    <ToTop />
+    <SiteFloats />
+    <CallbackModal />
     <script>
       import '../scripts/lead-form.ts';
       import '../scripts/ui.ts';

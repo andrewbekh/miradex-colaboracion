@@ -130,6 +130,7 @@ document.querySelectorAll<HTMLInputElement>('[data-phone-es]').forEach((input) =
 const messages = ui.errors;
 
 function fieldError(el: HTMLInputElement | HTMLSelectElement): string {
+  if (el instanceof HTMLInputElement && el.type === 'checkbox') return el.required && !el.checked ? messages.consent : '';
   const v = el.value.trim();
   if (el.required && !v) return messages.required;
   if (el.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return messages.email;

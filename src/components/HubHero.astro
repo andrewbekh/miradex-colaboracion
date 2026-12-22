@@ -10,8 +10,11 @@ import { scenarios, toneStyle } from '../data/scenarios';
 
 interface Props { title: string; lead: string; image: string; imageAlt?: string }
 const { title, lead, image, imageAlt = '' } = Astro.props;
+import Crumbs from './Crumbs.astro';
+import { site } from '../data/site';
 ---
 <section class="hx">
+  <div class="container"><Crumbs items={[{ label: ui.crumbs.home, href: '/' }, { label: site.navLabel }]} /></div>
   <div class="container hx__in">
     <div class="hx__copy">
       <div class="hx__head">
@@ -49,13 +52,13 @@ const { title, lead, image, imageAlt = '' } = Astro.props;
 <style>
   .hx { overflow: clip; }
   .hx__in { display: grid; grid-template-columns: minmax(0, 664px) minmax(0, 1fr); gap: clamp(32px, 3vw, 48px); }
-  .hx__copy { display: grid; gap: clamp(24px, 1rem + 1.5vw, 36px); align-content: start; padding-block: clamp(32px, 1rem + 2.5vw, 56px) clamp(40px, 1rem + 3vw, 64px); }
+  .hx__copy { display: grid; gap: clamp(24px, 1rem + 1.5vw, 36px); align-content: start; padding-block: 0 var(--section-bottom); }
   .hx__head { display: grid; gap: var(--sp-4); }
   .hx__title { max-width: 16ch; }
   .hx__lead { max-width: 48ch; color: var(--text-muted); }
 
   .hx__path { display: grid; gap: var(--sp-4); }
-  .hx__label { font-size: var(--fs-h3); font-weight: var(--fw-medium); line-height: 1.2; text-transform: none; letter-spacing: 0; }
+  .hx__label { font-size: var(--fs-h3); font-weight: var(--fw-medium); line-height: var(--lh-h3); text-transform: none; letter-spacing: 0; }
 
   .hx__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .hx__fmt {
@@ -65,7 +68,7 @@ const { title, lead, image, imageAlt = '' } = Astro.props;
   }
   .hx__fmt:hover { border-color: var(--c-blue); }
   .hx__num { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--radius-xs); font-size: 12px; }
-  .hx__name { min-width: 0; line-height: 1.2; }
+  .hx__name { min-width: 0; line-height: 1.5; }
   /* the arrow shows on hover only */
   .hx__fmt :global(.hx__arrow) { margin-left: auto; flex: none; opacity: 0; transform: translateX(-4px); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
   .hx__fmt:hover :global(.hx__arrow), .hx__fmt:focus-visible :global(.hx__arrow) { opacity: 1; transform: none; }
@@ -74,13 +77,15 @@ const { title, lead, image, imageAlt = '' } = Astro.props;
   .hx__quick { margin-top: calc(var(--sp-2) * -1); }
 
   /* the column runs to the right edge of the window, so the photo grows with it; the width cap keeps it within the first screen on very wide windows */
-  .hx__photo { display: grid; align-items: center; justify-items: start; padding-right: clamp(24px, 2.5vw, 40px); margin-right: calc(-1 * max(var(--gutter), (100vw - var(--container)) / 2)); }
-  .hx__photo img { width: 100%; max-width: 1100px; height: auto; border-radius: var(--radius-lg); }
+  /* audit 18.12: the photo stays inside the 1216 container like every miradex.bg block */
+  .hx__photo { display: grid; align-items: start; justify-items: end; }
+  .hx__photo img { width: 100%; height: auto; border-radius: var(--radius-lg); }
 
   @media (max-width: 1199px) {
     .hx__in { grid-template-columns: 1fr; gap: 0; }
-    .hx__photo { order: -1; justify-items: center; padding: clamp(24px, 2.5vw, 40px) 0 0; margin-right: 0; }
-    .hx__photo img { max-width: 720px; }
+    /* full container width like every miradex.bg block; cropped to 16:9 so the formats stay near the first screen */
+    .hx__photo { order: -1; justify-items: stretch; padding: 0 0 24px; }
+    .hx__photo img { aspect-ratio: 16 / 9; object-fit: cover; object-position: center 35%; }
   }
   @media (max-width: 767px) {
     .hx__photo { display: none; }

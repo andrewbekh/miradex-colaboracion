@@ -21,7 +21,7 @@ const {
   .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
   .facts__item { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-6) var(--sp-5) var(--sp-6) 0; }
   .facts__item + .facts__item { padding-left: var(--sp-5); border-left: 1px solid var(--border); }
-  .facts__value { order: 2; font-size: var(--fs-stat); font-weight: var(--fw-medium); line-height: 1.2; letter-spacing: 0; }
+  .facts__value { order: 2; font-size: var(--fs-stat); font-weight: var(--fw-medium); line-height: var(--lh-stat); letter-spacing: 0; }
   .facts__label { order: 3; color: var(--text-muted); font-size: var(--fs-small); max-width: 24ch; }
   .facts--dark { border-color: rgb(255 255 255 / 0.16); }
   .facts--dark .facts__item + .facts__item { border-color: rgb(255 255 255 / 0.16); }

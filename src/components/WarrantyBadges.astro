@@ -48,8 +48,13 @@ const edge = Array.from({ length: n }, (_, i) => {
   .wb__ring { fill: none; stroke: var(--c-white); stroke-width: 2; }
   .wb__text { position: absolute; inset: 0; display: grid; grid-template-rows: 62% 38%; justify-items: center; color: var(--on); text-align: center; font-weight: var(--fw-medium); line-height: 1; }
   .wb__years { align-self: end; padding-bottom: 5cqw; white-space: nowrap; }
-  .wb__to, .wb__unit { font-size: 9cqw; }
-  .wb__num { font-size: 26cqw; letter-spacing: -0.01em; }
-  .wb__label { width: 66%; padding-top: 3.5cqw; font-size: max(10.5px, 6.2cqw); line-height: 1.15; letter-spacing: 0.03em; text-transform: uppercase; text-wrap: balance; }
+  /* sizes from the miradex.bg scale (final audit 22.12): 48 and 20 on desktop, 36 and 14 on phones; label 12/18, no capitals */
+  .wb__to, .wb__unit { font-size: 20px; }
+  .wb__num { font-size: 48px; letter-spacing: -0.02em; }
+  .wb__label { width: 70%; padding-top: 3.5cqw; font-size: 12px; line-height: 18px; text-wrap: balance; }
+  @media (max-width: 767px) {
+    .wb__to, .wb__unit { font-size: 14px; }
+    .wb__num { font-size: 36px; }
+  }
   .wb__note { color: var(--text-muted); font-size: var(--fs-small); text-align: center; }
 </style>

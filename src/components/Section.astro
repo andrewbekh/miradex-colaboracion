@@ -28,14 +28,11 @@ const { id, tone = 'light', title, eyebrow, lead, align = 'start', tight = false
 </section>
 
 <style>
+  /* miradex.bg: every section on the page background, 48 top and bottom, a 1px line between sections.
+     Tones are kept as props but no longer paint full-width bands (audit 18.12). */
   .section { padding-block: var(--section-top) var(--section-bottom); }
-  .section--tight { padding-block: var(--section-top) var(--section-bottom); }
-  /* alternate white and grey: the paper tint was too close to white to separate blocks */
-  .section--tint { background: var(--bg-grey); }
-  .section--grey { background: var(--bg-grey); }
+  .section + .section { position: relative; }
+  .section + .section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; margin: 0 auto; height: 1px; background: var(--border); width: min(calc(100% - 2 * var(--gutter)), calc(var(--container) - 2 * var(--gutter))); }
   .section--blue { background: var(--c-blue); color: var(--c-white); }
-  .section--mint { background: var(--c-mint); }
-  /* no card outlines on coloured backgrounds */
-  .section--tint, .section--grey, .section--mint { --card-line: transparent; }
   .section__body--spaced { margin-top: var(--stack-gap); }
 </style>

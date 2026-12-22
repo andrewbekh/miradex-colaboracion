@@ -1,0 +1,75 @@
+---
+import { ui } from '../data/ui';
+// Two elements present on every miradex.bg page (audit 18.12):
+// 1. the round blue chat button, 80px, 48 from the right and bottom edge (16 and above the tab bar on phones), opens contacts;
+// 2. phones only: the bottom tab bar, 60 high, 5 items (Контакты, Галерея, Каталог, Ограждения, Калькулятор).
+// On our landings the page bar with the button (StickyBar) takes the bottom of the phone screen, so the tab bar steps aside
+// while that bar is shown (html.has-sbar).
+import Icon from './Icon.astro';
+import { site, whatsappHref } from '../data/site';
+const tabs = [
+  { label: 'Контакты', icon: 'phone-call' },
+  { label: 'Галерея', icon: 'scan' },
+  { label: 'Каталог', icon: 'layers' },
+  { label: 'Ограждения', icon: 'fence' },
+  { label: 'Калькулятор', icon: 'euro' },
+];
+---
+<div class="chat" data-chat>
+  <div class="chat__panel" id="chat-panel">
+    <a href={whatsappHref()} class="chat__item"><Icon name="whatsapp" size={20} />WhatsApp</a>
+    <a href={`tel:${site.contacts.phone.replace(/\s/g, '')}`} class="chat__item"><Icon name="phone" size={20} />{site.contacts.phone}</a>
+    <a href={`mailto:${site.contacts.email}`} class="chat__item"><Icon name="mail" size={20} />{site.contacts.email}</a>
+  </div>
+  <button type="button" class="chat__btn" aria-label={ui.chat.open} aria-expanded="false" aria-controls="chat-panel" data-chat-toggle>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z"></path></svg>
+  </button>
+</div>
+
+<nav class="tabs" aria-label={ui.chat.tabs}>
+  {tabs.map((t) => <a href="#" class="tabs__item"><Icon name={t.icon} size={24} /><span>{t.label}</span></a>)}
+</nav>
+
+<style>
+  .chat { position: fixed; right: 48px; bottom: 48px; z-index: 40; }
+  .chat__btn {
+    display: grid; place-items: center; width: 80px; height: 80px; border: 1px solid var(--c-blue); border-radius: 50%;
+    background: var(--c-blue); color: var(--c-white); box-shadow: var(--shadow-xs); transition: background-color var(--dur) var(--ease);
+  }
+  .chat__btn:hover { background: var(--c-blue-hover); }
+  .chat__panel {
+    position: absolute; right: 0; bottom: calc(100% + 12px); display: grid; gap: 4px; padding: 8px; min-width: 240px;
+    background: var(--c-white); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-pop);
+    opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility var(--dur);
+  }
+  .chat.is-open .chat__panel { opacity: 1; visibility: visible; transform: none; }
+  .chat__item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-sm); color: var(--c-ink-80); font-weight: var(--fw-medium); text-decoration: none; white-space: nowrap; }
+  .chat__item :global(svg) { color: var(--c-blue); }
+  .chat__item:hover { background: var(--c-grey); }
+
+  .tabs { display: none; }
+  @media (max-width: 767px) {
+    .chat { right: 16px; bottom: 72px; transition: bottom var(--dur) var(--ease); }
+    :global(html.has-sbar) .chat { bottom: 88px; }
+    .tabs {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 44; display: grid; grid-template-columns: repeat(5, 1fr); height: 60px;
+      background: var(--c-white); box-shadow: 0 -1px 0 var(--border);
+      transition: transform var(--dur) var(--ease);
+    }
+    :global(html.has-sbar) .tabs { transform: translateY(100%); }
+    .tabs__item { display: grid; justify-items: center; align-content: center; gap: 2px; padding: 4px; color: var(--c-blue); font-size: 12px; line-height: 18px; font-weight: var(--fw-medium); text-decoration: none; }
+    :global(body) { padding-bottom: 60px; }
+  }
+</style>
+
+<script>
+  const chat = document.querySelector<HTMLElement>('[data-chat]');
+  const toggle = chat?.querySelector<HTMLButtonElement>('[data-chat-toggle]');
+  toggle?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = !chat!.classList.contains('is-open');
+    chat!.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', (e) => { if (chat && !chat.contains(e.target as Node)) { chat.classList.remove('is-open'); toggle?.setAttribute('aria-expanded', 'false'); } });
+</script>

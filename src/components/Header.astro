@@ -1,30 +1,46 @@
 ---
 import { ui } from '../data/ui';
-// Site header, taken from miradex.bg: blue top bar (phone, delivery, e-mail), main nav, call-back button, cart.
-// "Colaboración" is the last nav item, set apart: a full-height box, tinted when active, with a bar under the text.
-// The link opens the hub, the chevron opens the 5 scenarios + "Todas las opciones".
-// Menu hover = text gets darker and bolder (no backgrounds); active items use the tint.
+// Site header, copied from miradex.bg (audit 18.12, measured at 1440 and 390):
+// blue top bar 48 (phone, e-mail, delivery, search, the section link), white bar 75 with logo 165, «Каталог» as a blue button,
+// links 16 Medium, call-back as the secondary button and the cart as the blue button.
+// miradex.bg keeps «Партньорство» in the top bar and under «За нас»; our section sits in the same two places.
+// Phones: two-line blue bar, sticky white bar 57, a row with the section link and call-back, bottom tab bar (MobileTabs).
 import Icon from './Icon.astro';
-import logo from '../assets/logo.svg?raw';
+import logo from '../assets/logo-bg.svg?raw';
 import { mainNav } from '../data/nav';
-import { scenarios, scenarioById, toneStyle } from '../data/scenarios';
+import { scenarioById } from '../data/scenarios';
 import { site } from '../data/site';
 
 interface Props { current?: string }
 const { current } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '');
 const inCollab = path.startsWith(site.hubPath);
-const onHub = path === site.hubPath;
-// On a scenario landing the logo goes one level up (to the hub). The page bar on scroll is StickyBar.astro.
 const sc = scenarioById(current);
 const logoHref = sc ? site.hubPath : '/';
+const about = [
+  { label: 'Компания', icon: 'book-open', href: '#' },
+  { label: 'Производство', icon: 'settings', href: '#' },
+  { label: site.navLabel, icon: 'handshake', href: site.hubPath, current: inCollab },
+  { label: 'Отзывы', icon: 'message-circle', href: '#' },
+  { label: 'Контакты', icon: 'phone', href: '#' },
+];
 ---
-<div class="topbar">
-  <div class="container topbar__in">
-    <p class="topbar__item"><span class="topbar__k">{ui.header.tel}</span> {site.contacts.phone}</p>
-    <p class="topbar__item topbar__mid">{ui.header.delivery}</p>
-    <p class="topbar__item"><span class="topbar__k">{ui.header.email}</span> <a href={`mailto:${site.contacts.email}`}>{site.contacts.email}</a></p>
+<div class="tb tb--desk">
+  <div class="container tb__in">
+    <div class="tb__contacts">
+      <a class="tb__phone" href={`tel:${site.contacts.phone.replace(/\s/g, '')}`}><Icon name="phone-call" size={16} />{site.contacts.phone}</a>
+      <a class="tb__mail" href={`mailto:${site.contacts.email}`}>{site.contacts.email}</a>
+    </div>
+    <p class="tb__delivery">{ui.header.delivery}</p>
+    <div class="tb__links">
+      <a href="#"><Icon name="search" size={18} />{ui.header.search}</a>
+      <a href={site.hubPath} class:list={{ 'is-current': inCollab }}><Icon name="users" size={18} />{site.navLabel}</a>
+    </div>
   </div>
+</div>
+<div class="tb tb--mob">
+  <p class="tb__delivery">{ui.header.deliveryShort}</p>
+  <a class="tb__phone" href={`tel:${site.contacts.phone.replace(/\s/g, '')}`}><Icon name="phone-call" size={16} />{site.contacts.phone}</a>
 </div>
 
 <header class="hd" data-header>
@@ -33,168 +49,158 @@ const logoHref = sc ? site.hubPath : '/';
 
     <nav class="hd__nav" aria-label={ui.header.mainNav} id="site-nav">
       <ul class="hd__list" role="list">
-        {mainNav.map((item) => (
-          <li class="hd__item">
-            <a class="hd__link" href={item.href}>
-              <span class="hd__label" data-text={item.label}>{item.label}</span>{item.hasMenu && <Icon name="chevron-down" size={16} class="hd__chev" />}
-            </a>
-          </li>
+        {mainNav.map((item, i) => (
+          item.label === 'О нас' ? (
+            <li class="hd__item hd__item--drop" data-dropdown>
+              <button class="hd__link" type="button" aria-expanded="false" aria-controls="about-menu" data-dropdown-toggle>
+                {item.label}<Icon name="chevron-down" size={20} class="hd__chev" />
+              </button>
+              <div class="hd__drop" id="about-menu">
+                <ul role="list">
+                  {about.map((a) => (
+                    <li><a href={a.href} class:list={['hd__drop-link', { 'is-current': a.current }]} aria-current={a.current ? 'page' : undefined}><Icon name={a.icon} size={20} />{a.label}</a></li>
+                  ))}
+                </ul>
+                <a class="hd__drop-partner" href="#"><Icon name="briefcase" size={20} /><span>{ui.header.partnerLogin}</span><Icon name="chevron-right" size={20} /></a>
+              </div>
+            </li>
+          ) : (
+            <li class="hd__item">
+              <a class:list={['hd__link', { 'hd__link--catalog': i === 0 }]} href={item.href}>
+                {item.label}{item.hasMenu && <Icon name="chevron-down" size={20} class="hd__chev" />}
+              </a>
+            </li>
+          )
         ))}
-        <li class:list={['hd__item', 'hd__collab', { 'is-current': inCollab }]} data-dropdown>
-          <a class="hd__link hd__link--collab" href={site.hubPath} aria-current={onHub ? 'page' : undefined}>
-            <span class="hd__label" data-text={site.navLabel}>{site.navLabel}</span>
-          </a>
-          <button class="hd__toggle" type="button" aria-expanded="false" aria-controls="collab-menu" aria-label={ui.header.openSubmenu(site.navLabel)} data-dropdown-toggle>
-            <Icon name="chevron-down" size={16} />
-          </button>
-          <div class="hd__drop" id="collab-menu">
-            <ul role="list">
-              {scenarios.map((s) => (
-                <li>
-                  <a href={s.href} class:list={['hd__drop-link', { 'is-current': current === s.id }]} aria-current={current === s.id ? 'page' : undefined}>
-                    <span class="hd__drop-num" style={toneStyle(s.tone)}>{s.num}</span>
-                    <span class="hd__label" data-text={s.title}>{s.title}</span>
-                  </a>
-                </li>
-              ))}
-              <li class="hd__drop-all">
-                <a href={site.hubPath} class:list={['hd__drop-link', { 'is-current': onHub }]} aria-current={onHub ? 'page' : undefined}>
-                  <span class="hd__label" data-text={ui.header.allOptions}>{ui.header.allOptions}</span><Icon name="arrow-right" size={16} />
-                </a>
-              </li>
-            </ul>
-          </div>
-        </li>
-        <li class="hd__menu-cta"><a class="hd-btn hd-btn--call" href="#"><Icon name="phone-call" size={18} />{ui.header.callback}</a></li>
       </ul>
+      <a class="btn btn--white hd__menu-call" href="#" data-callback><Icon name="phone-call" size={20} />{ui.header.callback}</a>
     </nav>
 
     <div class="hd__actions">
-      <a class="hd-btn hd-btn--call hd__call" href="#"><Icon name="phone-call" size={18} /><span>{ui.header.callback}</span></a>
-      <a class="hd-btn hd-btn--cart" href="#" aria-label={ui.header.cart}><Icon name="shopping-cart" size={20} /><span>0</span></a>
-      <button class="hd__icon hd__burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={ui.header.openMenu} data-burger>
+      <a class="hd-btn hd-btn--call hd__call" href="#" data-callback><Icon name="phone-call" size={20} /><span>{ui.header.callback}</span></a>
+      <a class="hd__search" href="#" aria-label={ui.header.search}><Icon name="search" size={20} /></a>
+      <a class="hd-btn hd-btn--cart" href="#" aria-label={ui.header.cart}><Icon name="shopping-cart" size={20} /><span>(0)</span></a>
+      <button class="hd__burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={ui.header.openMenu} data-burger>
         <span></span><span></span><span></span>
       </button>
     </div>
   </div>
 </header>
+<div class="hd-row">
+  <a href={site.hubPath} class:list={{ 'is-current': inCollab }}><Icon name="users" size={20} />{site.navLabel}</a>
+  <a href="#" data-callback><Icon name="phone" size={20} />{ui.header.callback}</a>
+</div>
 
 <style>
-  /* ---- top bar (miradex.bg) ---- */
-  .topbar { background: var(--c-blue); color: var(--c-white); font-size: var(--fs-micro); }
-  .topbar__in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--sp-4); min-height: 40px; }
-  .topbar__item { font-weight: var(--fw-medium); }
-  .topbar__item:last-child { justify-self: end; }
-  .topbar__k { opacity: 0.85; margin-right: 6px; font-weight: var(--fw-regular); }
-  .topbar a { color: var(--c-white); text-decoration: none; }
-  .topbar a:hover { text-decoration: underline; }
+  /* ---- blue top bar: 48 high, 12px text, phone 16px (miradex.bg .refresh-top) ---- */
+  .tb { background: var(--c-blue); color: var(--c-white); font-size: 12px; line-height: 18px; }
+  .tb a { color: var(--c-white); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  .tb a:hover { text-decoration: underline; }
+  .tb--desk .tb__in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; min-height: 48px; }
+  .tb__contacts { display: flex; align-items: center; gap: 20px; }
+  .tb__phone { font-size: 16px; line-height: 21.6px; gap: 14px !important; }
+  .tb__links { display: flex; justify-content: flex-end; gap: 20px; }
+  .tb__links a.is-current { text-decoration: underline; text-underline-offset: 3px; }
+  .tb--mob { display: none; }
 
-  /* ---- main row ---- */
-  /* no backdrop-filter: it would become the containing block of the fixed mobile menu */
-  .hd { position: sticky; top: 0; z-index: 50; background: var(--c-white); border-bottom: 1px solid var(--border); }
-  .hd__in { display: flex; align-items: stretch; gap: var(--sp-5); min-height: var(--header-h); }
-  .hd__logo { display: block; align-self: center; width: 132px; flex: none; color: var(--c-ink); }
+  /* ---- white bar: 75 high, sticky ---- */
+  .hd { position: sticky; top: 0; z-index: 50; background: var(--c-white); border-bottom: 1px solid var(--c-grey); } /* miradex.bg: 1px #F2F4F7 */
+  .hd__in { display: flex; align-items: center; gap: 24px; min-height: var(--header-h); }
+  .hd__logo { display: block; width: 165px; flex: none; }
   .hd__logo :global(svg) { width: 100%; height: auto; }
 
-  .hd__nav { margin-left: auto; display: flex; }
-  .hd__list { display: flex; align-items: stretch; gap: 4px; }
-  .hd__item { position: relative; display: flex; align-items: center; }
-  .hd__link { display: inline-flex; align-items: center; gap: 4px; padding: 10px; color: var(--c-ink-80); text-decoration: none; font-size: var(--fs-small); white-space: nowrap; }
-  .hd__link :global(.hd__chev) { color: var(--text-muted); transition: transform var(--dur) var(--ease); }
+  .hd__nav { flex: 1; display: flex; }
+  .hd__list { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .hd__item { position: relative; }
+  .hd__link {
+    display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none;
+    color: var(--c-ink-muted); font-size: 16px; line-height: 24px; font-weight: var(--fw-medium); text-decoration: none; white-space: nowrap;
+  }
+  .hd__link:hover { color: var(--c-ink); }
+  .hd__link :global(.hd__chev) { transition: transform var(--dur) var(--ease); }
+  .hd__link--catalog { height: 44px; padding: 10px 16px; border-radius: var(--radius-sm); background: var(--c-blue); color: var(--c-white); gap: 16px; }
+  .hd__link--catalog:hover { background: var(--c-blue-hover); color: var(--c-white); }
 
-  /* hover = darker + bolder text; the hidden bold copy reserves the width so nothing jumps */
-  .hd__label { display: inline-grid; }
-  .hd__label::after { content: attr(data-text); font-weight: var(--fw-medium); height: 0; overflow: hidden; visibility: hidden; }
-  .hd__link:hover, .hd__drop-link:hover { color: var(--c-ink); }
-  .hd__link:hover .hd__label, .hd__drop-link:hover .hd__label { font-weight: var(--fw-medium); }
-
-  /* Colaboración: full-height box from the divider to 12px before the call button */
-  .hd__collab { align-items: stretch; margin-left: var(--sp-3); margin-right: -12px; padding: 0 8px 0 14px; border-left: 1px solid var(--border); }
-  .hd__collab.is-current { background: var(--c-collab-active); }
-  .hd__link--collab { padding: 0; align-items: stretch; color: var(--c-ink); font-weight: var(--fw-medium); }
-  .hd__link--collab .hd__label { align-content: center; }
-  .hd__collab.is-current .hd__link--collab .hd__label { box-shadow: inset 0 -3px 0 var(--c-blue); }
-  .hd__toggle { display: grid; place-items: center; align-self: center; width: 28px; height: 36px; margin-left: 2px; border: 0; background: transparent; color: var(--c-ink); }
-  .hd__toggle :global(svg) { transition: transform var(--dur) var(--ease); }
-  .hd__collab.is-open .hd__toggle :global(svg) { transform: rotate(180deg); }
-
+  /* «О нас» dropdown, measured on miradex.bg «За нас» (22.12): 4px under the header, border #D0D5DD, radius 8,
+     shadow 0 12 16 -4 / 0 4 6 -2; padding 20 20 0; rows 40 high (8 12), radius 4; mint partner row 48 high, 20 above it */
   .hd__drop {
-    position: absolute; top: calc(100% + 8px); right: 0; width: 360px; padding: var(--sp-2);
-    background: var(--c-white); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-pop);
+    position: absolute; top: calc(100% + 30px); left: -32px; min-width: 272px; width: max-content; overflow: hidden;
+    background: var(--c-white); border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+    box-shadow: 0 12px 16px -4px rgb(16 24 40 / 0.08), 0 4px 6px -2px rgb(16 24 40 / 0.03);
     opacity: 0; visibility: hidden; transform: translateY(-4px);
     transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility var(--dur);
   }
-  .hd__drop::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
-  .hd__collab.is-open .hd__drop { opacity: 1; visibility: visible; transform: none; }
+  .hd__drop::before { content: ''; position: absolute; left: 0; right: 0; top: -32px; height: 32px; }
+  .hd__drop ul { padding: 20px 20px 0; display: grid; gap: 0; }
+  .hd__drop-link { display: flex; align-items: center; gap: 16px; padding: 8px 12px; border-radius: 4px; color: var(--c-ink-80); font-weight: var(--fw-medium); text-decoration: none; }
+  .hd__drop-link :global(svg) { color: var(--c-blue); }
+  .hd__drop-link:hover, .hd__drop-link.is-current { color: var(--c-blue); }
+  .hd__drop-partner { display: flex; align-items: center; gap: 16px; margin-top: 20px; padding: 12px 32px; background: var(--c-mint); color: var(--c-ink-80); font-weight: var(--fw-medium); text-decoration: none; }
+  .hd__drop-partner span { flex: 1; }
+  .hd__item--drop.is-open .hd__drop { opacity: 1; visibility: visible; transform: none; }
+  .hd__item--drop.is-open :global(.hd__chev) { transform: rotate(180deg); }
   @media (hover: hover) and (min-width: 1200px) {
-    .hd__collab:hover .hd__drop { opacity: 1; visibility: visible; transform: none; }
-    .hd__collab:hover .hd__toggle :global(svg) { transform: rotate(180deg); }
+    .hd__item--drop:hover .hd__drop { opacity: 1; visibility: visible; transform: none; }
+    .hd__item--drop:hover :global(.hd__chev) { transform: rotate(180deg); }
   }
-  .hd__drop-link {
-    display: flex; align-items: center; gap: var(--sp-3); padding: 10px 12px; border-radius: var(--radius-sm);
-    color: var(--c-ink-80); text-decoration: none; font-size: var(--fs-small);
-  }
-  .hd__drop-link.is-current { background: var(--c-collab-active); color: var(--c-ink); }
-  .hd__drop-link.is-current .hd__label { font-weight: var(--fw-medium); }
-  .hd__drop-num { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-xs); font-size: 12px; font-weight: var(--fw-medium); flex: none; }
-  .hd__drop-all { margin-top: var(--sp-2); padding-top: var(--sp-2); border-top: 1px solid var(--border); }
-  .hd__drop-all .hd__drop-link { justify-content: space-between; color: var(--c-ink); }
-  .hd__drop-all .hd__label { font-weight: var(--fw-medium); }
 
-  /* ---- right side: call-back (outline, as on miradex.bg) and cart (secondary outline) ---- */
-  .hd__actions { display: flex; align-items: center; gap: var(--sp-3); flex: none; }
+  /* ---- right side: call-back = secondary button, cart = primary button, both 45 high, 14px ---- */
+  .hd__actions { display: flex; align-items: center; gap: 23px; flex: none; }
   .hd-btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 18px; border-radius: var(--radius-sm);
-    font-size: var(--fs-small); font-weight: var(--fw-medium); text-decoration: none; white-space: nowrap;
-    transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 45px; padding: 0 17px; border: 1px solid; border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-xs); font-size: 14px; line-height: 21px; font-weight: var(--fw-medium); text-decoration: none; white-space: nowrap;
+    transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
   }
-  .hd-btn--call { border: 1.5px solid var(--c-blue); color: var(--c-blue); background: var(--c-white); }
-  .hd-btn--call:hover { background: var(--c-blue); color: var(--c-white); }
-  .hd-btn--cart { border: 1.5px solid var(--border-strong); color: var(--c-ink); background: var(--c-white); padding: 0 14px; }
-  .hd-btn--cart:hover { border-color: var(--c-ink); }
-  .hd__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-sm); color: var(--text); background: transparent; border: 0; }
-  .hd__menu-cta { display: none; }
-  .hd__burger { display: none; position: relative; }
-  .hd__burger span { position: absolute; left: 13px; right: 13px; height: 1.5px; background: var(--c-ink); transition: transform var(--dur) var(--ease), opacity var(--dur); }
-  .hd__burger span:nth-child(1) { top: 17px; }
-  .hd__burger span:nth-child(2) { top: 23px; }
-  .hd__burger span:nth-child(3) { top: 29px; }
-  .hd__burger[aria-expanded='true'] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-  .hd__burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
-  .hd__burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .hd-btn--call { border-color: var(--c-line-blue); color: var(--c-blue); background: var(--c-white); }
+  .hd-btn--call:hover { border-color: var(--c-blue); }
+  .hd-btn--cart { border-color: var(--c-blue); color: var(--c-white); background: var(--c-blue); padding: 0 13px; gap: 16px; }
+  .hd-btn--cart:hover { background: var(--c-blue-hover); border-color: var(--c-blue-hover); }
+  .hd__search, .hd__burger, .hd__menu-call { display: none; }
+  .hd-row { display: none; }
 
-  /* ---- tablet and mobile: burger; Colaboración stays on the first level of the menu ---- */
+  /* ---- below 1200: phone layout of miradex.bg ---- */
   @media (max-width: 1199px) {
-    .topbar { display: none; }
-    .hd__in { align-items: center; }
-    .hd__burger { display: grid; }
-    .hd__actions { margin-left: auto; }
-    .hd__nav {
-      position: fixed; inset: var(--header-h) 0 0 0; margin: 0; padding: var(--sp-5) var(--gutter) var(--sp-8);
-      background: var(--c-white); overflow-y: auto; display: none;
-    }
-    .hd.is-menu-open .hd__nav { display: block; }
-    .hd__list { flex-direction: column; align-items: stretch; gap: 0; }
-    .hd__item { flex-wrap: wrap; border-bottom: 1px solid var(--border); }
-    .hd__link { flex: 1; padding: 16px 0; font-size: 1.0625rem; }
-    .hd__collab { order: -1; margin: 0; padding: 0; border-left: 0; align-items: center; }
-    .hd__collab.is-current { background: transparent; }
-    .hd__link--collab { padding: 16px 0; font-size: 1.125rem; }
-    .hd__collab.is-current .hd__link--collab .hd__label { box-shadow: none; }
-    .hd__collab.is-current .hd__link--collab::after { content: ''; align-self: center; width: 8px; height: 8px; margin-left: 10px; border-radius: 50%; background: var(--c-blue); }
-    .hd__toggle { width: 48px; height: 48px; }
-    .hd__drop { position: static; width: 100%; padding: 0 0 var(--sp-3); border: 0; box-shadow: none; display: none; opacity: 1; visibility: visible; transform: none; }
-    .hd__collab.is-open .hd__drop { display: block; }
-    .hd__drop::before { display: none; }
-    .hd__drop-link { padding: 12px 10px; }
-  }
-  @media (max-width: 767px) {
+    .tb--desk { display: none; }
+    .tb--mob { display: grid; justify-items: center; gap: 5px; padding: 10px 8px; text-align: center; }
+    .tb--mob .tb__delivery { font-size: 13px; line-height: 19.5px; }
+    .tb--mob .tb__phone { font-size: 13px; line-height: 19.5px; font-weight: var(--fw-medium); gap: 8px !important; }
+    .hd__in { gap: 16px; }
+    .hd__logo { width: 135px; }
     .hd__call { display: none; }
-    .hd__logo { width: 116px; }
-    .hd__menu-cta { display: block; padding-top: var(--sp-5); }
-    .hd__menu-cta .hd-btn { width: 100%; }
-    .hd-btn--cart { height: 44px; padding: 0 12px; }
+    .hd__actions { margin-left: auto; gap: 16px; }
+    .hd__search { display: grid; place-items: center; width: 28px; height: 36px; color: var(--c-blue); }
+    .hd-btn--cart { height: 38px; padding: 0 8px; gap: 8px; }
+    .hd-btn--cart :global(svg) { width: 24px; height: 24px; }
+    .hd__burger { display: block; position: relative; width: 40px; height: 40px; border: 0; background: none; }
+    .hd__burger span { position: absolute; left: 8px; right: 8px; height: 2px; border-radius: 2px; background: var(--c-blue); transition: transform var(--dur) var(--ease), opacity var(--dur); }
+    .hd__burger span:nth-child(1) { top: 12px; }
+    .hd__burger span:nth-child(2) { top: 19px; }
+    .hd__burger span:nth-child(3) { top: 26px; }
+    .hd__burger[aria-expanded='true'] span { background: var(--c-ink-muted); }
+    .hd__burger[aria-expanded='true'] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hd__burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+    .hd__burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* open menu: under the header, a blue line on top, items 16 Medium without dividers, call-back at the bottom */
+    .hd__nav {
+      position: fixed; inset: 57px 0 0 0; z-index: 60; display: none; flex-direction: column;
+      padding: 32px 16px 92px; background: var(--c-white); border-top: 9px solid var(--c-blue); overflow-y: auto;
+    }
+    .hd.is-menu-open .hd__nav { display: flex; }
+    .hd__list { flex: none; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; }
+    .hd__link { width: 100%; justify-content: space-between; padding: 16px 12px; color: var(--c-ink); }
+    .hd__link--catalog { height: auto; padding: 10px 16px; }
+    .hd__drop { position: static; width: auto; border: 0; box-shadow: none; display: none; opacity: 1; visibility: visible; transform: none; }
+    .hd__drop::before { display: none; }
+    .hd__item--drop.is-open .hd__drop { display: block; }
+    .hd__drop ul { padding: 0 12px 12px 24px; }
+    .hd__menu-call { display: inline-flex; margin-top: auto; width: 100%; }
+
+    .hd-row { display: flex; justify-content: center; gap: 22px; height: 38px; align-items: center; background: var(--c-white); }
+    .hd-row a { display: inline-flex; align-items: center; gap: 8px; color: var(--c-blue); font-size: 13px; line-height: 19.5px; font-weight: var(--fw-medium); text-decoration: none; }
+    .hd-row a.is-current { text-decoration: underline; text-underline-offset: 3px; }
   }
+  @media (max-width: 380px) { .hd__logo { width: 116px; } }
 </style>
 
 <script>
@@ -203,6 +209,8 @@ const logoHref = sc ? site.hubPath : '/';
   burger?.addEventListener('click', () => {
     const open = burger.getAttribute('aria-expanded') !== 'true';
     burger.setAttribute('aria-expanded', String(open));
+    // as on miradex.bg the open menu starts right under the white bar: bring the bar to the top first
+    if (open && header!.getBoundingClientRect().top > 0) window.scrollTo({ top: window.scrollY + header!.getBoundingClientRect().top, behavior: 'instant' as ScrollBehavior });
     header!.classList.toggle('is-menu-open', open);
     document.documentElement.style.overflow = open ? 'hidden' : '';
   });

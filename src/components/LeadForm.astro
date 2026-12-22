@@ -4,6 +4,7 @@
 // for that role (base fields + CRM data per scenario).
 // Behaviour lives in src/scripts/lead-form.ts.
 import Icon from './Icon.astro';
+import Consent from './Consent.astro';
 import { scenarios, businessTypes } from '../data/scenarios';
 import { site, whatsappHref } from '../data/site';
 import { ui } from '../data/ui';
@@ -177,6 +178,7 @@ const forRoles = (...r: string[]) => ({ 'data-for': r.join(' ') });
   </details>
 
   <div class="lf__footer">
+    <Consent />
     <button type="submit" class="btn btn--primary lf__send">
       <span>{cta}</span><Icon name="arrow-right" size={18} />
     </button>
@@ -187,7 +189,7 @@ const forRoles = (...r: string[]) => ({ 'data-for': r.join(' ') });
     <span class="lf__done-ic"><Icon name="check" size={28} /></span>
     <p class="lf__done-title">{ui.form.doneTitle}</p>
     <p>{ui.form.doneText}</p>
-    <a class="btn btn--mint" href={whatsappHref()}>{ui.form.doneWa}</a>
+    <a class="btn btn--white" href={whatsappHref()}>{ui.form.doneWa}</a>
   </div>
 </form>
 
@@ -195,33 +197,34 @@ const forRoles = (...r: string[]) => ({ 'data-for': r.join(' ') });
   .lf { position: relative; display: grid; gap: var(--sp-5); border-radius: inherit; }
 
   /* fields: 3 per row; business type takes two */
-  .lf__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .lf__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   @media (max-width: 767px) { .lf__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
   .lf__grid--more { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: var(--sp-4); }
-  .lf__field { display: grid; gap: 4px; align-content: start; min-width: 0; }
+  .lf__field { display: grid; gap: 6px; align-content: start; min-width: 0; }
   .lf__field[hidden] { display: none; }
   .lf__field--2 { grid-column: span 2; }
   .lf__field--full { grid-column: 1 / -1; }
-  .lf label, .lf__label { font-size: var(--fs-micro); font-weight: var(--fw-medium); }
+  /* miradex.bg form: label 14 Medium, field 48 high, radius 4, #D0D5DD outline, xs shadow, 10/14 padding */
+  .lf label, .lf__label { font-size: 14px; line-height: 21px; font-weight: var(--fw-medium); color: var(--c-ink-80); }
   .lf__opt { font-weight: var(--fw-regular); color: var(--text-muted); }
   .lf__req { color: var(--text-muted); font-weight: var(--fw-regular); }
   .lf input[type='text'], .lf input[type='email'], .lf input[type='tel'], .lf select, .lf textarea {
-    width: 100%; height: 46px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-    background: var(--c-white); font-size: 1rem; color: var(--text);
+    width: 100%; height: 48px; padding: 10px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+    background: var(--c-white); box-shadow: var(--shadow-xs); font-size: 1rem; color: var(--c-ink);
     transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
   }
-  .lf textarea { height: auto; min-height: 88px; padding: 10px 12px; resize: vertical; font-family: inherit; line-height: 1.4; }
+  .lf textarea { height: auto; min-height: 130px; padding: 10px 14px; resize: vertical; font-family: inherit; line-height: 1.5; } /* miradex.bg contact form: 130 high */
   .lf select {
     appearance: none; padding-right: 36px; text-overflow: ellipsis;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23353535' stroke-width='1.6'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23667085' stroke-width='1.6'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: right 12px center;
   }
-  .lf input::placeholder { color: #8a8a8a; }
-  .lf input:hover, .lf select:hover, .lf textarea:hover { border-color: var(--c-ink-muted); }
-  .lf input:focus, .lf select:focus, .lf textarea:focus { outline: none; border-color: var(--c-blue); box-shadow: 0 0 0 3px rgb(122 155 255 / 0.35); }
+  .lf input::placeholder { color: var(--c-ink-muted); }
+  .lf input:hover, .lf select:hover, .lf textarea:hover { border-color: var(--c-line-blue); }
+  .lf input:focus, .lf select:focus, .lf textarea:focus { outline: none; border-color: var(--c-blue); box-shadow: var(--shadow-xs), 0 0 0 4px #e0e8ff; }
   .lf [aria-invalid='true'] { border-color: var(--danger) !important; }
   .lf__phone { position: relative; }
-  .lf__phone span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+  .lf__phone span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
   .lf__phone input { padding-left: 48px !important; letter-spacing: 0.02em; }
   .lf__err { font-size: 12px; color: var(--danger); }
   .lf__err:empty { display: none; }
@@ -243,25 +246,25 @@ const forRoles = (...r: string[]) => ({ 'data-for': r.join(' ') });
   .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
   /* chips match the inputs: same height and text size */
   .chip span {
-    display: inline-flex; align-items: center; min-height: 46px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-    font-size: 1rem; font-weight: var(--fw-regular); background: var(--c-white);
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+    font-size: 1rem; line-height: 1.5; font-weight: var(--fw-regular); background: var(--c-white);
     transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
   }
   .chip:hover span { border-color: var(--c-blue); }
-  .chip input:checked + span { background: var(--c-mint); border-color: var(--c-mint); font-weight: var(--fw-medium); }
+  .chip input:checked + span { background: #f5f8ff; border-color: var(--c-blue); color: var(--c-blue); font-weight: var(--fw-medium); }
   .chip input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
 
   /* what happens next + send */
-  .lf__footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-5); align-items: center; }
-  .lf__send { --btn-h: 52px; }
-  .lf__send { grid-column: 2; grid-row: 1; }
-  .lf__note { grid-column: 1; grid-row: 1; font-size: var(--fs-micro); color: var(--text-muted); }
+  /* miradex.bg: the send button spans the whole form */
+  .lf__footer { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .lf__send { width: 100%; }
+  .lf__note { font-size: var(--fs-small); line-height: 21px; color: var(--text-muted); }
   .lf__note a { color: var(--link); }
 
   .lf__done { position: absolute; inset: 0; border-radius: inherit; display: grid; align-content: center; justify-items: start; gap: var(--sp-4); padding: var(--sp-6); background: var(--c-white); }
   .lf__done[hidden] { display: none; }
-  .lf__done-ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius-md); background: var(--c-mint); }
-  .lf__done-title { font-size: var(--fs-h2); font-weight: var(--fw-medium); text-transform: uppercase; }
+  .lf__done-ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #d6e0ff; color: var(--c-blue); }
+  .lf__done-title { font-size: var(--fs-h2); font-weight: var(--fw-medium); color: var(--c-ink); }
   .lf__done p:not(.lf__done-title) { color: var(--text-muted); max-width: 48ch; }
 
   @media (max-width: 767px) {

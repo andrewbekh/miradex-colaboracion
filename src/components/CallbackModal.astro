@@ -1,0 +1,93 @@
+---
+// «Заказать звонок» popup, copied from miradex.bg #popup-callback (audit 18.12):
+// 1152 wide, radius 8; photo 400 on the left (from 1200 up), contacts in the middle with grey 42px icon tiles,
+// form on the right: name and surname side by side, phone, consent, «Подтвердить» and «Отмена».
+// Opened by any [data-callback] element. Working hours are left out: there is no data for Spain yet.
+import { ui } from '../data/ui';
+import Icon from './Icon.astro';
+import { site, whatsappHref } from '../data/site';
+const t = ui.callback;
+---
+<dialog class="cb" id="callback-modal" aria-label={t.title}>
+  <div class="cb__in">
+    <img class="cb__photo" src="/img/photos/callback.jpg" alt="" width="400" height="458" loading="lazy" />
+    <div class="cb__center">
+      <ul class="cb__contacts" role="list">
+        <li><span class="cb__ic"><Icon name="mail" size={20} /></span><a href={`mailto:${site.contacts.email}`}>{site.contacts.email}</a></li>
+        <li><span class="cb__ic"><Icon name="phone" size={20} /></span><a href={`tel:${site.contacts.phone.replace(/\s/g, '')}`}>{site.contacts.phone}</a></li>
+      </ul>
+      <div class="cb__msg">
+        <a href={whatsappHref()} aria-label="WhatsApp" class="cb__wa"><Icon name="whatsapp" size={18} /></a>
+      </div>
+    </div>
+    <form class="cb__form" data-callback-form>
+      <div class="cb__field"><label for="cb-name">{t.name}</label><input id="cb-name" name="name" type="text" placeholder={t.namePh} autocomplete="given-name" required autofocus /></div>
+      <div class="cb__field"><label for="cb-surname">{t.surname}</label><input id="cb-surname" name="surname" type="text" placeholder={t.surnamePh} autocomplete="family-name" /></div>
+      <div class="cb__field cb__field--full"><label for="cb-phone">{t.phone}</label><input id="cb-phone" name="phone" type="tel" placeholder="+34 600 000 000" autocomplete="tel" required /></div>
+      <label class="cb__consent cb__field--full"><input type="checkbox" name="consent" required /><span>{t.consent} <a href={site.privacyUrl}>{t.privacy}</a>.</span></label>
+      <button type="submit" class="btn btn--primary cb__field--full">{t.confirm}</button>
+      <button type="button" class="btn cb__cancel cb__field--full" data-callback-close>{t.cancel}</button>
+      <p class="cb__done cb__field--full" hidden>{t.done}</p>
+    </form>
+  </div>
+</dialog>
+
+<style>
+  .cb { width: min(1152px, calc(100% - 32px)); max-width: none; max-height: calc(100% - 32px); padding: 0; border: 0; border-radius: var(--radius-md); background: var(--c-white); color: var(--text-muted); overflow: auto; }
+  .cb::backdrop { background: rgb(52 64 84 / 0.7); }
+  .cb__in { display: grid; grid-template-columns: 400px minmax(0, 1fr) 355px; min-height: 458px; }
+  .cb__photo { width: 100%; height: 100%; object-fit: cover; }
+  .cb__center { display: grid; align-content: center; padding: 32px; }
+  .cb__contacts { display: grid; gap: 24px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+  .cb__contacts li { display: flex; align-items: center; gap: 16px; color: var(--c-ink); font-weight: var(--fw-medium); }
+  .cb__ic { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: var(--radius-sm); background: var(--c-line); color: var(--c-ink); }
+  .cb__contacts a { color: var(--c-blue); text-decoration: none; }
+  .cb__contacts a:hover { color: var(--c-blue-hover); }
+  .cb__msg { display: flex; justify-content: center; gap: 16px; padding-top: 32px; }
+  .cb__wa { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #25d366; color: var(--c-white); }
+  .cb__form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 32px; align-content: center; padding: 32px; border-left: 1px solid var(--border); margin-block: 32px; padding-block: 0; }
+  .cb__field { display: grid; gap: 6px; min-width: 0; }
+  .cb__field--full { grid-column: 1 / -1; }
+  .cb__field input { width: 100%; height: 48px; padding: 10px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--c-white); box-shadow: var(--shadow-xs); font: inherit; color: var(--c-ink); }
+  .cb__field input::placeholder { color: var(--c-ink-muted); }
+  .cb__field input:focus { outline: none; border-color: var(--c-blue); box-shadow: var(--shadow-xs), 0 0 0 4px #e0e8ff; }
+  .cb__field label { font-size: 12.5px; line-height: 18.75px; font-weight: var(--fw-medium); color: var(--c-ink); }
+  .cb__consent { display: grid; grid-template-columns: 20px 1fr; gap: 12px; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+  .cb__consent input { width: 20px; height: 20px; margin: 0; accent-color: var(--c-blue); }
+  .cb__consent a { color: var(--c-blue); font-weight: var(--fw-medium); text-decoration: none; }
+  .cb__cancel { background: var(--c-white); border-color: var(--border-strong); color: var(--danger); margin-top: -12px; }
+  .cb__cancel:hover { border-color: var(--danger); color: var(--danger); }
+  .cb__done { color: var(--c-ink); font-weight: var(--fw-medium); }
+  @media (max-width: 1199px) {
+    .cb { width: min(720px, calc(100% - 32px)); }
+    .cb__in { grid-template-columns: 1fr 1fr; }
+    .cb__photo { display: none; }
+  }
+  @media (max-width: 767px) {
+    .cb__in { grid-template-columns: 1fr; }
+    .cb__center { padding: 24px 16px 0; }
+    .cb__form { border-left: 0; margin: 0; padding: 24px 16px; gap: 16px; }
+    .cb__contacts { gap: 16px; padding-bottom: 24px; }
+    .cb__msg { padding-top: 24px; }
+  }
+</style>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('#callback-modal');
+  if (dlg) {
+    const form = dlg.querySelector<HTMLFormElement>('[data-callback-form]')!;
+    document.addEventListener('click', (e) => {
+      const t = (e.target as HTMLElement).closest('[data-callback]');
+      if (!t) return;
+      e.preventDefault();
+      dlg.showModal();
+    });
+    dlg.querySelector('[data-callback-close]')?.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.querySelector<HTMLElement>('.cb__done')!.hidden = false;
+      setTimeout(() => dlg.close(), 1800);
+    });
+  }
+</script>

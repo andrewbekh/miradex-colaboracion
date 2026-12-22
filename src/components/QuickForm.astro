@@ -4,6 +4,7 @@
 // Sent by the same handler as the full form (src/scripts/lead-form.ts, [data-lead-form]) with form_type=quick:
 // the manager calls back and helps choose the format.
 import Icon from './Icon.astro';
+import Consent from './Consent.astro';
 import { site } from '../data/site';
 import { ui } from '../data/ui';
 
@@ -38,6 +39,7 @@ const id = (n: string) => `${uid}-${n}`;
     </div>
     <button type="submit" class="btn btn--primary qf__submit"><span>{cta}</span><Icon name="arrow-right" size={18} /></button>
   </div>
+  <Consent />
 
   <div class="lf__done qf__done" hidden tabindex="-1">
     <span class="qf__done-ic"><Icon name="check" size={22} /></span>
@@ -46,12 +48,12 @@ const id = (n: string) => `${uid}-${n}`;
 </form>
 
 <style>
-  .qf { position: relative; display: grid; gap: 12px; padding: var(--sp-6); border-radius: var(--radius-md); background: var(--c-mint); }
-  .qf__text { font-size: var(--fs-small); }
+  .qf { position: relative; display: grid; gap: 12px; padding: var(--sp-6); border-radius: var(--radius-lg); background: var(--c-white); border: 1px solid var(--border); }
+  .qf__text { font-size: var(--fs-small); color: var(--c-ink-80); }
   .qf--compact { gap: 10px; padding: var(--sp-4) var(--sp-5); }
   .qf--compact .qf__text { font-weight: var(--fw-medium); }
-  .qf.qf--compact input[type='text'], .qf.qf--compact input[type='tel'] { height: 46px; }
-  .qf--compact .qf__submit { --btn-h: 46px; }
+  .qf.qf--compact input[type='text'], .qf.qf--compact input[type='tel'] { height: 48px; }
+  .qf--compact .qf__submit { --btn-h: 48px; }
   .qf__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) auto; gap: 8px; align-items: start; }
   /* one row only when the plate is wide enough, otherwise the button goes under the fields */
   .qf { container-type: inline-size; }
@@ -64,23 +66,23 @@ const id = (n: string) => `${uid}-${n}`;
   }
   .qf__field { display: grid; gap: 4px; min-width: 0; }
   .qf input[type='text'], .qf input[type='tel'] {
-    width: 100%; height: 52px; padding: 0 14px; border: 1px solid var(--c-white); border-radius: var(--radius-sm);
-    background: var(--c-white); font-size: 1rem; color: var(--text);
+    width: 100%; height: 48px; padding: 10px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+    background: var(--c-white); box-shadow: var(--shadow-xs); font-size: 1rem; color: var(--c-ink);
     transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
   }
-  .qf input::placeholder { color: #8a8a8a; }
-  .qf input:hover { border-color: var(--c-ink-muted); }
-  .qf input:focus { outline: none; border-color: var(--c-blue); box-shadow: 0 0 0 3px rgb(122 155 255 / 0.35); }
+  .qf input::placeholder { color: var(--c-ink-muted); }
+  .qf input:hover { border-color: var(--c-line-blue); }
+  .qf input:focus { outline: none; border-color: var(--c-blue); box-shadow: var(--shadow-xs), 0 0 0 4px #e0e8ff; }
   .qf [aria-invalid='true'] { border-color: var(--danger) !important; }
   .qf__phone { position: relative; }
   .qf__phone span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
   .qf__phone input { padding-left: 52px !important; letter-spacing: 0.02em; }
-  .qf__submit { --btn-h: 52px; padding: 0 22px; }
+  .qf__submit { --btn-h: 48px; padding: 0 19px; }
   .lf__err { font-size: var(--fs-micro); color: var(--danger); }
   .lf__err:empty { display: none; }
-  .qf__done { position: absolute; inset: 0; display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-5); border-radius: inherit; background: var(--c-mint); font-size: var(--fs-small); }
+  .qf__done { position: absolute; inset: 0; display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-5); border-radius: inherit; background: var(--c-white); font-size: var(--fs-small); }
   .qf__done[hidden] { display: none; }
-  .qf__done-ic { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--c-white); }
+  .qf__done-ic { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #d6e0ff; color: var(--c-blue); }
   @media (max-width: 767px) {
     .qf { padding: var(--sp-5) var(--sp-4); }
   }

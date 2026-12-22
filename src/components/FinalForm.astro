@@ -12,12 +12,12 @@ const { title, text, scenario = '', lockScenario = false, points = [], pointsTit
 <section class="ff" id="solicitud">
   <div class="container ff__inner">
     <div class="ff__aside">
-      <SectionHeading title={title} lead={text} tone="inverse" />
+      <SectionHeading title={title} lead={text} />
       {points.length > 0 && (
         <div class="ff__benefits">
           {pointsTitle && <p class="ff__label">{pointsTitle}</p>}
           <ul class="ff__points" role="list">
-            {points.map((p) => <li><Icon name="check" size={20} /><span>{p}</span></li>)}
+            {points.map((p) => <li><span class="fit__ic"><Icon name="check" size={16} /></span><span>{p}</span></li>)}
           </ul>
         </div>
       )}
@@ -25,7 +25,7 @@ const { title, text, scenario = '', lockScenario = false, points = [], pointsTit
         <p class="ff__now-title">{ui.form.talkNow}</p>
         <p class="ff__now-text">{ui.form.talkText}</p>
         <div class="ff__contacts">
-          <a class="btn btn--mint" href={whatsappHref()}><Icon name="whatsapp" size={18} /><span>{ui.cta.whatsapp}</span></a>
+          <a class="btn btn--white" href={whatsappHref()}><Icon name="whatsapp" size={18} /><span>{ui.cta.whatsapp}</span></a>
           <p class="ff__mail">
             <a href={`mailto:${site.contacts.email}`}>{site.contacts.email}</a><br />
             <span>{site.contacts.phone}</span>
@@ -40,26 +40,27 @@ const { title, text, scenario = '', lockScenario = false, points = [], pointsTit
 </section>
 
 <style>
-  .ff { background: var(--bg-accent); color: var(--text-on-accent); padding-block: var(--section-top) var(--section-bottom); }
+  /* audit 18.12: no full-width blue band (miradex.bg has none); the form sits on the page background like their contact form,
+     a line above as between sections, text on the left, a white card on the right */
+  .ff { position: relative; padding-block: var(--section-top) var(--section-bottom); }
+  .ff::before { content: ''; position: absolute; top: 0; left: 0; right: 0; margin: 0 auto; height: 1px; background: var(--border); width: min(calc(100% - 2 * var(--gutter)), calc(var(--container) - 2 * var(--gutter))); }
   .ff__inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
   .ff__aside { display: grid; gap: var(--sp-7); position: sticky; top: calc(var(--header-h) + 24px); }
   .ff__benefits { display: grid; gap: var(--sp-4); }
-  .ff__label { font-size: var(--fs-micro); font-weight: var(--fw-medium); letter-spacing: 0; color: var(--text-on-accent-muted); }
-  .ff__points { display: grid; gap: var(--sp-3); }
+  .ff__label { font-size: var(--fs-small); font-weight: var(--fw-medium); color: var(--c-ink); }
+  .ff__points { display: grid; gap: 16px; }
   .ff__now { display: grid; gap: var(--sp-2); }
-  .ff__now-title { font-weight: var(--fw-medium); }
-  .ff__now-text { color: var(--text-on-accent-muted); font-size: var(--fs-small); margin-bottom: var(--sp-3); }
-  .ff__points li { display: grid; grid-template-columns: 24px 1fr; gap: var(--sp-3); color: var(--text-on-accent-muted); font-weight: var(--fw-medium); }
-  .ff__points :global(svg) { color: var(--c-mint); }
+  .ff__now-title { color: var(--c-ink); font-weight: var(--fw-medium); }
+  .ff__now-text { color: var(--text-muted); margin-bottom: var(--sp-3); }
+  .ff__points li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: center; color: var(--text-muted); }
   .ff__contacts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); }
-  .ff__mail { color: var(--text-on-accent-muted); font-size: var(--fs-small); line-height: 1.4; }
-  .ff__mail a { color: var(--c-white); }
-  .ff__panel { background: var(--c-white); color: var(--text); padding: clamp(20px, 3vw, 48px); border-radius: var(--radius-lg); }
+  .ff__mail { color: var(--text-muted); line-height: 1.5; }
+  .ff__panel { background: var(--c-white); color: var(--text); padding: clamp(20px, 3vw, 40px); border-radius: var(--radius-lg); border: 1px solid var(--border); }
   @media (max-width: 1199px) {
     .ff__inner { grid-template-columns: 1fr; }
     .ff__aside { position: static; }
   }
   @media (max-width: 767px) {
-    .ff__panel { margin-inline: calc(var(--gutter) * -0.5); border-radius: var(--radius-md); }
+    .ff__panel { padding: 20px 16px; }
   }
 </style>
